@@ -20,21 +20,21 @@
     "legacy": true
   },
   {
-    "id": "menshawy",
-    "name": "محمد صديق المنشاوي",
-    "image": "imges/menshawy.jpg",
-    "page": "scholars/menshawy/menshawy.html",
-    "audioServer": "https://server10.mp3quran.net/minsh/",
-    "visible": true,
-    "order": 3,
-    "legacy": true
-  },
-  {
     "id": "mansour",
     "name": "منصور السالمي",
     "image": "imges/منصور السالمي.jpg",
     "page": "scholars/Mansour/Mansour.html",
     "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 3,
+    "legacy": true
+  },
+  {
+    "id": "menshawy",
+    "name": "محمد صديق المنشاوي",
+    "image": "imges/menshawy.jpg",
+    "page": "scholars/menshawy/menshawy.html",
+    "audioServer": "https://server10.mp3quran.net/minsh/",
     "visible": true,
     "order": 4,
     "legacy": true
