@@ -10,6 +10,16 @@
     "legacy": true
   },
   {
+    "id": "mansour",
+    "name": "منصور السالمي",
+    "image": "imges/منصور السالمي.jpg",
+    "page": "scholars/Mansour/Mansour.html",
+    "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 2,
+    "legacy": true
+  },
+  {
     "visible": true,
     "added": "2026-12-08T07:29:24.856Z",
     "id": "menshawy-mujawwad",
@@ -17,16 +27,6 @@
     "image": "imges/mohamed-minshawy.jpg",
     "page": "scholars/المنشاوي_مجود/menshawy.html",
     "audioServer": "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/",
-    "order": 2,
-    "legacy": true
-  },
-  {
-    "id": "mansour",
-    "name": "منصور السالمي",
-    "image": "imges/منصور السالمي.jpg",
-    "page": "scholars/Mansour/Mansour.html",
-    "audioServer": "https://server14.mp3quran.net/mansor/",
-    "visible": true,
     "order": 3,
     "legacy": true
   },
