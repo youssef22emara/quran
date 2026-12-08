@@ -50,21 +50,21 @@
     "legacy": true
   },
   {
-    "id": "islam-sobhy",
-    "name": "إسلام صبحي",
-    "image": "imges/اسلام_صبحي.jpg",
-    "page": "scholars/إسلام_صبحي/islam.html",
-    "audioServer": "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/",
-    "visible": true,
-    "order": 6,
-    "legacy": true
-  },
-  {
     "id": "mansour",
     "name": "منصور السالمي",
     "image": "imges/منصور السالمي.jpg",
     "page": "scholars/Mansour/Mansour.html",
     "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 6,
+    "legacy": true
+  },
+  {
+    "id": "islam-sobhy",
+    "name": "إسلام صبحي",
+    "image": "imges/اسلام_صبحي.jpg",
+    "page": "scholars/إسلام_صبحي/islam.html",
+    "audioServer": "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/",
     "visible": true,
     "order": 7,
     "legacy": true
