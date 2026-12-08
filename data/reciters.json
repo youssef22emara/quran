@@ -30,21 +30,21 @@
     "legacy": true
   },
   {
-    "id": "yaser",
-    "name": "ياسر الدوسري",
-    "image": "imges/yaser.jpg",
-    "page": "scholars/yaser/yaser.html",
-    "audioServer": "https://server11.mp3quran.net/yasser/",
-    "visible": true,
-    "order": 4,
-    "legacy": true
-  },
-  {
     "id": "husary",
     "name": "محمود حصري",
     "image": "imges/الحصري.jpg",
     "page": "scholars/محمود_حصري/الحصري.html",
     "audioServer": "https://server13.mp3quran.net/husr/",
+    "visible": true,
+    "order": 4,
+    "legacy": true
+  },
+  {
+    "id": "yaser",
+    "name": "ياسر الدوسري",
+    "image": "imges/yaser.jpg",
+    "page": "scholars/yaser/yaser.html",
+    "audioServer": "https://server11.mp3quran.net/yasser/",
     "visible": true,
     "order": 5,
     "legacy": true
