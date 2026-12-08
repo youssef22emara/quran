@@ -249,5 +249,15 @@
     "visible": true,
     "order": 25,
     "legacy": true
+  },
+  {
+    "visible": true,
+    "added": "2026-12-08T07:00:17.994Z",
+    "id": "hazzaal-balushi",
+    "name": "هزاع البلوشي",
+    "audioServer": "https://ia801701.us.archive.org/0/items/Quran-Huzza-Al_Baloushi/",
+    "page": "scholars/hazzaal-balushi/hazzaal-balushi.html",
+    "image": "imges/hazzaal-balushi.jpg",
+    "order": 26
   }
 ]
