@@ -40,21 +40,21 @@
     "legacy": true
   },
   {
-    "id": "nafis",
-    "name": "احمد النفيس",
-    "image": "imges/احمد_النفيس.jpg",
-    "page": "scholars/nafis/nafis.html",
-    "audioServer": "https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/",
-    "visible": true,
-    "order": 5,
-    "legacy": true
-  },
-  {
     "id": "mansour",
     "name": "منصور السالمي",
     "image": "imges/منصور السالمي.jpg",
     "page": "scholars/Mansour/Mansour.html",
     "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 5,
+    "legacy": true
+  },
+  {
+    "id": "nafis",
+    "name": "احمد النفيس",
+    "image": "imges/احمد_النفيس.jpg",
+    "page": "scholars/nafis/nafis.html",
+    "audioServer": "https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/",
     "visible": true,
     "order": 6,
     "legacy": true
