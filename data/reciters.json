@@ -30,21 +30,21 @@
     "legacy": true
   },
   {
-    "id": "husary",
-    "name": "محمود حصري",
-    "image": "imges/الحصري.jpg",
-    "page": "scholars/محمود_حصري/الحصري.html",
-    "audioServer": "https://server13.mp3quran.net/husr/",
-    "visible": true,
-    "order": 4,
-    "legacy": true
-  },
-  {
     "id": "mansour",
     "name": "منصور السالمي",
     "image": "imges/منصور السالمي.jpg",
     "page": "scholars/Mansour/Mansour.html",
     "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 4,
+    "legacy": true
+  },
+  {
+    "id": "husary",
+    "name": "محمود حصري",
+    "image": "imges/الحصري.jpg",
+    "page": "scholars/محمود_حصري/الحصري.html",
+    "audioServer": "https://server13.mp3quran.net/husr/",
     "visible": true,
     "order": 5,
     "legacy": true
