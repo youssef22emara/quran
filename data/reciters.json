@@ -1,0 +1,253 @@
+[
+  {
+    "id": "menshawy",
+    "name": "محمد صديق المنشاوي",
+    "image": "imges/menshawy.jpg",
+    "page": "scholars/menshawy/menshawy.html",
+    "audioServer": "https://server10.mp3quran.net/minsh/",
+    "visible": true,
+    "order": 1,
+    "legacy": true
+  },
+  {
+    "id": "islam-sobhy",
+    "name": "إسلام صبحي",
+    "image": "imges/اسلام_صبحي.jpg",
+    "page": "scholars/إسلام_صبحي/islam.html",
+    "audioServer": "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/",
+    "visible": true,
+    "order": 2,
+    "legacy": true
+  },
+  {
+    "id": "menshawy-mujawwad",
+    "name": "المنشاوي ( مجود )",
+    "image": "imges/mohamed-minshawy.jpg",
+    "page": "scholars/المنشاوي_مجود/menshawy.html",
+    "audioServer": "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/",
+    "visible": true,
+    "order": 3,
+    "legacy": true
+  },
+  {
+    "id": "yaser",
+    "name": "ياسر الدوسري",
+    "image": "imges/yaser.jpg",
+    "page": "scholars/yaser/yaser.html",
+    "audioServer": "https://server11.mp3quran.net/yasser/",
+    "visible": true,
+    "order": 4,
+    "legacy": true
+  },
+  {
+    "id": "husary",
+    "name": "محمود حصري",
+    "image": "imges/الحصري.jpg",
+    "page": "scholars/محمود_حصري/الحصري.html",
+    "audioServer": "https://server13.mp3quran.net/husr/",
+    "visible": true,
+    "order": 5,
+    "legacy": true
+  },
+  {
+    "id": "nafis",
+    "name": "احمد النفيس",
+    "image": "imges/احمد_النفيس.jpg",
+    "page": "scholars/nafis/nafis.html",
+    "audioServer": "https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/",
+    "visible": true,
+    "order": 6,
+    "legacy": true
+  },
+  {
+    "id": "mansour",
+    "name": "منصور السالمي",
+    "image": "imges/منصور السالمي.jpg",
+    "page": "scholars/Mansour/Mansour.html",
+    "audioServer": "https://server14.mp3quran.net/mansor/",
+    "visible": true,
+    "order": 7,
+    "legacy": true
+  },
+  {
+    "id": "abd-albasit",
+    "name": "عبدالباسط عبدالصمد",
+    "image": "imges/عبدالباسط_عبدالصمد.jpg",
+    "page": "scholars/abd-albasit/abd-albasit.html",
+    "audioServer": "https://server7.mp3quran.net/basit/",
+    "visible": true,
+    "order": 8,
+    "legacy": true
+  },
+  {
+    "id": "maher",
+    "name": "ماهر المعيقلي",
+    "image": "imges/Maher.jpeg",
+    "page": "scholars/maher/maher.html",
+    "audioServer": "https://server12.mp3quran.net/maher/",
+    "visible": true,
+    "order": 9,
+    "legacy": true
+  },
+  {
+    "id": "mashare",
+    "name": "مشاري راشد العفاسي",
+    "image": "imges/Mashare.jpeg",
+    "page": "scholars/mashare/mashare.html",
+    "audioServer": "https://server8.mp3quran.net/afs/",
+    "visible": true,
+    "order": 10,
+    "legacy": true
+  },
+  {
+    "id": "nasser",
+    "name": "ناصر القطامي",
+    "image": "imges/nasser.jpg",
+    "page": "scholars/nasser/nasser.html",
+    "audioServer": "https://server6.mp3quran.net/qtm/",
+    "visible": true,
+    "order": 11,
+    "legacy": true
+  },
+  {
+    "id": "ajam",
+    "name": "أحمد العجم",
+    "image": "imges/ajam.jpg",
+    "page": "scholars/ajam/ajam.html",
+    "audioServer": "https://server10.mp3quran.net/ajm/",
+    "visible": true,
+    "order": 12,
+    "legacy": true
+  },
+  {
+    "id": "salman-mutairi",
+    "name": "سليمان المطيري",
+    "image": "imges/سليمان_المطيري.jpg",
+    "page": "scholars/سليمان_المطيري/Salman-Mutairi.html",
+    "audioServer": "https://archive.org/download/salman-obaid-al-mutairi/",
+    "visible": true,
+    "order": 13,
+    "legacy": true
+  },
+  {
+    "id": "ghamdi",
+    "name": "سعد الغامدي",
+    "image": "imges/ghamdi.jpg",
+    "page": "scholars/ghamdi/ghamdi.html",
+    "audioServer": "https://server7.mp3quran.net/s_gmd/",
+    "visible": true,
+    "order": 14,
+    "legacy": true
+  },
+  {
+    "id": "abbad",
+    "name": "فارس عباد",
+    "image": "imges/abbad.jpeg",
+    "page": "scholars/abbad/abbad.html",
+    "audioServer": "https://server8.mp3quran.net/frs_a/",
+    "visible": true,
+    "order": 15,
+    "legacy": true
+  },
+  {
+    "id": "mohamed-abbada",
+    "name": "محمد عبادة",
+    "image": "imges/محمد-عبادة.jpg",
+    "page": "scholars/mohamed-abbada/mohamed-abbada.html",
+    "audioServer": "https://dn721808.ca.archive.org/0/items/z02402xxxxxxxxxxx/",
+    "visible": true,
+    "order": 16,
+    "legacy": true,
+    "audioType": "abada"
+  },
+  {
+    "id": "jaleel",
+    "name": "خالد الجليل",
+    "image": "imges/jaleel.jpg",
+    "page": "scholars/jaleel/jaleel.html",
+    "audioServer": "https://server10.mp3quran.net/jleel/",
+    "visible": true,
+    "order": 17,
+    "legacy": true
+  },
+  {
+    "id": "saleh",
+    "name": "حسن صالح",
+    "image": "imges/saleh.jpeg",
+    "page": "scholars/saleh/saleh.html",
+    "audioServer": "https://server16.mp3quran.net/h_saleh/Rewayat-Hafs-A-n-Assem/",
+    "visible": true,
+    "order": 18,
+    "legacy": true
+  },
+  {
+    "id": "baleela",
+    "name": "بندر بليلة",
+    "image": "imges/baleela.jpeg",
+    "page": "scholars/baleela/baleela.html",
+    "audioServer": "https://server6.mp3quran.net/balilah/",
+    "visible": true,
+    "order": 19,
+    "legacy": true
+  },
+  {
+    "id": "shuraim",
+    "name": "سعود الشريم",
+    "image": "imges/shuraim.jpeg",
+    "page": "scholars/shuraim/shuraim.html",
+    "audioServer": "https://server7.mp3quran.net/shur/",
+    "visible": true,
+    "order": 20,
+    "legacy": true
+  },
+  {
+    "id": "sudais",
+    "name": "عبدالرحمن السديس",
+    "image": "imges/sudais.jpg",
+    "page": "scholars/sudais/sudais.html",
+    "audioServer": "https://server11.mp3quran.net/sds/",
+    "visible": true,
+    "order": 21,
+    "legacy": true
+  },
+  {
+    "id": "awasi",
+    "name": "عبدالرحمن العوسي",
+    "image": "imges/awasi.jpeg",
+    "page": "scholars/awasi/awasi.html",
+    "audioServer": "https://server6.mp3quran.net/aloosi/",
+    "visible": true,
+    "order": 22,
+    "legacy": true
+  },
+  {
+    "id": "ayyub",
+    "name": "محمد أيوب",
+    "image": "imges/ayyub.jpg",
+    "page": "scholars/ayyub/ayyub.html",
+    "audioServer": "https://server8.mp3quran.net/ayyub/",
+    "visible": true,
+    "order": 23,
+    "legacy": true
+  },
+  {
+    "id": "jibreel",
+    "name": "محمد جبريل",
+    "image": "imges/jibreel.jpg",
+    "page": "scholars/jibreel/jibreel.html",
+    "audioServer": "https://server8.mp3quran.net/jbrl/",
+    "visible": true,
+    "order": 24,
+    "legacy": true
+  },
+  {
+    "id": "faisal",
+    "name": "فيصل الهاجري",
+    "image": "imges/faisal.jpeg",
+    "page": "scholars/faisal/faisal.html",
+    "audioServer": "https://server16.mp3quran.net/download/f_hajry/Rewayat-Hafs-A-n-Assem/",
+    "visible": true,
+    "order": 25,
+    "legacy": true
+  }
+]

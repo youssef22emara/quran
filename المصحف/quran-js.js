@@ -148,7 +148,37 @@ if (recitersBar) {
 // ===============================
 // اختيار القارئ وتحديث البيانات
 // ===============================
-document.querySelectorAll(".scholar-profile").forEach(el => {
+let userPickedReciter = false;
+
+// تطبيق بيانات القارئ على المشغل (الخادم، النوع، الاسم، الصورة)
+function applyReciter(el) {
+    currentReciterServer = el.dataset.server;
+    currentReciterType = el.dataset.type || "mp3quran";
+
+    const reciterNameText = el.querySelector(".scholar-name").innerText;
+    const reciterImgSrc = el.querySelector("img").src;
+
+    const reciterLabel = document.querySelector(".reciter-label");
+    if (reciterLabel) reciterLabel.innerText = "قارئ آخر: " + reciterNameText;
+
+    const reciterNameEl = document.getElementById("reciterName");
+    if (reciterNameEl) {
+        reciterNameEl.innerText = reciterNameText;
+        reciterNameEl.style.display = "block";
+    }
+
+    const miniReciterNameEl = document.getElementById("miniReciterName");
+    if (miniReciterNameEl) miniReciterNameEl.innerText = reciterNameText;
+
+    const reciterImageEl = document.getElementById("reciterImage");
+    if (reciterImageEl) reciterImageEl.src = reciterImgSrc;
+
+    const miniReciterImageEl = document.getElementById("miniReciterImage");
+    if (miniReciterImageEl) miniReciterImageEl.src = reciterImgSrc;
+}
+
+// ربط الضغط على عنصر قارئ (يُستدعى للقرّاء الموجودين وللقرّاء القادمين من data/reciters.json)
+function bindReciter(el) {
     el.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -164,39 +194,58 @@ document.querySelectorAll(".scholar-profile").forEach(el => {
 
         // إتمام الاختيار وإغلاق الدرج بعد تأخير بسيط للحركة
         setTimeout(() => {
-            currentReciterServer = this.dataset.server;
-            currentReciterType = this.dataset.type || "mp3quran";
-
-            const reciterNameText = this.querySelector(".scholar-name").innerText;
-            const reciterImgSrc = this.querySelector("img").src;
-
-            // تحديث التسميات
-            const reciterLabel = document.querySelector(".reciter-label");
-            if (reciterLabel) reciterLabel.innerText = "قارئ آخر: " + reciterNameText;
-
-            const reciterNameEl = document.getElementById("reciterName");
-            if (reciterNameEl) {
-                reciterNameEl.innerText = reciterNameText;
-                reciterNameEl.style.display = "block";
-            }
-
-            const miniReciterNameEl = document.getElementById("miniReciterName");
-            if (miniReciterNameEl) miniReciterNameEl.innerText = reciterNameText;
-
-            // تحديث الصور
-            const reciterImageEl = document.getElementById("reciterImage");
-            if (reciterImageEl) reciterImageEl.src = reciterImgSrc;
-
-            const miniReciterImageEl = document.getElementById("miniReciterImage");
-            if (miniReciterImageEl) miniReciterImageEl.src = reciterImgSrc;
-
-            // إغلاق الدرج
+            userPickedReciter = true;
+            applyReciter(this);
             scholarsDropdown.classList.remove("active");
-
             if (currentSurahNumber) playCurrentSurah();
         }, 250);
     });
-});
+}
+
+document.querySelectorAll(".scholar-profile").forEach(bindReciter);
+
+// ===============================
+// القرّاء من لوحة التحكم (data/reciters.json)
+// لو فشل التحميل تبقى القائمة المكتوبة في quran.html كما هي
+// ===============================
+(function loadRecitersFromData() {
+    if (!recitersBar) return;
+    fetch("../data/reciters.json", { cache: "no-cache" })
+        .then(r => (r.ok ? r.json() : Promise.reject(new Error("reciters.json " + r.status))))
+        .then(list => {
+            list = list.filter(r => r.visible !== false && r.audioServer);
+            if (!list.length) return;
+
+            recitersBar.textContent = "";
+            list.forEach(r => {
+                const a = document.createElement("a");
+                a.href = "#";
+                a.className = "scholar-profile";
+                a.dataset.reciter = r.name;
+                a.dataset.server = r.audioServer.replace(/\/?$/, "/");
+                if (r.audioType && r.audioType !== "mp3quran") a.dataset.type = r.audioType;
+
+                const img = document.createElement("img");
+                img.className = "scholar-image";
+                img.alt = r.name;
+                img.src = /^https?:/.test(r.image || "") ? r.image : "../" + encodeURI(r.image || "");
+
+                const name = document.createElement("span");
+                name.className = "scholar-name";
+                name.textContent = r.name;
+
+                a.append(img, name);
+                bindReciter(a);
+                recitersBar.appendChild(a);
+            });
+
+            // القارئ الأول هو الافتراضي (إلا لو المستخدم اختار قارئاً قبل وصول البيانات)
+            const first = recitersBar.querySelector(".scholar-profile");
+            first.classList.add("active-picker-item");
+            if (!userPickedReciter) applyReciter(first);
+        })
+        .catch(() => { /* القائمة اليدوية تكفي */ });
+})();
 
 function getAudioLink(server, number) {
     if (currentReciterType === "abada") {
