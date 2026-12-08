@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | نور الحياة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f5;--surface:#fff;--ink:#12261f;--muted:#5d7269;--line:#d5e2dc;--brand:#0b8a63;--brand-ink:#fff;--danger:#b3261e;--soft:#e3f3ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1713;--surface:#13231d;--ink:#e6f2ed;--muted:#8fa89d;--line:#25392f;--brand:#2fc593;--brand-ink:#06150f;--danger:#ff8a80;--soft:#18322a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:0 0 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+small{color:var(--muted);display:block;margin-top:4px}
+button{font:inherit;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.55;cursor:wait}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
+.item .t{flex:1;min-width:0}.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{color:var(--muted);font-size:.85rem}
+.preview{display:flex;gap:12px;align-items:center;margin-top:10px}
+.preview img{width:120px;border-radius:10px}
+.empty{color:var(--muted);text-align:center;padding:16px 0}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:520px;margin-inline:auto;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);display:none;z-index:9}
+#toast.err{background:var(--danger);color:#fff}
+
+.help{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.help summary{cursor:pointer;padding:12px 14px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--brand);transition:transform .2s}
+.help[open] summary::after{transform:rotate(45deg)}
+.help summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:12px}
+.help ol{margin:0;padding:0 34px 6px 14px}.help li{margin:8px 0}
+.help a{color:var(--brand)}.help small{padding:0 14px 12px}
+@media (prefers-reduced-motion:reduce){.help summary::after{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>لوحة تحكم نور الحياة</h1>
+  <button id="logout" hidden>تسجيل الخروج</button>
+</header>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="card">
+  <h2>الدخول بمفتاح GitHub</h2>
+  <label for="token">مفتاح الوصول (Fine-grained token)</label>
+  <input id="token" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_...">
+  <small>يحتاج صلاحية Contents: Read and write على هذا الريبو فقط. لا يُحفظ المفتاح في الكود ولا يُرسل لأي جهة غير GitHub.</small>
+  <div class="row">
+    <div><label for="repo">المستودع</label><input id="repo" dir="ltr" placeholder="اسم-الحساب/اسم-الريبو" autocomplete="off"></div>
+    <div><label for="branch">الفرع</label><input id="branch" dir="ltr" value="main"></div>
+  </div>
+  <label style="font-weight:400"><input id="remember" type="checkbox" style="width:auto"> تذكّرني على هذا الجهاز</label>
+  <p><button class="primary" id="loginBtn">دخول</button></p>
+  <details class="help">
+    <summary>كيف أحصل على مفتاح GitHub؟</summary>
+    <ol>
+      <li>سجّل الدخول إلى GitHub، ثم افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح جديد</a> (من صورة حسابك: Settings ثم Developer settings ثم Personal access tokens ثم Fine-grained tokens ثم Generate new token).</li>
+      <li>اكتب اسماً للمفتاح مثل <b>noor-admin</b>، واختر مدة الصلاحية (Expiration)، ويُفضّل 90 يوماً.</li>
+      <li>في <b>Repository access</b> اختر <b>Only select repositories</b>، ثم اختر ريبو الموقع فقط.</li>
+      <li>افتح <b>Permissions</b> ثم <b>Repository permissions</b>، واجعل <b>Contents</b> على <b>Read and write</b>. أما Metadata فتُفعَّل وحدها للقراءة.</li>
+      <li>اضغط <b>Generate token</b>، وانسخ المفتاح الذي يبدأ بـ <span dir="ltr">github_pat_</span> فوراً، لأنه لا يظهر مرة أخرى.</li>
+      <li>الصق المفتاح في الخانة أعلاه، واكتب اسم الريبو بصيغة <span dir="ltr">اسم-الحساب/اسم-الريبو</span>، ثم اضغط دخول.</li>
+    </ol>
+    <small>لا تشارك المفتاح مع أحد ولا تكتبه داخل أي ملف في الريبو. لو ضاع أو شككت فيه، احذفه من نفس الصفحة وأنشئ غيره.</small>
+  </details>
+
+</section>
+
+<!-- اللوحة -->
+<section id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabR" aria-selected="true">القرّاء</button>
+    <button role="tab" id="tabS" aria-selected="false">قصص الأنبياء</button>
+  </div>
+
+  <div id="paneR">
+    <div class="card">
+      <h2 id="rTitle">إضافة قارئ</h2>
+      <small id="rNote" hidden></small>
+      <div class="row">
+        <div><label for="rName">اسم القارئ</label><input id="rName" placeholder="مثال: ماهر المعيقلي"></div>
+        <div><label for="rSlug">المعرّف بالإنجليزية</label><input id="rSlug" dir="ltr" placeholder="maher"></div>
+      </div>
+      <label for="rImgFile">صورة القارئ</label>
+      <input id="rImgFile" type="file" accept="image/*">
+      <small>الصورة تُرفع إلى مجلد imges، أو ضع رابط/مسار صورة جاهزة:</small>
+      <input id="rImgUrl" dir="ltr" placeholder="https://...">
+      <label for="rAudio">رابط مجلد الصوت</label>
+      <input id="rAudio" dir="ltr" placeholder="https://server14.mp3quran.net/mansor/">
+      <small>المجلد الذي فيه ملفات السور، ويُضاف إليه 001.mp3 حتى 114.mp3 تلقائياً.</small>
+      <p style="margin:8px 0 0"><button type="button" id="testR">تجربة الرابط</button></p>
+      <p><button class="primary" id="addR">إضافة القارئ</button> <button type="button" id="cancelR">إلغاء</button></p>
+    </div>
+    <div class="card"><h2>القرّاء</h2><div id="listR"></div></div>
+  </div>
+
+  <div id="paneS" hidden>
+    <div class="card">
+      <h2>إضافة قصة من يوتيوب</h2>
+      <label for="sUrl">رابط الفيديو</label>
+      <input id="sUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+      <div class="preview" id="sPrev" hidden><img id="sThumb" alt=""><small id="sInfo"></small></div>
+      <label for="sTitle">عنوان القصة</label>
+      <input id="sTitle" placeholder="يُملأ تلقائياً من يوتيوب، ويمكنك تعديله">
+      <label for="sDesc">وصف قصير (اختياري)</label>
+      <textarea id="sDesc" rows="2"></textarea>
+      <p><button class="primary" id="addS">إضافة القصة</button></p>
+    </div>
+    <div class="card"><h2>القصص الحالية في اللوحة</h2><div id="listS"></div></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let cfg = null;
+const store = { reciters: { list: [], sha: null }, stories: { list: [], sha: null } };
+const FILES = { reciters: 'data/reciters.json', stories: 'data/stories.json' };
+
+/* ---------- أدوات ---------- */
+function toast(msg, err) {
+  const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block';
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.style.display = 'none', 4500);
+}
+const toB64 = s => { let r = ''; new TextEncoder().encode(s).forEach(c => r += String.fromCharCode(c)); return btoa(r); };
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+
+async function gh(path, opt = {}) {
+  const res = await fetch('https://api.github.com/repos/' + cfg.repo + path, {
+    ...opt,
+    headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }
+  });
+  if (res.status === 404 && opt.allow404) return null;
+  if (!res.ok) {
+    let m = res.status + ''; try { m = (await res.json()).message || m; } catch (e) {}
+    if (res.status === 401) m = 'المفتاح غير صالح أو منتهي';
+    if (res.status === 403 || res.status === 404) m += ' — تأكد من صلاحية Contents: Read and write';
+    if (res.status === 409 || res.status === 422) m = 'تعارض في الحفظ، أعد تحميل الصفحة وحاول مجدداً';
+    throw new Error(m);
+  }
+  return res.json();
+}
+const ref = () => '?ref=' + encodeURIComponent(cfg.branch);
+
+async function load(key) {
+  const r = await gh('/contents/' + FILES[key] + ref(), { allow404: true });
+  store[key] = r ? { list: JSON.parse(fromB64(r.content)), sha: r.sha } : { list: [], sha: null };
+}
+async function save(key, msg) {
+  const body = { message: msg, content: toB64(JSON.stringify(store[key].list, null, 2)), branch: cfg.branch };
+  if (store[key].sha) body.sha = store[key].sha;
+  const r = await gh('/contents/' + FILES[key], { method: 'PUT', body: JSON.stringify(body) });
+  store[key].sha = r.content.sha;
+}
+async function putFile(path, b64, msg) {
+  const enc = path.split('/').map(encodeURIComponent).join('/');
+  const old = await gh('/contents/' + enc + ref(), { allow404: true });
+  const body = { message: msg, content: b64, branch: cfg.branch };
+  if (old && old.sha) body.sha = old.sha;
+  await gh('/contents/' + enc, { method: 'PUT', body: JSON.stringify(body) });
+}
+async function fileExists(path) {
+  return !!(await gh('/contents/' + path.split('/').map(encodeURIComponent).join('/') + ref(), { allow404: true }));
+}
+async function delFile(path, msg) {
+  const enc = path.split('/').map(encodeURIComponent).join('/');
+  const old = await gh('/contents/' + enc + ref(), { allow404: true });
+  if (!old || !old.sha) return;
+  await gh('/contents/' + enc, { method: 'DELETE', body: JSON.stringify({ message: msg, sha: old.sha, branch: cfg.branch }) });
+}
+async function uploadImage(file, slug) {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = 'imges/' + slug + '.' + ext;
+  await putFile(path, await fileB64(file), 'إضافة صورة القارئ ' + slug);
+  return path;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* صفحة القارئ المُنشأة: نفس تصميم صفحة منصور السالمي، والمشغّل من js/reciter-player.js */
+function pageHtml(r) {
+  const site = 'https://muslim.giize.com/';
+  const local = !/^https?:/.test(r.image);
+  const img = esc(local ? '../../' + encodeURI(r.image) : r.image);
+  const og = esc(local ? site + encodeURI(r.image) : r.image);
+  const url = site + 'scholars/' + r.id + '/' + r.id + '.html';
+  const n = esc(r.name);
+  const t = esc('الشيخ ' + r.name + ' - القرآن الكريم كاملاً بصوته | استماع أونلاين | نور الحياة');
+  const d = esc('استمع إلى القرآن الكريم كاملاً بصوت الشيخ ' + r.name + ' أونلاين، جميع سور المصحف الشريف على موقع نور الحياة.');
+  const data = JSON.stringify({ id: r.id, name: r.name, audioServer: r.audioServer || '' }).replace(/</g, '\\u003c');
+  return `<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${t}</title>
+    <meta name="description" content="${d}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="${url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="نور الحياة" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="${t}" />
+    <meta property="og:description" content="${d}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${og}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${og}" />
+    <meta name="twitter:title" content="${t}" />
+    <meta name="twitter:description" content="${d}" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../../imges/logo.ico" />
+  </head>
+  <body>
+    <site-header></site-header>
+    <div class="scholar-page">
+      <div class="scholar-header">
+        <img src="${img}" alt="${n}" class="scholar-image" />
+        <div class="scholar-info"><h1>الشيخ ${n}</h1></div>
+      </div>
+      <div class="audio-section">
+        <div class="audio-player">
+          <div class="disc">
+            <div class="disc-ring"></div>
+            <img src="${img}" alt="${n}" class="player-image disc-image" />
+          </div>
+          <h3 id="current-surah">اختر سورة للاستماع</h3>
+          <div class="controls main-controls">
+            <div class="control-item">
+              <a id="download-btn" class="btn btn-download" href="#" download title="تحميل"><i class="fa-solid fa-download"></i></a>
+              <span class="control-label">تحميل</span>
+            </div>
+            <div class="control-item">
+              <button id="play-pause" class="btn btn-play" aria-label="تشغيل/إيقاف"><i class="fa-solid fa-play"></i></button>
+              <span class="control-label">تشغيل / إيقاف</span>
+            </div>
+            <div class="control-item">
+              <button id="repeat-btn" type="button" class="btn btn-repeat" title="تكرار السورة" aria-pressed="false"><i class="fa-solid fa-repeat"></i></button>
+              <span class="control-label">تكرار</span>
+            </div>
+          </div>
+          <div class="progress-row">
+            <span id="current-time">00:00</span>
+            <input type="range" id="progress" min="0" max="100" value="0" />
+            <span id="duration">00:00</span>
+          </div>
+          <audio id="quran-audio">متصفحك لا يدعم تشغيل الصوت.</audio>
+        </div>
+        <div class="surah-list">
+          <h2>اختر سورة للاستماع</h2>
+          <ul id="surah-ul"></ul>
+        </div>
+      </div>
+    </div>
+    <bottom-nav></bottom-nav>
+    <script>window.RECITER = ${data};<\/script>
+    <script src="../../js/components.js"><\/script>
+    <script src="../../js/reciter-player.js"><\/script>
+    <script src="../../js/site-ui.js"><\/script>
+  </body>
+</html>
+`;
+}
+
+function busy(btn, on) { btn.disabled = on; }
+
+/* ---------- الدخول ---------- */
+async function enter(c) {
+  cfg = c;
+  const info = await gh('');
+  if (!info.permissions || !info.permissions.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على المستودع');
+  await Promise.all([load('reciters'), load('stories')]);
+  $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
+  renderR(); renderS();
+}
+$('#loginBtn').onclick = async e => {
+  const c = { token: $('#token').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
+  if (!c.token) return toast('أدخل مفتاح GitHub', true);
+  busy(e.target, true);
+  try {
+    await enter(c);
+    (($('#remember').checked) ? localStorage : sessionStorage).setItem('noor_admin', JSON.stringify(c));
+  } catch (err) { toast(err.message, true); }
+  busy(e.target, false);
+};
+$('#logout').onclick = () => { localStorage.removeItem('noor_admin'); sessionStorage.removeItem('noor_admin'); location.reload(); };
+(async () => {
+  let s = null;
+  try { s = localStorage.getItem('noor_admin') || sessionStorage.getItem('noor_admin'); } catch (e) {}
+  if (s) { try { await enter(JSON.parse(s)); } catch (err) { toast(err.message, true); } }
+})();
+
+/* ---------- التبويبات ---------- */
+function tab(r) {
+  $('#paneR').hidden = !r; $('#paneS').hidden = r;
+  $('#tabR').setAttribute('aria-selected', r); $('#tabS').setAttribute('aria-selected', !r);
+}
+$('#tabR').onclick = () => tab(true); $('#tabS').onclick = () => tab(false);
+
+/* ---------- عرض القوائم ---------- */
+function row(img, title, sub, actions) {
+  const d = document.createElement('div'); d.className = 'item';
+  const i = document.createElement('img'); i.src = img; i.alt = ''; i.loading = 'lazy';
+  const t = document.createElement('div'); t.className = 't';
+  const b = document.createElement('b'); b.textContent = title;
+  const s = document.createElement('span'); s.textContent = sub;
+  t.append(b, s); d.append(i, t);
+  actions.forEach(([label, fn, cls]) => {
+    const x = document.createElement('button'); x.textContent = label; if (cls) x.className = cls; x.onclick = fn; d.append(x);
+  });
+  return d;
+}
+const imgSrc = p => /^https?:/.test(p || '') ? p : '/' + encodeURI(p || '');
+
+async function mutate(fn, msg) {
+  const before = JSON.parse(JSON.stringify(store.reciters.list));
+  let ok = true;
+  try { fn(store.reciters.list); await save('reciters', msg); toast('تم الحفظ، وسيظهر التغيير بعد النشر'); }
+  catch (err) { store.reciters.list = before; toast(err.message, true); ok = false; }
+  renderR(); return ok;
+}
+function move(k, d) { mutate(l => { [l[k], l[k + d]] = [l[k + d], l[k]]; l.forEach((x, n) => x.order = n + 1); }, 'ترتيب القرّاء'); }
+
+function renderR() {
+  const box = $('#listR'); box.textContent = '';
+  const L = store.reciters.list;
+  if (!L.length) { box.innerHTML = '<div class="empty">لا يوجد قرّاء بعد.</div>'; return; }
+  L.forEach((r, k) => {
+    const acts = [];
+    if (k > 0) acts.push(['↑', () => move(k, -1)]);
+    if (k < L.length - 1) acts.push(['↓', () => move(k, 1)]);
+    acts.push(['تعديل', () => editR(r)]);
+    acts.push([r.visible === false ? 'إظهار' : 'إخفاء', () => mutate(l => { l[k].visible = l[k].visible === false; }, 'تغيير ظهور: ' + r.name)]);
+    if (!r.legacy) acts.push(['حذف', () => delR(r), 'danger']);
+    box.append(row(imgSrc(r.image), r.name + (r.visible === false ? ' (مخفي)' : ''), r.id + (r.audioServer ? '' : ' — بدون رابط صوت'), acts));
+  });
+}
+async function delR(r) {
+  if (!confirm('حذف «' + r.name + '» وصفحته وصورته نهائياً؟')) return;
+  if (!(await mutate(l => l.splice(l.findIndex(x => x.id === r.id), 1), 'حذف القارئ: ' + r.name))) return;
+  try {
+    if (r.page) await delFile(r.page, 'حذف صفحة ' + r.name);
+    if (/^imges\//.test(r.image || '')) await delFile(r.image, 'حذف صورة ' + r.name);
+  } catch (e) { toast('حُذف القارئ، لكن تعذّر حذف بعض ملفاته: ' + e.message, true); }
+}
+function renderS() {
+  const box = $('#listS'); box.textContent = '';
+  if (!store.stories.list.length) { box.innerHTML = '<div class="empty">لا توجد قصص مضافة بعد. الصق رابط فيديو من يوتيوب لتبدأ.</div>'; return; }
+  store.stories.list.forEach(s => box.append(row(s.thumb, s.title, 'youtube.com/watch?v=' + s.id, [['حذف', () => delS(s), 'danger']])));
+}
+async function delS(s) {
+  if (!confirm('حذف «' + s.title + '» نهائياً؟')) return;
+  const before = store.stories.list;
+  store.stories.list = before.filter(x => x.id !== s.id);
+  try { await save('stories', 'حذف: ' + s.title); renderS(); toast('تم الحذف، وسيتحدّث الموقع بعد النشر'); }
+  catch (err) { store.stories.list = before; toast(err.message, true); }
+}
+
+/* ---------- إضافة / تعديل قارئ ---------- */
+let editing = null;
+function editR(r) {
+  editing = r.id; tab(true);
+  $('#rTitle').textContent = 'تعديل: ' + r.name; $('#addR').textContent = 'حفظ التعديل';
+  $('#rName').value = r.name; $('#rSlug').value = r.id; $('#rSlug').disabled = true;
+  $('#rImgUrl').value = r.image || ''; $('#rImgFile').value = ''; $('#rAudio').value = r.audioServer || '';
+  const n = $('#rNote'); n.hidden = !r.legacy;
+  n.textContent = 'قارئ قديم: صفحته الحالية لها ملف JS خاص بها، فالتعديل هنا يغيّر ظهوره في الصفحة الرئيسية ورابط الصوت المحفوظ له فقط.';
+  $('#rName').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#rName').focus();
+}
+function resetR() {
+  editing = null; $('#rTitle').textContent = 'إضافة قارئ'; $('#addR').textContent = 'إضافة القارئ'; $('#rSlug').disabled = false; $('#rNote').hidden = true;
+  ['#rName', '#rSlug', '#rImgFile', '#rImgUrl', '#rAudio'].forEach(s => $(s).value = '');
+}
+$('#cancelR').onclick = resetR;
+$('#testR').onclick = () => {
+  let b = $('#rAudio').value.trim();
+  if (!b) return toast('اكتب رابط مجلد الصوت أولاً', true);
+  if (!/\/$/.test(b)) b += '/';
+  const a = new Audio(); let done = false;
+  const end = ok => { if (done) return; done = true; a.src = ''; toast(ok ? 'الرابط يعمل: تم الوصول لسورة الفاتحة' : 'تعذّر الوصول إلى ' + b + '001.mp3', !ok); };
+  a.addEventListener('loadedmetadata', () => end(true)); a.addEventListener('error', () => end(false));
+  setTimeout(() => end(false), 10000); a.preload = 'metadata'; a.src = b + '001.mp3';
+};
+$('#addR').onclick = async e => {
+  const name = $('#rName').value.trim();
+  const slug = editing || $('#rSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (!name) return toast('اكتب اسم القارئ', true);
+  if (!slug) return toast('اكتب المعرّف بالإنجليزية (يصبح اسم المجلد والصفحة)', true);
+  if (!editing && store.reciters.list.some(r => r.id === slug)) return toast('هذا المعرّف مستخدم من قبل', true);
+  busy(e.target, true);
+  const before = store.reciters.list.slice();
+  try {
+    const old = before.find(r => r.id === slug) || null;
+    const audio = $('#rAudio').value.trim();
+    const f = $('#rImgFile').files[0];
+    let image = $('#rImgUrl').value.trim();
+    if (!old || !old.legacy) {
+      if (!f && !image) throw new Error('ارفع صورة القارئ');
+      if (!audio) throw new Error('أدخل رابط مجلد الصوت');
+    }
+    const item = Object.assign({ visible: true, added: new Date().toISOString() }, old || {}, { id: slug, name, audioServer: audio });
+    if (!old) {
+      item.page = 'scholars/' + slug + '/' + slug + '.html';
+      if (await fileExists(item.page)) throw new Error('يوجد ملف بنفس المسار ' + item.page + '، غيّر المعرّف');
+    }
+    if (f) image = await uploadImage(f, slug);
+    item.image = image || (old && old.image) || '';
+    if (!item.legacy) await putFile(item.page, toB64(pageHtml(item)), 'صفحة القارئ: ' + name);
+    const list = before.slice();
+    const i = list.findIndex(r => r.id === slug);
+    if (i > -1) list[i] = item; else list.push(item);
+    list.forEach((x, n) => x.order = n + 1);
+    store.reciters.list = list;
+    await save('reciters', (old ? 'تعديل القارئ: ' : 'إضافة القارئ: ') + name);
+    renderR(); resetR();
+    toast('تم الحفظ، وسيظهر القارئ بعد نشر Vercel (دقيقة تقريباً)');
+  } catch (err) { store.reciters.list = before; toast(err.message, true); }
+  busy(e.target, false);
+};
+
+/* ---------- إضافة قصة ---------- */
+function ytId(u) {
+  const m = u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+let lastId = null;
+$('#sUrl').addEventListener('input', async () => {
+  const id = ytId($('#sUrl').value.trim());
+  if (!id || id === lastId) { if (!id) $('#sPrev').hidden = true; return; }
+  lastId = id;
+  $('#sThumb').src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  $('#sPrev').hidden = false; $('#sInfo').textContent = 'جاري جلب العنوان...';
+  try {
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
+    const j = await r.json();
+    if (!$('#sTitle').value) $('#sTitle').value = j.title;
+    $('#sInfo').textContent = j.author_name || '';
+  } catch (e) { $('#sInfo').textContent = 'تعذّر جلب العنوان تلقائياً، اكتبه يدوياً'; }
+});
+$('#addS').onclick = async e => {
+  const id = ytId($('#sUrl').value.trim());
+  const title = $('#sTitle').value.trim();
+  if (!id) return toast('رابط يوتيوب غير صحيح', true);
+  if (!title) return toast('اكتب عنوان القصة', true);
+  if (store.stories.list.some(s => s.id === id)) return toast('هذه القصة مضافة من قبل', true);
+  busy(e.target, true);
+  try {
+    store.stories.list.push({ id, title, description: $('#sDesc').value.trim(), url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', added: new Date().toISOString() });
+    await save('stories', 'إضافة قصة: ' + title);
+    renderS(); ['#sUrl', '#sTitle', '#sDesc'].forEach(s => $(s).value = ''); $('#sPrev').hidden = true; lastId = null;
+    toast('تمت إضافة القصة، وستظهر بعد النشر');
+  } catch (err) { store.stories.list.pop(); toast(err.message, true); }
+  busy(e.target, false);
+};
+</script>
+</body>
+</html>
