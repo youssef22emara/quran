@@ -1,20 +1,20 @@
 [
   {
-    "id": "menshawy",
-    "name": "محمد صديق المنشاوي",
-    "image": "imges/menshawy.jpg",
-    "page": "scholars/menshawy/menshawy.html",
-    "audioServer": "https://server10.mp3quran.net/minsh/",
-    "visible": true,
-    "order": 1,
-    "legacy": true
-  },
-  {
     "id": "islam-sobhy",
     "name": "إسلام صبحي",
     "image": "imges/اسلام_صبحي.jpg",
     "page": "scholars/إسلام_صبحي/islam.html",
     "audioServer": "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/",
+    "visible": true,
+    "order": 1,
+    "legacy": true
+  },
+  {
+    "id": "menshawy",
+    "name": "محمد صديق المنشاوي",
+    "image": "imges/menshawy.jpg",
+    "page": "scholars/menshawy/menshawy.html",
+    "audioServer": "https://server10.mp3quran.net/minsh/",
     "visible": true,
     "order": 2,
     "legacy": true
