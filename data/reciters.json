@@ -20,6 +20,16 @@
     "legacy": true
   },
   {
+    "id": "menshawy",
+    "name": "محمد صديق المنشاوي",
+    "image": "imges/menshawy.jpg",
+    "page": "scholars/menshawy/menshawy.html",
+    "audioServer": "https://server10.mp3quran.net/minsh/",
+    "visible": true,
+    "order": 3,
+    "legacy": true
+  },
+  {
     "visible": true,
     "added": "2026-12-08T07:29:24.856Z",
     "id": "menshawy-mujawwad",
@@ -27,16 +37,6 @@
     "image": "imges/mohamed-minshawy.jpg",
     "page": "scholars/المنشاوي_مجود/menshawy.html",
     "audioServer": "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/",
-    "order": 3,
-    "legacy": true
-  },
-  {
-    "id": "menshawy",
-    "name": "محمد صديق المنشاوي",
-    "image": "imges/menshawy.jpg",
-    "page": "scholars/menshawy/menshawy.html",
-    "audioServer": "https://server10.mp3quran.net/minsh/",
-    "visible": true,
     "order": 4,
     "legacy": true
   },
