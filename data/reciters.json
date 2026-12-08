@@ -246,7 +246,7 @@
     "image": "imges/faisal.jpeg",
     "page": "scholars/faisal/faisal.html",
     "audioServer": "https://server16.mp3quran.net/download/f_hajry/Rewayat-Hafs-A-n-Assem/",
-    "visible": true,
+    "visible": false,
     "order": 25,
     "legacy": true
   },
