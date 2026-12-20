@@ -21,7 +21,8 @@
   }
   window.NoorData = {
     reciters: function () { return get('reciters').then(function (l) { return l.filter(function (r) { return r.visible !== false; }); }); },
-    stories: function () { return get('stories'); },
+    videos: function () { return get('videos'); },
+    lists: function () { return get('lists'); },
     path: path,
     audioUrl: audioUrl
   };

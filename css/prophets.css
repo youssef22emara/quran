@@ -1,44 +1,191 @@
-/* صفحة قصص الأنبياء: تعتمد على متغيرات وأصناف styles.css (video-card وvideo-modal وغيرها) */
-.main.prophets-main { max-width: 1000px; }
+/* صفحة الفيديو (على طراز يوتيوب): تعتمد على متغيرات styles.css فتتبع الوضع الفاتح والداكن */
+.yt-wrap { max-width: 1400px; margin: 0 auto; padding-inline: 16px; }
+.yt-main { outline: none; min-height: 60vh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.yt-wrap a, .yt-chips a { text-decoration: none; }
 
-.prophets-main h1.section-title { font-size: 22px; }
-.p-count { font-size: 13px; color: var(--text3); font-weight: 500; }
-.p-intro { color: var(--text3); font-size: 14px; line-height: 1.9; margin: -4px 0 16px; }
-
-.p-search { position: relative; margin-bottom: 18px; }
-.p-search i {
-  position: absolute; inset-inline-start: 16px; top: 50%;
-  transform: translateY(-50%); color: var(--text4); pointer-events: none;
-}
-.p-search input {
+/* ---------- البحث ---------- */
+.yt-search { position: relative; max-width: 620px; margin: 14px auto 12px 0; }
+.yt-search > i { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--text4); pointer-events: none; }
+.yt-search input {
   width: 100%; font: inherit; font-size: 14px; color: var(--text);
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 13px 16px; padding-inline-start: 44px;
-  transition: border-color .2s, box-shadow .2s;
+  background: var(--bg3); border: 1px solid transparent; border-radius: 999px;
+  padding: 12px 44px; transition: border-color .2s, background .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
 }
-.p-search input::placeholder { color: var(--text4); }
-.p-search input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-glow); }
+.yt-search input::-webkit-search-cancel-button { display: none; }
+.yt-search input::placeholder { color: var(--text3); }
+.yt-search input:focus { outline: none; background: var(--card); border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-glow); }
+.yt-clear { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; color: var(--text3); display: grid; place-items: center; }
+.yt-clear:hover { background: var(--emerald-glow); color: var(--emerald); }
 
-.prophets-grid {
-  display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+/* ---------- شريط القوائم (لاصق تحت الهيدر) ---------- */
+.yt-chips { position: sticky; top: var(--header-h); z-index: 900; background: var(--bg); border-bottom: 1px solid var(--border); }
+.yt-chips-in {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  max-width: 1400px; margin: 0 auto; padding: 10px 16px;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+          mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
 }
-.prophets-grid .video-card { width: auto; }
-.prophets-grid .video-thumb { height: auto; aspect-ratio: 16 / 9; }
-.prophets-grid .video-card:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
-.prophets-grid .video-title { min-height: 2.8em; }
-
-.p-state { text-align: center; color: var(--text3); padding: 40px 12px; font-size: 14px; line-height: 1.9; }
-.p-state:empty { display: none; }
-.p-state button {
-  margin-top: 12px; padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 13px;
-  color: var(--emerald); background: var(--emerald-glow); border: 1px solid var(--border2);
+.yt-chips-in::-webkit-scrollbar { display: none; }
+.yt-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
+  border-radius: 10px; background: var(--bg3); color: var(--text);
+  font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s;
 }
-.p-state button:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
-.video-modal-close:focus-visible { outline: 3px solid var(--emerald-light); outline-offset: 2px; }
+.yt-chip i { font-size: 12px; opacity: .8; }
+.yt-chip:hover { background: var(--emerald-glow); color: var(--emerald-dark); }
+.yt-chip.on, .yt-chip.on:hover { background: var(--emerald); color: #fff; }
+.yt-chip:focus-visible, .yt-btn:focus-visible, .yt-thumb:focus-visible, .yt-title:focus-visible, .yt-link:focus-visible, .yt-more:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
 
-@media (max-width: 420px) {
-  .prophets-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .prophets-grid .video-info { padding: 8px 9px; }
-  .prophets-grid .video-title { font-size: 12px; }
+/* ---------- شبكة البطاقات ---------- */
+.yt-view { animation: ytIn .3s ease both; }
+@keyframes ytIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.yt-grid {
+  display: grid; gap: 26px 16px; padding: 18px 0 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+.yt-card { min-width: 0; }
+.yt-thumb {
+  position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px;
+  overflow: hidden; background: var(--bg3);
+}
+.yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.yt-ph { width: 100%; height: 100%; display: grid; place-items: center; font-size: 34px; color: rgba(255,255,255,.88); background: linear-gradient(135deg, var(--emerald-dark), var(--teal)); }
+.yt-play {
+  position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font-size: 15px;
+  opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.yt-play i { margin-inline-start: -2px; }
+@media (hover: hover) {
+  .yt-card:hover .yt-thumb img { transform: scale(1.04); }
+  .yt-card:hover .yt-play { opacity: 1; transform: none; }
+}
+.yt-badge {
+  position: absolute; inset-block-end: 8px; inset-inline-start: 8px; display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+}
+.yt-meta { display: flex; gap: 12px; padding-top: 12px; }
+.yt-avatar {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 15px; user-select: none;
+}
+.yt-text { min-width: 0; flex: 1; }
+.yt-title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--text);
+}
+.yt-title:hover { color: var(--emerald); }
+.yt-sub { font-size: 12.5px; color: var(--text3); line-height: 1.7; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* هيكل التحميل */
+.yt-sk .yt-thumb, .yt-sk .sk { background: linear-gradient(90deg, var(--bg3) 25%, var(--card2) 50%, var(--bg3) 75%); background-size: 200% 100%; animation: ytSh 1.3s linear infinite; }
+.yt-sk .sk { height: 12px; border-radius: 6px; margin-top: 8px; }
+.yt-sk .sk.s { width: 60%; }
+.yt-sk .yt-avatar { background: var(--bg3); }
+@keyframes ytSh { to { background-position: -200% 0; } }
+
+/* ---------- رأس القائمة والحالات ---------- */
+.yt-head { padding: 22px 0 2px; }
+.yt-head h1 { font-size: 24px; font-weight: 800; line-height: 1.4; }
+.yt-head p { color: var(--text3); font-size: 14px; line-height: 1.9; margin-top: 6px; max-width: 70ch; }
+.yt-count { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--emerald-dark); background: var(--emerald-glow); padding: 4px 12px; border-radius: 999px; }
+[data-theme="dark"] .yt-count { color: var(--emerald-light); }
+.yt-empty { text-align: center; color: var(--text3); padding: 56px 12px; line-height: 2; }
+.yt-empty i { display: block; font-size: 38px; color: var(--text4); margin-bottom: 10px; }
+.yt-empty strong { display: block; color: var(--text); font-size: 16px; }
+.yt-empty .yt-btn { margin-top: 14px; }
+.yt-morewrap { text-align: center; padding: 10px 0 24px; }
+
+/* بطاقة القائمة */
+.yt-lstack { position: relative; margin-top: 8px; }
+.yt-lstack::before, .yt-lstack::after { content: ""; position: absolute; top: -7px; height: 12px; border-radius: 10px 10px 0 0; background: var(--border2); }
+.yt-lstack::before { inset-inline: 8%; opacity: .55; top: -8px; }
+.yt-lstack::after { inset-inline: 4%; opacity: .9; top: -4px; background: var(--emerald-glow); }
+.yt-lbar {
+  position: absolute; inset-inline: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 12px 9px; color: #fff; font-size: 12.5px; font-weight: 600;
+  background: linear-gradient(to top, rgba(0,0,0,.72), transparent);
+}
+.yt-ldesc { font-size: 13px; color: var(--text3); line-height: 1.8; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.yt-lcard .yt-meta { padding-top: 14px; display: block; }
+
+/* ---------- صفحة المشاهدة ---------- */
+.yt-watch { display: grid; gap: 24px; padding: 16px 0 30px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .yt-watch { grid-template-columns: minmax(0, 1fr) 390px; gap: 30px; } }
+.yt-player { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.yt-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-player.is-audio { aspect-ratio: auto; background: linear-gradient(135deg, #064e3b, #0f766e); }
+.yt-audio { display: flex; flex-direction: column; gap: 18px; padding: 22px; color: #fff; }
+.yt-audio-top { display: flex; align-items: center; gap: 16px; }
+.yt-audio-cover { flex: none; width: 96px; height: 96px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 34px; }
+.yt-audio-cover img { width: 100%; height: 100%; object-fit: cover; }
+.yt-audio-title { font-size: 17px; font-weight: 700; line-height: 1.6; }
+.yt-audio audio { width: 100%; }
+.yt-wtitle { font-size: 20px; font-weight: 700; line-height: 1.55; margin: 14px 0 10px; }
+.yt-chrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.yt-ch { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.yt-chname { font-weight: 700; font-size: 15px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.yt-chname:hover { color: var(--emerald); }
+.yt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.yt-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  background: var(--bg3); color: var(--text); font-size: 13px; font-weight: 600; transition: background .2s, color .2s;
+}
+.yt-btn:hover { background: var(--emerald-glow); color: var(--emerald-dark); }
+.yt-btn.pri { background: var(--emerald); color: #fff; }
+.yt-btn.pri:hover { background: var(--emerald-dark); color: #fff; }
+.yt-box { margin-top: 14px; background: var(--bg3); border-radius: 14px; padding: 14px 16px; }
+.yt-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.yt-tag { font-size: 12.5px; font-weight: 600; color: var(--emerald-dark); }
+[data-theme="dark"] .yt-tag { color: var(--emerald-light); }
+.yt-tag:hover { text-decoration: underline; }
+.yt-desc { margin-top: 8px; white-space: pre-line; font-size: 14px; line-height: 1.95; color: var(--text2); overflow-wrap: anywhere; }
+.yt-desc.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.yt-more { margin-top: 6px; color: var(--emerald); font-weight: 700; font-size: 13px; }
+.yt-credits { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 14px; padding: 4px 16px; }
+.yt-crow { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 13px 0; border-top: 1px solid var(--border); }
+.yt-crow:first-child { border-top: 0; }
+.yt-crow dt { flex: 0 0 86px; color: var(--text3); font-size: 13px; font-weight: 600; padding-top: 6px; }
+.yt-crow dd { flex: 1 1 200px; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; min-width: 0; }
+.yt-link, .yt-person {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.yt-link { color: var(--emerald-dark); background: var(--emerald-glow2); border: 1px solid var(--border2); transition: background .2s; }
+[data-theme="dark"] .yt-link { color: var(--emerald-light); }
+.yt-link:hover { background: var(--emerald-glow); }
+.yt-link i { font-size: 11px; opacity: .75; }
+.yt-person { background: var(--bg3); color: var(--text); }
+
+.yt-next h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.yt-ncard { display: flex; gap: 10px; margin-bottom: 14px; }
+.yt-ncard .yt-thumb { flex: 0 0 168px; border-radius: 10px; }
+.yt-ncard .yt-text { padding-top: 2px; }
+.yt-ncard .yt-title { font-size: 13.5px; }
+
+.yt-toast {
+  position: fixed; inset-inline: 16px; bottom: calc(var(--nav-h) + 24px); margin-inline: auto; width: fit-content; max-width: 90%;
+  background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2000;
+}
+.yt-toast.show { opacity: 1; transform: none; }
+@media (min-width: 900px) { .yt-toast { bottom: 28px; } }
+
+/* ---------- الموبايل: صور بعرض الشاشة مثل يوتيوب ---------- */
+@media (max-width: 599px) {
+  .yt-grid { grid-template-columns: 1fr; gap: 22px; padding-top: 12px; }
+  .yt-grid .yt-thumb, .yt-player { margin-inline: -16px; border-radius: 0; }
+  .yt-wtitle { font-size: 18px; }
+  .yt-head h1 { font-size: 21px; }
+  .yt-ncard .yt-thumb { flex-basis: 140px; }
+  .yt-crow dt { flex-basis: 100%; padding-top: 0; }
+  .yt-lstack::before, .yt-lstack::after { display: none; }
+  .yt-lstack { margin-top: 0; }
+  .yt-audio-cover { width: 76px; height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yt-view, .yt-sk .yt-thumb, .yt-sk .sk { animation: none; }
+  .yt-thumb img, .yt-play, .yt-toast, .yt-chip { transition: none; }
 }

@@ -1,250 +1,396 @@
 [
   {
+    "id": "rsulj59U72g",
+    "kind": "video",
+    "title": "فيديو بدون عنوان",
+    "description": "",
+    "url": "https://www.youtube.com/watch?v=rsulj59U72g",
+    "thumb": "https://i.ytimg.com/vi/rsulj59U72g/hqdefault.jpg",
+    "lists": [
+      "who-is-allah"
+    ],
+    "channel": {
+      "name": "الغافري QQQ",
+      "url": "https://www.youtube.com/@alghafriQQQ"
+    },
+    "presenters": [
+      {
+        "name": "الغافري QQQ",
+        "url": "https://www.youtube.com/@alghafriQQQ"
+      }
+    ],
+    "added": "2026-12-20T12:00:00.000Z"
+  },
+  {
     "id": "RgWwS1zd4fg",
+    "kind": "video",
     "title": "فيلم كامل عن قصة النبي \" محمد \" عليه السلام منذ الولادة حتى الوفاة #نبي_الله_محمد_عليه_السلام",
     "description": "",
     "url": "https://www.youtube.com/watch?v=RgWwS1zd4fg",
     "thumb": "https://i.ytimg.com/vi/RgWwS1zd4fg/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-08T07:11:44.362Z"
   },
   {
     "id": "pB7uZzu2dLI",
-    "title": "نبيل العوضي | قصة بداية الخلق وكيف خلق الله العالم وخلق آدم عليه السلام",
+    "kind": "video",
+    "title": "فيديو 1",
     "description": "",
     "url": "https://www.youtube.com/watch?v=pB7uZzu2dLI",
     "thumb": "https://i.ytimg.com/vi/pB7uZzu2dLI/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "8UTKSiLnL7o",
-    "title": "نبيل العوضي | فسجد الملائكة، قصة سجود الملائكة لآدم عليه السلام و عصيان إبليس لأمر الله",
+    "kind": "video",
+    "title": "فيديو 2",
     "description": "",
     "url": "https://www.youtube.com/watch?v=8UTKSiLnL7o",
     "thumb": "https://i.ytimg.com/vi/8UTKSiLnL7o/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "MLuVgXMFAJs",
-    "title": "نبيل العوضي | قصة الشجرة التي نهى عنها آدم عليه السلام",
+    "kind": "video",
+    "title": "فيديو 3",
     "description": "",
     "url": "https://www.youtube.com/watch?v=MLuVgXMFAJs",
     "thumb": "https://i.ytimg.com/vi/MLuVgXMFAJs/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "8fAUzFl5eRI",
-    "title": "نبيل العوضي | قصة هابيل و قابيل و أول جريمة قتل في التاريخ",
+    "kind": "video",
+    "title": "فيديو 4",
     "description": "",
     "url": "https://www.youtube.com/watch?v=8fAUzFl5eRI",
     "thumb": "https://i.ytimg.com/vi/8fAUzFl5eRI/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "8HOQIKt3uUQ",
-    "title": "نبيل العوضي | قصة أول رسول يبعثه الله لأهل الأرض",
+    "kind": "video",
+    "title": "فيديو 5",
     "description": "",
     "url": "https://www.youtube.com/watch?v=8HOQIKt3uUQ",
     "thumb": "https://i.ytimg.com/vi/8HOQIKt3uUQ/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "JifgWr2Xo0M",
-    "title": "نبيل العوضي | قصة نوح عليه السلام و صناعة الفلك",
+    "kind": "video",
+    "title": "فيديو 6",
     "description": "",
     "url": "https://www.youtube.com/watch?v=JifgWr2Xo0M",
     "thumb": "https://i.ytimg.com/vi/JifgWr2Xo0M/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "RJpQo78JvT8",
-    "title": "نبيل العوضي | قصة نوح عليه السلام و الطوفان العظيم",
+    "kind": "video",
+    "title": "فيديو 7",
     "description": "",
     "url": "https://www.youtube.com/watch?v=RJpQo78JvT8",
     "thumb": "https://i.ytimg.com/vi/RJpQo78JvT8/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "DdPCewixmUk",
-    "title": "نبيل العوضي | هود عليه السلام يتحدى قوم عاد الجبابرة",
+    "kind": "video",
+    "title": "فيديو 8",
     "description": "",
     "url": "https://www.youtube.com/watch?v=DdPCewixmUk",
     "thumb": "https://i.ytimg.com/vi/DdPCewixmUk/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "AS0SIybXFGg",
-    "title": "نبيل العوضي | الريح العقيم و كيف أهلك الله قوم عاد بعد تجبرهم",
+    "kind": "video",
+    "title": "فيديو 9",
     "description": "",
     "url": "https://www.youtube.com/watch?v=AS0SIybXFGg",
     "thumb": "https://i.ytimg.com/vi/AS0SIybXFGg/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "ZBYdoe5fNa4",
-    "title": "نبيل العوضي | قصة نبي الله صالح عليه السلام و إستكبار ثمود",
+    "kind": "video",
+    "title": "فيديو 10",
     "description": "",
     "url": "https://www.youtube.com/watch?v=ZBYdoe5fNa4",
     "thumb": "https://i.ytimg.com/vi/ZBYdoe5fNa4/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "I1dUAtzk5gM",
-    "title": "نبيل العوضي | قصة ناقة الله و كيف اهلك الله ثمود",
+    "kind": "video",
+    "title": "فيديو 11",
     "description": "",
     "url": "https://www.youtube.com/watch?v=I1dUAtzk5gM",
     "thumb": "https://i.ytimg.com/vi/I1dUAtzk5gM/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "FTPhkGxAA3g",
-    "title": "نبيل العوضي | قصة التسعة رهط المفسدين مع نبي الله صالح",
+    "kind": "video",
+    "title": "فيديو 12",
     "description": "",
     "url": "https://www.youtube.com/watch?v=FTPhkGxAA3g",
     "thumb": "https://i.ytimg.com/vi/FTPhkGxAA3g/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "LZzTxnKPo5w",
-    "title": "نبيل العوضي | قصة خليل الله إبراهيم عليه السلام",
+    "kind": "video",
+    "title": "فيديو 13",
     "description": "",
     "url": "https://www.youtube.com/watch?v=LZzTxnKPo5w",
     "thumb": "https://i.ytimg.com/vi/LZzTxnKPo5w/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "6AuGZgzuUd0",
-    "title": "نبيل العوضي | قصة إبراهيم عليه السلام و تحطيم الأصنام",
+    "kind": "video",
+    "title": "فيديو 14",
     "description": "",
     "url": "https://www.youtube.com/watch?v=6AuGZgzuUd0",
     "thumb": "https://i.ytimg.com/vi/6AuGZgzuUd0/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "mbmCUY8iaJA",
-    "title": "نبيل العوضي | قصة  إبراهيم عليه السلام مع النمرود أعتى ملوك الأرض",
+    "kind": "video",
+    "title": "فيديو 15",
     "description": "",
     "url": "https://www.youtube.com/watch?v=mbmCUY8iaJA",
     "thumb": "https://i.ytimg.com/vi/mbmCUY8iaJA/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "N8CUpZr8SHk",
-    "title": "نبيل العوضي | \"نار لا تحرق\" معجزة نبي الله إبراهيم عليه السلام و خروجه من النار سالماً",
+    "kind": "video",
+    "title": "فيديو 16",
     "description": "",
     "url": "https://www.youtube.com/watch?v=N8CUpZr8SHk",
     "thumb": "https://i.ytimg.com/vi/N8CUpZr8SHk/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "VQpvw49HG0Q",
-    "title": "نبيل العوضي |  سيدنا ابراهيم يترك السيدة هاجر وإسماعيل عليهم السلام فى الصحراء بأمر من الله",
+    "kind": "video",
+    "title": "فيديو 17",
     "description": "",
     "url": "https://www.youtube.com/watch?v=VQpvw49HG0Q",
     "thumb": "https://i.ytimg.com/vi/VQpvw49HG0Q/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "K2KHCxpGJ1s",
-    "title": "نبيل العوضي | قصة الذبيح إسماعيل عليه السلام",
+    "kind": "video",
+    "title": "فيديو 18",
     "description": "",
     "url": "https://www.youtube.com/watch?v=K2KHCxpGJ1s",
     "thumb": "https://i.ytimg.com/vi/K2KHCxpGJ1s/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "wVd6CdWhwhM",
-    "title": "نبيل العوضي | قصة فاحشة سدوم و النهاية المفزعة لهم",
+    "kind": "video",
+    "title": "فيديو 19",
     "description": "",
     "url": "https://www.youtube.com/watch?v=wVd6CdWhwhM",
     "thumb": "https://i.ytimg.com/vi/wVd6CdWhwhM/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "k4nk2i6PEQo",
-    "title": "نبيل العوضي | قصة بناء إبراهيم و إسماعيل عليهما السلام البيت الحرام",
+    "kind": "video",
+    "title": "فيديو 20",
     "description": "",
     "url": "https://www.youtube.com/watch?v=k4nk2i6PEQo",
     "thumb": "https://i.ytimg.com/vi/k4nk2i6PEQo/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "SmyDB6MxvjM",
-    "title": "نبيل العوضي | أربعة من الطير .. ماذا طلب إبراهيم الخليل من ربه ؟",
+    "kind": "video",
+    "title": "فيديو 21",
     "description": "",
     "url": "https://www.youtube.com/watch?v=SmyDB6MxvjM",
     "thumb": "https://i.ytimg.com/vi/SmyDB6MxvjM/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "Yfxzxd25s_s",
-    "title": "نبيل العوضي | قصة رؤيا يوسف عليه السلام و حسد إخوته",
+    "kind": "video",
+    "title": "فيديو 22",
     "description": "",
     "url": "https://www.youtube.com/watch?v=Yfxzxd25s_s",
     "thumb": "https://i.ytimg.com/vi/Yfxzxd25s_s/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "iWLabR0VJqE",
-    "title": "نبيل العوضي | قصة  يوسف عليه السلام و أكذوبة الذئب",
+    "kind": "video",
+    "title": "فيديو 23",
     "description": "",
     "url": "https://www.youtube.com/watch?v=iWLabR0VJqE",
     "thumb": "https://i.ytimg.com/vi/iWLabR0VJqE/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "bmIRaxIlGj4",
-    "title": "نبيل العوضي | يوسف الصديق عليه السلام و فتنة داخل قصر عزيز مصر",
+    "kind": "video",
+    "title": "فيديو 24",
     "description": "",
     "url": "https://www.youtube.com/watch?v=bmIRaxIlGj4",
     "thumb": "https://i.ytimg.com/vi/bmIRaxIlGj4/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "PK91XcehU8I",
-    "title": "نبيل العوضي | قصة يوسف عليه السلام و ماذا حدث داخل السجن",
+    "kind": "video",
+    "title": "فيديو 25",
     "description": "",
     "url": "https://www.youtube.com/watch?v=PK91XcehU8I",
     "thumb": "https://i.ytimg.com/vi/PK91XcehU8I/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "-7Dvnyg8q3k",
-    "title": "نبيل العوضي | يوسف الصديق عليه السلام عزيزًا لمصر",
+    "kind": "video",
+    "title": "فيديو 26",
     "description": "",
     "url": "https://www.youtube.com/watch?v=-7Dvnyg8q3k",
     "thumb": "https://i.ytimg.com/vi/-7Dvnyg8q3k/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "QK2gqqETvDw",
-    "title": "نبيل العوضي | لقاء نبي الله يوسف الصديق بأخيه بعد فراق طويل",
+    "kind": "video",
+    "title": "فيديو 27",
     "description": "",
     "url": "https://www.youtube.com/watch?v=QK2gqqETvDw",
     "thumb": "https://i.ytimg.com/vi/QK2gqqETvDw/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "6zifF1cJJkU",
-    "title": "نبيل العوضي | رؤيا يوسف الصديق عليه السلام تتحقق",
+    "kind": "video",
+    "title": "فيديو 28",
     "description": "",
     "url": "https://www.youtube.com/watch?v=6zifF1cJJkU",
     "thumb": "https://i.ytimg.com/vi/6zifF1cJJkU/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "pekXxazOgsg",
-    "title": "نبيل العوضي | ومضات (١) من قصص الأنبياء",
+    "kind": "video",
+    "title": "فيديو 29",
     "description": "",
     "url": "https://www.youtube.com/watch?v=pekXxazOgsg",
     "thumb": "https://i.ytimg.com/vi/pekXxazOgsg/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   },
   {
     "id": "xrtXvmyHxEA",
-    "title": "نبيل العوضي | ومضات (2) من قصص الأنبياء",
+    "kind": "video",
+    "title": "فيديو 30",
     "description": "",
     "url": "https://www.youtube.com/watch?v=xrtXvmyHxEA",
     "thumb": "https://i.ytimg.com/vi/xrtXvmyHxEA/hqdefault.jpg",
+    "lists": [
+      "prophets-stories"
+    ],
     "added": "2026-12-20T00:00:00.000Z"
   }
 ]

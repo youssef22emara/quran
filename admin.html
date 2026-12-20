@@ -48,6 +48,18 @@ button:disabled{opacity:.55;cursor:wait}
 .help ol{margin:0;padding:0 34px 6px 14px}.help li{margin:8px 0}
 .help a{color:var(--brand)}.help small{padding:0 14px 12px}
 @media (prefers-reduced-motion:reduce){.help summary::after{transition:none}}
+.tabs.sub{margin-bottom:12px}.tabs.sub button{padding:7px 14px;font-size:.9rem}
+select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.sub-h{font-size:1rem;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;background:var(--bg)}
+.seg input,.chks input{width:auto;margin:0}
+.chks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chks label{margin:0;display:flex;gap:6px;align-items:center;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-weight:400;cursor:pointer;background:var(--bg)}
+.seg label:has(input:checked),.chks label:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.drow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-top:8px}
+@media (max-width:600px){.drow{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -89,7 +101,7 @@ button:disabled{opacity:.55;cursor:wait}
 <section id="app" hidden>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabR" aria-selected="true">القرّاء</button>
-    <button role="tab" id="tabS" aria-selected="false">قصص الأنبياء</button>
+    <button role="tab" id="tabS" aria-selected="false">الفيديوهات</button>
   </div>
 
   <div id="paneR">
@@ -124,20 +136,85 @@ button:disabled{opacity:.55;cursor:wait}
   </div>
 
   <div id="paneS" hidden>
-    <div class="card">
-      <h2 id="sTitleH">إضافة قصة من يوتيوب</h2>
-      <label for="sUrl">رابط الفيديو</label>
-      <input id="sUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
-      <div class="preview" id="sPrev" hidden><img id="sThumb" alt=""><small id="sInfo"></small></div>
-      <label for="sTitle">عنوان القصة</label>
-      <input id="sTitle" placeholder="يُملأ تلقائياً من يوتيوب، ويمكنك تعديله">
-      <label for="sDesc">وصف قصير (اختياري)</label>
-      <textarea id="sDesc" rows="2"></textarea>
-      <p><button class="primary" id="addS">إضافة القصة</button> <button type="button" id="cancelS">إلغاء</button></p>
+    <div class="tabs sub" role="tablist">
+      <button role="tab" id="subV" aria-selected="true">الفيديوهات والصوتيات</button>
+      <button role="tab" id="subL" aria-selected="false">القوائم</button>
     </div>
-    <div class="card"><h2>القصص</h2><small>القصة الأحدث في الأعلى، وأول 12 قصة تظهر في الصفحة الرئيسية، والكل في صفحة القصص.</small>
-      <p><button id="fixTitles" hidden>جلب العناوين الحقيقية من يوتيوب للقصص المسمّاة «فيديو 1، فيديو 2...»</button></p>
-      <div id="listS"></div></div>
+
+    <div id="paneV">
+      <div class="card">
+        <h2 id="vTitleH">إضافة فيديو أو صوت</h2>
+        <div class="seg" role="radiogroup" aria-label="نوع المحتوى">
+          <label><input type="radio" name="vKind" value="video" checked> فيديو من يوتيوب</label>
+          <label><input type="radio" name="vKind" value="audio"> ملف صوت (رابط مباشر)</label>
+        </div>
+
+        <div class="k-video">
+          <label for="vUrl">رابط الفيديو</label>
+          <input id="vUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=... أو https://youtu.be/...">
+          <div class="preview" id="vPrev" hidden><img id="vThumb" alt=""><small id="vInfo"></small></div>
+        </div>
+        <div class="k-audio" hidden>
+          <label for="vSrc">رابط ملف الصوت</label>
+          <input id="vSrc" dir="ltr" placeholder="https://.../lecture.mp3">
+          <small>رابط مباشر لملف صوت (mp3 أو m4a...) يعمل في المتصفح.</small>
+          <label for="vCover">صورة الغلاف (اختياري)</label>
+          <input id="vCover" dir="ltr" placeholder="https://.../cover.jpg">
+        </div>
+
+        <label for="vTitle">العنوان</label>
+        <input id="vTitle" placeholder="يُملأ تلقائياً من يوتيوب، ويمكنك تعديله">
+        <label for="vDesc">الوصف (اختياري)</label>
+        <textarea id="vDesc" rows="3"></textarea>
+
+        <label>القوائم التي يظهر فيها</label>
+        <div class="chks" id="vLists"></div>
+
+        <h3 class="sub-h">بيانات المصدر</h3>
+        <div class="row">
+          <div><label for="vChName">اسم القناة أو المصدر</label><input id="vChName" placeholder="مثال: الغافري QQQ"></div>
+          <div><label for="vChUrl">رابط القناة أو الموقع</label><input id="vChUrl" dir="ltr" placeholder="https://www.youtube.com/@..."></div>
+        </div>
+        <small>يُجلبان تلقائياً من يوتيوب عند لصق الرابط.</small>
+
+        <label>المقدّمون (يمكن أكثر من واحد)</label>
+        <div id="vPres"></div>
+        <p style="margin:8px 0 0"><button type="button" id="addPres">+ إضافة مقدّم</button></p>
+        <small>اسم المقدّم يصبح رابطاً إذا وضعت له رابط موقعه أو قناته.</small>
+
+        <label>روابط إضافية (اختياري)</label>
+        <div id="vLinks"></div>
+        <p style="margin:8px 0 0"><button type="button" id="addLink">+ إضافة رابط</button></p>
+
+        <p><button class="primary" id="addV">إضافة</button> <button type="button" id="cancelV">إلغاء</button></p>
+      </div>
+
+      <div class="card">
+        <h2>المحتوى المضاف</h2>
+        <div class="toolbar">
+          <select id="vFilter" aria-label="تصفية حسب القائمة"></select>
+          <small id="vCount" style="margin:0"></small>
+        </div>
+        <small>الأحدث في الأعلى. تظهر فيديوهات الرئيسية بترتيب عشوائي في صفحة الفيديو.</small>
+        <p><button id="fixV" hidden>جلب العناوين والقنوات من يوتيوب للفيديوهات الناقصة</button></p>
+        <div id="listV"></div>
+      </div>
+    </div>
+
+    <div id="paneL" hidden>
+      <div class="card">
+        <h2 id="lTitleH">إضافة قائمة</h2>
+        <div class="row">
+          <div><label for="lTitle">اسم القائمة</label><input id="lTitle" placeholder="مثال: كيف تصلح قلبك"></div>
+          <div><label for="lSlug">معرّف إنجليزي (اختياري)</label><input id="lSlug" dir="ltr" placeholder="heal-your-heart"></div>
+        </div>
+        <label for="lDesc">وصف قصير (اختياري)</label>
+        <textarea id="lDesc" rows="2"></textarea>
+        <small>المعرّف يظهر في رابط القائمة. اتركه فارغاً ليُنشأ تلقائياً.</small>
+        <p><button class="primary" id="addL">إضافة القائمة</button> <button type="button" id="cancelL">إلغاء</button></p>
+      </div>
+      <div class="card"><h2>القوائم</h2><small>الترتيب هنا هو ترتيب القوائم في شريط صفحة الفيديو.</small><div id="listL"></div></div>
+    </div>
   </div>
 </section>
 </main>
@@ -146,8 +223,8 @@ button:disabled{opacity:.55;cursor:wait}
 <script>
 const $ = s => document.querySelector(s);
 let cfg = null;
-const store = { reciters: { list: [], sha: null }, stories: { list: [], sha: null } };
-const FILES = { reciters: 'data/reciters.json', stories: 'data/stories.json' };
+const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null } };
+const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json' };
 
 /* ---------- أدوات ---------- */
 function toast(msg, err) {
@@ -357,9 +434,9 @@ async function enter(c) {
   cfg = c;
   const info = await gh('');
   if (!info.permissions || !info.permissions.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على المستودع');
-  await Promise.all([load('reciters'), load('stories')]);
+  await Promise.all([load('reciters'), load('videos'), load('lists')]);
   $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
-  renderR(); renderS();
+  renderR(); renderL(); renderV(); resetV();
 }
 $('#loginBtn').onclick = async e => {
   const c = { token: $('#token').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
@@ -388,11 +465,11 @@ $('#tabR').onclick = () => tab(true); $('#tabS').onclick = () => tab(false);
 /* ---------- عرض القوائم ---------- */
 function row(img, title, sub, actions) {
   const d = document.createElement('div'); d.className = 'item';
-  const i = document.createElement('img'); i.src = img; i.alt = ''; i.loading = 'lazy';
+  const i = document.createElement('img'); i.src = img || ''; i.alt = ''; i.loading = 'lazy';
   const t = document.createElement('div'); t.className = 't';
   const b = document.createElement('b'); b.textContent = title;
   const s = document.createElement('span'); s.textContent = sub;
-  t.append(b, s); d.append(i, t);
+  t.append(b, s); if (img) d.append(i); d.append(t);
   actions.forEach(([label, fn, cls]) => {
     const x = document.createElement('button'); x.textContent = label; if (cls) x.className = cls; x.onclick = fn; d.append(x);
   });
@@ -431,21 +508,6 @@ async function delR(r) {
     if (/^imges\//.test(r.image || '')) await delFile(r.image, 'حذف صورة ' + r.name);
   } catch (e) { toast('حُذف القارئ، لكن تعذّر حذف بعض ملفاته: ' + e.message, true); }
 }
-function renderS() {
-  const box = $('#listS'); box.textContent = '';
-  const L = store.stories.list;
-  $('#fixTitles').hidden = !L.some(x => /^فيديو \d+$/.test(x.title));
-  if (!L.length) { box.innerHTML = '<div class="empty">لا توجد قصص مضافة بعد. الصق رابط فيديو من يوتيوب لتبدأ.</div>'; return; }
-  L.forEach(x => box.append(row(x.thumb, x.title, 'youtube.com/watch?v=' + x.id, [['تعديل', () => editS(x)], ['حذف', () => delS(x), 'danger']])));
-}
-async function delS(x) {
-  if (!confirm('حذف «' + x.title + '» نهائياً؟')) return;
-  const before = store.stories.list;
-  store.stories.list = before.filter(y => y.id !== x.id);
-  try { await save('stories', 'حذف: ' + x.title); renderS(); toast('تم الحذف، وسيتحدّث الموقع بعد النشر'); }
-  catch (err) { store.stories.list = before; toast(err.message, true); }
-}
-
 /* ---------- إضافة / تعديل قارئ ---------- */
 let editing = null;
 function editR(r) {
@@ -512,85 +574,279 @@ $('#addR').onclick = async e => {
   busy(e.target, false);
 };
 
-/* ---------- إضافة / تعديل قصة ---------- */
+/* ---------- القوائم والفيديوهات ---------- */
+const GENERIC = /^فيديو( \d+| بدون عنوان)?$/;
+const isUrl = u => /^https?:\/\/[^\s]+$/i.test(u);
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const listTitle = id => { const l = store.lists.list.find(x => x.id === id); return l ? l.title : null; };
 function ytId(u) {
   const m = u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
   return m ? m[1] : null;
 }
-let lastId = null, editingS = null;
-function editS(x) {
-  editingS = x.id;
-  $('#sTitleH').textContent = 'تعديل: ' + x.title; $('#addS').textContent = 'حفظ التعديل';
-  $('#sUrl').value = x.url || ''; $('#sUrl').disabled = true;
-  $('#sTitle').value = x.title; $('#sDesc').value = x.description || '';
-  $('#sThumb').src = x.thumb; $('#sPrev').hidden = false; $('#sInfo').textContent = '';
-  $('#sTitle').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#sTitle').focus();
+async function oembed(id) {
+  const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
 }
-function resetS() {
-  editingS = null; $('#sTitleH').textContent = 'إضافة قصة من يوتيوب'; $('#addS').textContent = 'إضافة القصة';
-  $('#sUrl').disabled = false; ['#sUrl', '#sTitle', '#sDesc'].forEach(q => $(q).value = ''); $('#sPrev').hidden = true; lastId = null;
+function subtab(v) {
+  $('#paneV').hidden = !v; $('#paneL').hidden = v;
+  $('#subV').setAttribute('aria-selected', v); $('#subL').setAttribute('aria-selected', !v);
 }
-$('#cancelS').onclick = resetS;
-$('#sUrl').addEventListener('input', async () => {
-  const id = ytId($('#sUrl').value.trim());
-  if (!id || id === lastId) { if (!id) $('#sPrev').hidden = true; return; }
-  lastId = id;
-  $('#sThumb').src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-  $('#sPrev').hidden = false; $('#sInfo').textContent = 'جاري جلب العنوان...';
-  try {
-    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
-    const j = await r.json();
-    if (!$('#sTitle').value) $('#sTitle').value = j.title;
-    $('#sInfo').textContent = j.author_name || '';
-  } catch (e) { $('#sInfo').textContent = 'تعذّر جلب العنوان تلقائياً، اكتبه يدوياً'; }
-});
-$('#addS').onclick = async e => {
-  const title = $('#sTitle').value.trim();
-  const description = $('#sDesc').value.trim();
-  if (!title) return toast('اكتب عنوان القصة', true);
-  const before = store.stories.list.slice();
-  if (editingS) {
-    busy(e.target, true);
-    try {
-      store.stories.list = before.map(x => x.id === editingS ? Object.assign({}, x, { title, description }) : x);
-      await save('stories', 'تعديل قصة: ' + title);
-      renderS(); resetS(); toast('تم الحفظ، وسيظهر التعديل بعد النشر');
-    } catch (err) { store.stories.list = before; toast(err.message, true); }
-    return busy(e.target, false);
+$('#subV').onclick = () => subtab(true); $('#subL').onclick = () => subtab(false);
+
+/* صفوف ديناميكية: المقدّمون والروابط */
+function addRow(box, a, b, ph) {
+  const d = document.createElement('div'); d.className = 'drow';
+  const i1 = document.createElement('input'); i1.placeholder = ph[0]; i1.value = a || ''; i1.setAttribute('aria-label', ph[0]);
+  const i2 = document.createElement('input'); i2.placeholder = ph[1]; i2.value = b || ''; i2.dir = 'ltr'; i2.setAttribute('aria-label', ph[1]);
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'danger'; x.textContent = 'حذف'; x.onclick = () => d.remove();
+  d.append(i1, i2, x); box.append(d);
+}
+const readRows = box => [...box.children].map(d => { const [a, b] = d.querySelectorAll('input'); return [a.value.trim(), b.value.trim()]; });
+const PH_P = ['اسم المقدّم', 'رابط موقعه أو قناته (اختياري)'];
+const PH_L = ['نص الرابط', 'https://...'];
+$('#addPres').onclick = () => addRow($('#vPres'), '', '', PH_P);
+$('#addLink').onclick = () => addRow($('#vLinks'), '', '', PH_L);
+
+/* مربعات القوائم وفلتر العرض */
+function renderChecks(sel) {
+  const box = $('#vLists');
+  const keep = sel || [...box.querySelectorAll('input:checked')].map(i => i.value);
+  box.textContent = '';
+  if (!store.lists.list.length) { box.innerHTML = '<small>أنشئ قائمة أولاً من تبويب «القوائم».</small>'; return; }
+  store.lists.list.forEach(l => {
+    const lb = document.createElement('label'); const i = document.createElement('input');
+    i.type = 'checkbox'; i.value = l.id; i.checked = keep.includes(l.id);
+    lb.append(i, document.createTextNode(l.title)); box.append(lb);
+  });
+}
+function renderFilter() {
+  const sel = $('#vFilter'), cur = sel.value || 'all';
+  sel.textContent = '';
+  const opts = [['all', 'كل المحتوى'], ...store.lists.list.map(l => [l.id, l.title]), ['none', 'بدون قائمة']];
+  opts.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); });
+  sel.value = opts.some(o => o[0] === cur) ? cur : 'all';
+}
+$('#vFilter').onchange = () => { vLimit = 40; renderV(); };
+
+/* قائمة المحتوى */
+let vLimit = 40;
+function renderV() {
+  const L = store.videos.list, f = $('#vFilter').value || 'all';
+  const items = L.filter(v => f === 'all' ? true : f === 'none' ? !(v.lists || []).some(listTitle) : (v.lists || []).includes(f));
+  const box = $('#listV'); box.textContent = '';
+  $('#vCount').textContent = items.length + ' من ' + L.length;
+  if (!items.length) box.innerHTML = '<div class="empty">لا يوجد محتوى هنا بعد.</div>';
+  items.slice(0, vLimit).forEach(v => {
+    const names = (v.lists || []).map(listTitle).filter(Boolean).join('، ') || 'بدون قائمة';
+    box.append(row(v.thumb || '', v.title, (v.kind === 'audio' ? 'صوت • ' : '') + names + (v.channel && v.channel.name ? ' • ' + v.channel.name : ''),
+      [['تعديل', () => editV(v)], ['حذف', () => delV(v), 'danger']]));
+  });
+  if (items.length > vLimit) {
+    const b = document.createElement('button'); b.textContent = 'عرض المزيد (' + (items.length - vLimit) + ')';
+    b.onclick = () => { vLimit += 40; renderV(); }; box.append(b);
   }
-  const id = ytId($('#sUrl').value.trim());
-  if (!id) return toast('رابط يوتيوب غير صحيح', true);
-  if (before.some(x => x.id === id)) return toast('هذه القصة مضافة من قبل', true);
+  const need = L.filter(v => v.kind !== 'audio' && (GENERIC.test(v.title) || !(v.channel && v.channel.name))).length;
+  $('#fixV').hidden = !need; $('#fixV').textContent = 'جلب العناوين والقنوات من يوتيوب (' + need + ' فيديو ناقص)';
+}
+async function delV(v) {
+  if (!confirm('حذف «' + v.title + '» نهائياً؟')) return;
+  const before = store.videos.list;
+  store.videos.list = before.filter(x => x.id !== v.id);
+  try { await save('videos', 'حذف: ' + v.title); renderV(); renderL(); toast('تم الحذف، وسيتحدّث الموقع بعد النشر'); }
+  catch (err) { store.videos.list = before; toast(err.message, true); }
+}
+
+/* نموذج الإضافة والتعديل */
+let editingV = null, lastYt = null;
+function setKind(k) {
+  document.querySelector('input[name=vKind][value=' + k + ']').checked = true;
+  document.querySelectorAll('.k-video').forEach(e => e.hidden = k !== 'video');
+  document.querySelectorAll('.k-audio').forEach(e => e.hidden = k !== 'audio');
+}
+document.querySelectorAll('input[name=vKind]').forEach(r => r.onchange = () => setKind(r.value));
+function resetV() {
+  editingV = null; lastYt = null;
+  $('#vTitleH').textContent = 'إضافة فيديو أو صوت'; $('#addV').textContent = 'إضافة';
+  document.querySelectorAll('input[name=vKind]').forEach(r => r.disabled = false);
+  $('#vUrl').disabled = false;
+  ['#vUrl', '#vSrc', '#vCover', '#vTitle', '#vDesc', '#vChName', '#vChUrl'].forEach(s => $(s).value = '');
+  $('#vPres').textContent = ''; $('#vLinks').textContent = ''; addRow($('#vPres'), '', '', PH_P);
+  $('#vPrev').hidden = true; setKind('video');
+  const f = $('#vFilter').value; renderChecks(listTitle(f) ? [f] : []);
+}
+$('#cancelV').onclick = resetV;
+function editV(v) {
+  tab(false); subtab(true);
+  editingV = v.id; const k = v.kind || 'video';
+  $('#vTitleH').textContent = 'تعديل: ' + v.title; $('#addV').textContent = 'حفظ التعديل';
+  setKind(k); document.querySelectorAll('input[name=vKind]').forEach(r => r.disabled = true);
+  $('#vUrl').value = v.url || ''; $('#vUrl').disabled = true;
+  $('#vSrc').value = v.src || ''; $('#vCover').value = k === 'audio' ? (v.thumb || '') : '';
+  $('#vTitle').value = v.title; $('#vDesc').value = v.description || '';
+  $('#vChName').value = (v.channel && v.channel.name) || ''; $('#vChUrl').value = (v.channel && v.channel.url) || '';
+  renderChecks(v.lists || []);
+  $('#vPres').textContent = ''; (v.presenters || []).forEach(p => addRow($('#vPres'), p.name, p.url, PH_P));
+  if (!(v.presenters || []).length) addRow($('#vPres'), '', '', PH_P);
+  $('#vLinks').textContent = ''; (v.links || []).forEach(l => addRow($('#vLinks'), l.label, l.url, PH_L));
+  if (k === 'video') { $('#vThumb').src = v.thumb || ''; $('#vPrev').hidden = false; $('#vInfo').textContent = ''; } else $('#vPrev').hidden = true;
+  $('#vTitle').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#vTitle').focus();
+}
+$('#vUrl').addEventListener('input', async () => {
+  const id = ytId($('#vUrl').value.trim());
+  if (!id || id === lastYt) { if (!id) $('#vPrev').hidden = true; return; }
+  lastYt = id;
+  $('#vThumb').src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  $('#vPrev').hidden = false; $('#vInfo').textContent = 'جاري جلب بيانات الفيديو...';
+  try {
+    const j = await oembed(id);
+    if (!$('#vTitle').value) $('#vTitle').value = j.title || '';
+    if (!$('#vChName').value) $('#vChName').value = j.author_name || '';
+    if (!$('#vChUrl').value) $('#vChUrl').value = j.author_url || '';
+    if (j.author_name && !readRows($('#vPres')).some(r => r[0])) { $('#vPres').textContent = ''; addRow($('#vPres'), j.author_name, j.author_url, PH_P); }
+    $('#vInfo').textContent = 'تم جلب: ' + (j.author_name || '') + ' (يمكنك تعديل أي حقل)';
+  } catch (e) { $('#vInfo').textContent = 'تعذّر الجلب تلقائياً، اكتب البيانات يدوياً'; }
+});
+$('#addV').onclick = async e => {
+  const kind = document.querySelector('input[name=vKind]:checked').value;
+  const title = $('#vTitle').value.trim();
+  if (!title) return toast('اكتب العنوان', true);
+  const lists = [...$('#vLists').querySelectorAll('input:checked')].map(i => i.value);
+  const chName = $('#vChName').value.trim(), chUrl = $('#vChUrl').value.trim();
+  const presenters = readRows($('#vPres')).filter(r => r[0]).map(([name, url]) => url ? { name, url } : { name });
+  const links = readRows($('#vLinks')).filter(r => r[1]).map(([label, url]) => ({ label: label || hostOf(url), url }));
+  const bad = [chUrl, ...presenters.map(p => p.url), ...links.map(l => l.url)].find(u => u && !isUrl(u));
+  if (bad) return toast('رابط غير صالح (يجب أن يبدأ بـ https://): ' + bad, true);
+  const common = { title, description: $('#vDesc').value.trim(), lists };
+  const extra = {};
+  if (chName || chUrl) extra.channel = chUrl ? { name: chName || hostOf(chUrl), url: chUrl } : { name: chName };
+  if (presenters.length) extra.presenters = presenters;
+  if (links.length) extra.links = links;
+  const before = store.videos.list.slice();
   busy(e.target, true);
   try {
-    const item = { id, title, description, url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', added: new Date().toISOString() };
-    store.stories.list = [item].concat(before); // الأحدث أولاً
-    await save('stories', 'إضافة قصة: ' + title);
-    renderS(); resetS();
-    toast('تمت إضافة القصة، وستظهر بعد النشر');
-  } catch (err) { store.stories.list = before; toast(err.message, true); }
+    if (editingV) {
+      store.videos.list = before.map(x => {
+        if (x.id !== editingV) return x;
+        const n = Object.assign({}, x, common); delete n.channel; delete n.presenters; delete n.links; Object.assign(n, extra);
+        if (x.kind === 'audio') {
+          const src = $('#vSrc').value.trim(), cover = $('#vCover').value.trim();
+          if (!isUrl(src)) throw new Error('رابط الصوت غير صالح');
+          if (cover && !isUrl(cover)) throw new Error('رابط الغلاف غير صالح');
+          n.src = src; if (cover) n.thumb = cover; else delete n.thumb;
+        }
+        return n;
+      });
+      await save('videos', 'تعديل: ' + title);
+      toast('تم الحفظ، وسيظهر التعديل بعد النشر');
+    } else {
+      let item;
+      if (kind === 'video') {
+        const id = ytId($('#vUrl').value.trim());
+        if (!id) throw new Error('رابط يوتيوب غير صحيح');
+        if (before.some(x => x.id === id)) throw new Error('هذا الفيديو مضاف من قبل');
+        item = Object.assign({ id, kind: 'video', url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' }, common, extra);
+      } else {
+        const src = $('#vSrc').value.trim(), cover = $('#vCover').value.trim();
+        if (!isUrl(src)) throw new Error('ألصق رابط ملف الصوت (يبدأ بـ https://)');
+        if (cover && !isUrl(cover)) throw new Error('رابط الغلاف غير صالح');
+        item = Object.assign({ id: 'a-' + Date.now().toString(36), kind: 'audio', src }, cover ? { thumb: cover } : {}, common, extra);
+      }
+      item.added = new Date().toISOString();
+      store.videos.list = [item].concat(before); // الأحدث أولاً
+      await save('videos', 'إضافة: ' + title);
+      toast('تمت الإضافة، وستظهر بعد النشر');
+    }
+    renderV(); renderL(); resetV();
+  } catch (err) { store.videos.list = before; toast(err.message, true); }
   busy(e.target, false);
 };
-$('#fixTitles').onclick = async e => {
-  const targets = store.stories.list.filter(x => /^فيديو \d+$/.test(x.title));
+$('#fixV').onclick = async e => {
+  const targets = store.videos.list.filter(v => v.kind !== 'audio' && (GENERIC.test(v.title) || !(v.channel && v.channel.name)));
   if (!targets.length) return;
   busy(e.target, true);
-  const before = JSON.parse(JSON.stringify(store.stories.list));
+  const before = JSON.parse(JSON.stringify(store.videos.list));
   let ok = 0;
   for (let i = 0; i < targets.length; i += 5) {
     await Promise.all(targets.slice(i, i + 5).map(async x => {
       try {
-        const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + x.id));
-        if (!r.ok) return;
-        const j = await r.json();
-        if (j.title) { x.title = j.title; ok++; }
+        const j = await oembed(x.id); let hit = false;
+        if (j.title && GENERIC.test(x.title)) { x.title = j.title; hit = true; }
+        if (!(x.channel && x.channel.name) && j.author_name) { x.channel = { name: j.author_name, url: j.author_url || '' }; hit = true; }
+        if (hit) ok++;
       } catch (err) {}
     }));
     toast('جاري الجلب... ' + Math.min(i + 5, targets.length) + ' من ' + targets.length);
   }
-  if (!ok) { busy(e.target, false); return toast('تعذّر جلب العناوين. قد تكون الفيديوهات غير متاحة أو يوتيوب محجوب.', true); }
-  try { await save('stories', 'تحديث عناوين القصص من يوتيوب'); renderS(); toast('تم تحديث ' + ok + ' عنوان من ' + targets.length); }
-  catch (err) { store.stories.list = before; renderS(); toast(err.message, true); }
+  if (!ok) { busy(e.target, false); return toast('تعذّر جلب البيانات. قد تكون الفيديوهات غير متاحة أو يوتيوب محجوب.', true); }
+  try { await save('videos', 'تحديث بيانات الفيديوهات من يوتيوب'); renderV(); toast('تم تحديث ' + ok + ' من ' + targets.length); }
+  catch (err) { store.videos.list = before; renderV(); toast(err.message, true); }
+  busy(e.target, false);
+};
+
+/* القوائم */
+let editingL = null;
+function renderL() {
+  const box = $('#listL'); box.textContent = '';
+  const L = store.lists.list;
+  if (!L.length) box.innerHTML = '<div class="empty">لا توجد قوائم بعد.</div>';
+  L.forEach((l, k) => {
+    const mine = store.videos.list.filter(v => (v.lists || []).includes(l.id));
+    const acts = [];
+    if (k > 0) acts.push(['↑', () => mutateL(a => { [a[k], a[k - 1]] = [a[k - 1], a[k]]; }, 'ترتيب القوائم')]);
+    if (k < L.length - 1) acts.push(['↓', () => mutateL(a => { [a[k], a[k + 1]] = [a[k + 1], a[k]]; }, 'ترتيب القوائم')]);
+    acts.push(['تعديل', () => editL(l)]);
+    acts.push([l.visible === false ? 'إظهار' : 'إخفاء', () => mutateL(a => { a[k].visible = a[k].visible === false; }, 'تغيير ظهور القائمة: ' + l.title)]);
+    acts.push(['حذف', () => delL(l), 'danger']);
+    box.append(row(mine[0] ? (mine[0].thumb || '') : '', l.title + (l.visible === false ? ' (مخفية)' : ''), l.id + ' • ' + mine.length + ' عنصر', acts));
+  });
+  renderChecks(); renderFilter();
+}
+async function mutateL(fn, msg) {
+  const before = JSON.parse(JSON.stringify(store.lists.list));
+  try { fn(store.lists.list); await save('lists', msg); toast('تم الحفظ، وسيظهر التغيير بعد النشر'); }
+  catch (err) { store.lists.list = before; toast(err.message, true); }
+  renderL(); renderV();
+}
+async function delL(l) {
+  if (!confirm('حذف القائمة «' + l.title + '»؟ تبقى فيديوهاتها في الموقع لكن بدون هذه القائمة.')) return;
+  const bl = store.lists.list, bv = store.videos.list;
+  try {
+    if (bv.some(v => (v.lists || []).includes(l.id))) {
+      store.videos.list = bv.map(v => (v.lists || []).includes(l.id) ? Object.assign({}, v, { lists: v.lists.filter(x => x !== l.id) }) : v);
+      await save('videos', 'إزالة القائمة من الفيديوهات: ' + l.title);
+    }
+    store.lists.list = bl.filter(x => x.id !== l.id);
+    await save('lists', 'حذف القائمة: ' + l.title);
+    toast('تم حذف القائمة');
+  } catch (err) { store.lists.list = bl; store.videos.list = bv; toast(err.message, true); }
+  renderL(); renderV();
+}
+function editL(l) {
+  editingL = l.id; $('#lTitleH').textContent = 'تعديل: ' + l.title; $('#addL').textContent = 'حفظ التعديل';
+  $('#lTitle').value = l.title; $('#lSlug').value = l.id; $('#lSlug').disabled = true; $('#lDesc').value = l.description || '';
+  $('#lTitle').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#lTitle').focus();
+}
+function resetL() {
+  editingL = null; $('#lTitleH').textContent = 'إضافة قائمة'; $('#addL').textContent = 'إضافة القائمة';
+  $('#lSlug').disabled = false; ['#lTitle', '#lSlug', '#lDesc'].forEach(s => $(s).value = '');
+}
+$('#cancelL').onclick = resetL;
+$('#addL').onclick = async e => {
+  const title = $('#lTitle').value.trim(), description = $('#lDesc').value.trim();
+  if (!title) return toast('اكتب اسم القائمة', true);
+  const before = store.lists.list.slice();
+  let list;
+  if (editingL) list = before.map(x => x.id === editingL ? Object.assign({}, x, { title, description }) : x);
+  else {
+    const id = $('#lSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || slugify(title) || 'l' + Date.now().toString(36);
+    if (before.some(x => x.id === id)) return toast('هذا المعرّف مستخدم من قبل', true);
+    list = before.concat([{ id, title, description, visible: true }]);
+  }
+  busy(e.target, true);
+  try { store.lists.list = list; await save('lists', (editingL ? 'تعديل القائمة: ' : 'إضافة قائمة: ') + title); renderL(); renderV(); resetL(); toast('تم الحفظ، وستظهر بعد النشر'); }
+  catch (err) { store.lists.list = before; toast(err.message, true); }
   busy(e.target, false);
 };
 </script>
