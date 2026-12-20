@@ -280,5 +280,15 @@
     "page": "scholars/ahmedkaseb/ahmedkaseb.html",
     "image": "imges/ahmedkaseb.jpg",
     "order": 28
+  },
+  {
+    "visible": true,
+    "added": "2026-12-20T19:42:07.232Z",
+    "id": "abdullahal-qarafi",
+    "name": "عبدالله القرافي",
+    "audioServer": "https://server16.mp3quran.net/a_alqrafi/Rewayat-Hafs-A-n-Assem/",
+    "page": "scholars/abdullahal-qarafi/abdullahal-qarafi.html",
+    "image": "imges/abdullahal-qarafi.jpg",
+    "order": 29
   }
 ]
