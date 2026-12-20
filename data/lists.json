@@ -6,12 +6,6 @@
     "visible": true
   },
   {
-    "id": "about-prophet-muhammad",
-    "title": "عن سيدنا محمد",
-    "description": "سيرة النبي محمد ﷺ وأخلاقه ومواقف من حياته.",
-    "visible": true
-  },
-  {
     "id": "fasting",
     "title": "عن الصوم",
     "description": "فضل الصيام وأحكامه وآدابه وأثره على القلب والجسد.",
