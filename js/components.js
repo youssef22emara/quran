@@ -31,84 +31,158 @@ class SiteHeader extends HTMLElement {
 
 customElements.define("site-header", SiteHeader);
 
+/* =========================================================
+   الشريط السفلي: يُبنى من data/nav.json (تتحكم فيه لوحة التحكم)
+   - يُعرض فوراً من نسخة محفوظة في المتصفح أو من الإعداد الافتراضي أدناه،
+     ثم يُحدَّث إن اختلف الملف المنشور، فلا يحدث وميض.
+   - showLabels = false يُخفي الأسماء ويُبقي الأيقونات فقط.
+   ========================================================= */
+const NAV_CACHE_KEY = "noor_nav_v1";
+const DEFAULT_NAV = {
+    "showLabels": false,
+    "items": [
+        {
+            "id": "home",
+            "label": "الرئيسية",
+            "icon": "fa-solid fa-house",
+            "href": "/index.html",
+            "visible": true
+        },
+        {
+            "id": "quran",
+            "label": "المصحف",
+            "icon": "fa-solid fa-book-quran",
+            "href": "/المصحف/quran.html",
+            "visible": true
+        },
+        {
+            "id": "tasbeeh",
+            "label": "سبحة",
+            "icon": "fa-solid fa-hands-praying",
+            "href": "/tasbeeh/tasbeeh.html",
+            "visible": true
+        },
+        {
+            "id": "azkar",
+            "label": "الأذكار",
+            "icon": "fa-solid fa-person-praying",
+            "href": "/zekr/azkar.html",
+            "visible": true
+        },
+        {
+            "id": "videos",
+            "label": "القصص",
+            "icon": "fa-solid fa-circle-play",
+            "href": "/prophets.html",
+            "visible": true
+        },
+        {
+            "id": "prayer",
+            "label": "الصلاة",
+            "icon": "fa-solid fa-alarm-clock",
+            "href": "/prayer-times.html",
+            "visible": true
+        },
+        {
+            "id": "ramadan",
+            "label": "رمضان",
+            "icon": "fa-solid fa-moon",
+            "href": "/ramadan.html",
+            "visible": true
+        }
+    ]
+};
+
+function navSafeHref(h) {
+    h = String(h || "").trim();
+    return (/^\//.test(h) && !/^\/\//.test(h)) || /^https?:\/\//i.test(h) ? h : null;
+}
+function navSafeIcon(c) {
+    c = String(c || "").trim();
+    return /^[a-z0-9 -]{3,80}$/i.test(c) ? c : "fa-solid fa-circle";
+}
+function navDecode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+function navValid(d) { return !!d && Array.isArray(d.items) && d.items.length > 0; }
+
+// العنصر نشط إذا طابق مسار الصفحة، أو كانت الصفحة داخل مجلده (مثل صفحات الأذكار)
+function navIsActive(href, path) {
+    try {
+        if (/^https?:\/\//i.test(href)) {
+            const u = new URL(href);
+            if (u.origin !== location.origin) return false;
+            href = u.pathname;
+        }
+    } catch (e) { return false; }
+    const norm = (p) => (navDecode(p.split(/[?#]/)[0]).replace(/\/index\.html$/, "/") || "/");
+    href = norm(href); path = norm(path);
+    if (href === "/") return path === "/";
+    if (path === href) return true;
+    const dir = href.slice(0, href.lastIndexOf("/") + 1);
+    return dir.length > 1 && path.startsWith(dir);
+}
+
 class BottomNav extends HTMLElement {
     connectedCallback() {
-        this.innerHTML = `
-            <nav class="bottom-nav">
-                <a href="/index.html" class="nav-item" data-page="index">
-                    <span class="nav-icon"> 
-                        <i class="fa-solid fa-house"></i>
-                    </span>
-                    <span>الرئيسية</span>
-                </a>
+        let data = DEFAULT_NAV;
+        try {
+            const cached = JSON.parse(localStorage.getItem(NAV_CACHE_KEY));
+            if (navValid(cached)) data = cached;
+        } catch (e) {}
+        this.render(data);
 
-                <a href="/المصحف/quran.html" class="nav-item" data-page="quran">
-                    <span class="nav-icon"><i class="fa-solid fa-book-quran"></i></span>
-                    <span>المصحف</span>
-                </a>
-
-                <a href="/tasbeeh/tasbeeh.html" class="nav-item" data-page="eid">
-                    <span class="nav-icon"><i class="fa-solid fa-hands-praying"></i></span>
-                    <span>سبحة</span>
-                </a>
-
-                <a href="/zekr/azkar.html" class="nav-item" data-page="azkar">
-                    <span class="nav-icon"><i class="fa-solid fa-person-praying"></i></span>
-                    <span>الأذكار</span>
-                </a>
-
-                <a href="/prophets.html" class="nav-item" data-page="prophets">
-                    <span class="nav-icon"><i class="fa-solid fa-circle-play"></i></span>
-                    <span>القصص</span>
-                </a>
-
-                <a href="/prayer-times.html" class="nav-item" data-page="prayer">
-                    <span class="nav-icon"><i class="fa-solid fa-alarm-clock"></i></span>
-                    <span>الصلاة</span>
-                </a>
-
-                <a href="/ramadan.html" class="nav-item" data-page="ramadan">
-                    <span class="nav-icon"><i class="fa-solid fa-moon"></i></span>
-                    <span>رمضان</span>
-                </a>
-
-            </nav>
-        `;
-
-        this.setActivePage();
+        fetch("/data/nav.json", { cache: "no-cache" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((fresh) => {
+                if (!navValid(fresh)) return;
+                if (JSON.stringify(fresh) !== JSON.stringify(data)) {
+                    try { localStorage.setItem(NAV_CACHE_KEY, JSON.stringify(fresh)); } catch (e) {}
+                    this.render(fresh);
+                }
+            })
+            .catch(() => {});
     }
 
-    setActivePage() {
+    render(data) {
+        const items = data.items.filter((i) => i && i.visible !== false && navSafeHref(i.href));
+        const nav = document.createElement("nav");
+        nav.className = "bottom-nav" + (data.showLabels ? "" : " icons-only");
+        nav.setAttribute("aria-label", "التنقل السفلي");
+
         const path = window.location.pathname;
+        let found = false;
+        items.forEach((i) => {
+            const href = navSafeHref(i.href);
+            const a = document.createElement("a");
+            a.className = "nav-item";
+            a.href = href;
+            a.title = i.label || "";
+            a.setAttribute("aria-label", i.label || "");
+            if (/^https?:\/\//i.test(href)) {
+                try {
+                    if (new URL(href).origin !== location.origin) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+                } catch (e) {}
+            }
+            const iconWrap = document.createElement("span");
+            iconWrap.className = "nav-icon";
+            const icon = document.createElement("i");
+            icon.className = navSafeIcon(i.icon);
+            icon.setAttribute("aria-hidden", "true");
+            iconWrap.appendChild(icon);
+            const label = document.createElement("span");
+            label.className = "nav-label";
+            label.textContent = i.label || "";
+            a.append(iconWrap, label);
 
-        let currentPage = "index";
+            if (!found && navIsActive(href, path)) {
+                a.classList.add("active");
+                a.setAttribute("aria-current", "page");
+                found = true;
+            }
+            nav.appendChild(a);
+        });
 
-        if (path.includes("quran.html")) {
-            currentPage = "quran";
-        } 
-        else if (path.includes("azkar.html")) {
-            currentPage = "azkar";
-        } 
-        else if (path.includes("prayer-times.html")) {
-            currentPage = "prayer";
-        } 
-        else if (path.includes("ramadan.html")) {
-            currentPage = "ramadan";
-        } 
-        else if (path.includes("prophets.html")) {
-            currentPage = "prophets";
-        }
-        else if (path.includes("eid.html")) {
-            currentPage = "eid";
-        }
-
-        const activeItem = this.querySelector(
-            `[data-page="${currentPage}"]`
-        );
-
-        if (activeItem) {
-            activeItem.classList.add("active");
-        }
+        this.textContent = "";
+        this.appendChild(nav);
     }
 }
 
