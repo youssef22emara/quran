@@ -36,6 +36,7 @@
       { text: 'أذكار النوم', url: withRoot('zekr/اذكار_النوم/azkar-3.html'), icon: '🌙' },
       { text: 'مواقيت الصلاة', url: withRoot('prayer-times.html'), icon: '🕐' },
       { text: 'رمضان', url: withRoot('ramadan.html'), icon: '🌙' },
+      { text: 'قصص الأنبياء', url: withRoot('prophets.html'), icon: '🎬' },
       { text: 'العيد', url: withRoot('eid.html'), icon: '🎊' },
     ];
 
