@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-root=".">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قصص الأنبياء بالفيديو | نور الحياة</title>
+    <meta name="description" content="شاهد قصص الأنبياء عليهم السلام بالفيديو على موقع نور الحياة: قصة كل نبي من البداية إلى النهاية، مع بحث سريع بين القصص." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://muslim.giize.com/prophets.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="نور الحياة" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="قصص الأنبياء بالفيديو | نور الحياة" />
+    <meta property="og:description" content="شاهد قصص الأنبياء عليهم السلام بالفيديو على موقع نور الحياة." />
+    <meta property="og:url" content="https://muslim.giize.com/prophets.html" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/prophets.css" />
+    <link rel="icon" href="imges/logo.ico" />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="main prophets-main">
+      <div class="section-head">
+        <h1 class="section-title">قصص الأنبياء</h1>
+        <span class="p-count" id="storiesCount" aria-live="polite"></span>
+      </div>
+      <p class="p-intro">قصص الأنبياء عليهم السلام بالفيديو. اختر قصة لتشاهدها، أو ابحث بالاسم.</p>
+
+      <div class="p-search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="storiesSearch" type="search" placeholder="ابحث عن قصة، مثل: يوسف" aria-label="ابحث في قصص الأنبياء" autocomplete="off" />
+      </div>
+
+      <div class="prophets-grid" id="storiesGrid" role="list"></div>
+      <div class="p-state" id="storiesState" role="status">جاري تحميل القصص...</div>
+    </main>
+
+    <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+      <div class="video-modal-inner">
+        <button class="video-modal-close" id="videoClose" aria-label="إغلاق">✕</button>
+        <iframe class="video-iframe" id="videoIframe" title="فيديو القصة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <bottom-nav></bottom-nav>
+    <script src="js/components.js"></script>
+    <script src="js/site-ui.js"></script>
+    <script src="js/prophets.js"></script>
+  </body>
+</html>
