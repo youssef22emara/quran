@@ -108,6 +108,16 @@ button:disabled{opacity:.55;cursor:wait}
       <input id="rAudio" dir="ltr" placeholder="https://server14.mp3quran.net/mansor/">
       <small>المجلد الذي فيه ملفات السور، ويُضاف إليه 001.mp3 حتى 114.mp3 تلقائياً.</small>
       <p style="margin:8px 0 0"><button type="button" id="testR">تجربة الرابط</button></p>
+      <details class="help" id="extraBox" style="margin-top:14px">
+        <summary>تلاوة إضافية (اختياري)، مثل المرتلة أو برواية أخرى</summary>
+        <div style="padding:0 14px 14px">
+          <label for="rExtraLabel">اسم التلاوة</label>
+          <input id="rExtraLabel" placeholder="مثال: التلاوة المرتلة">
+          <label for="rExtraAudio">رابط مجلد صوت هذه التلاوة</label>
+          <input id="rExtraAudio" dir="ltr" placeholder="https://server.../folder/">
+          <small>تظهر في صفحة القارئ كتبويب بجانب التلاوة الأساسية. اتركها فارغة إن لم تكن لديه تلاوة ثانية.</small>
+        </div>
+      </details>
       <p><button class="primary" id="addR">إضافة القارئ</button> <button type="button" id="cancelR">إلغاء</button></p>
     </div>
     <div class="card"><h2>القرّاء</h2><div id="listR"></div></div>
@@ -199,7 +209,7 @@ async function uploadImage(file, slug) {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* صفحة القارئ المُنشأة: نفس تصميم صفحة منصور السالمي، والمشغّل من js/reciter-player.js */
+/* صفحة القارئ المُنشأة: نفس تصميم صفحة الشيخ ياسر الدوسري، والمشغّل المشترك js/scholar-player.js */
 function pageHtml(r) {
   const site = 'https://muslim.giize.com/';
   const local = !/^https?:/.test(r.image);
@@ -209,7 +219,25 @@ function pageHtml(r) {
   const n = esc(r.name);
   const t = esc('الشيخ ' + r.name + ' - القرآن الكريم كاملاً بصوته | استماع أونلاين | نور الحياة');
   const d = esc('استمع إلى القرآن الكريم كاملاً بصوت الشيخ ' + r.name + ' أونلاين، جميع سور المصحف الشريف على موقع نور الحياة.');
-  const data = JSON.stringify({ id: r.id, name: r.name, audioServer: r.audioServer || '' }).replace(/</g, '\\u003c');
+  const ex = r.extra && r.extra.audioServer ? r.extra : null;
+  const data = JSON.stringify({ id: r.id, name: r.name, audioServer: r.audioServer || '', extra: ex ? { label: ex.label || 'تلاوة أخرى', audioServer: ex.audioServer } : undefined }).replace(/</g, '\\u003c');
+  const tabs = ex ? `
+      <!-- اختيار نوع التلاوة -->
+      <section class="gl-card gl-tabs-wrap">
+        <div class="gl-tabs-label"><i class="fa-solid fa-sliders"></i> اختر التلاوة</div>
+        <div class="gl-tabs" id="rec-tabs" data-active="0" role="tablist">
+          <span class="gl-tab-indicator"></span>
+          <button type="button" class="gl-tab active" data-rec="main" role="tab" aria-selected="true">
+            <i class="fa-solid fa-book-quran"></i>
+            <span>التلاوة الأساسية<small>كل السور</small></span>
+          </button>
+          <button type="button" class="gl-tab" data-rec="extra" role="tab" aria-selected="false">
+            <i class="fa-solid fa-wave-square"></i>
+            <span>${esc(ex.label || 'تلاوة أخرى')}<small>كل السور</small></span>
+          </button>
+        </div>
+      </section>
+` : '';
   return `<!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
   <head>
@@ -228,8 +256,6 @@ function pageHtml(r) {
     <meta property="og:image" content="${og}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${og}" />
-    <meta name="twitter:title" content="${t}" />
-    <meta name="twitter:description" content="${d}" />
     <link rel="stylesheet" href="../../css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -240,49 +266,84 @@ function pageHtml(r) {
   </head>
   <body>
     <site-header></site-header>
-    <div class="scholar-page">
-      <div class="scholar-header">
-        <img src="${img}" alt="${n}" class="scholar-image" />
-        <div class="scholar-info"><h1>الشيخ ${n}</h1></div>
-      </div>
-      <div class="audio-section">
-        <div class="audio-player">
-          <div class="disc">
-            <div class="disc-ring"></div>
-            <img src="${img}" alt="${n}" class="player-image disc-image" />
-          </div>
-          <h3 id="current-surah">اختر سورة للاستماع</h3>
-          <div class="controls main-controls">
-            <div class="control-item">
-              <a id="download-btn" class="btn btn-download" href="#" download title="تحميل"><i class="fa-solid fa-download"></i></a>
-              <span class="control-label">تحميل</span>
-            </div>
-            <div class="control-item">
-              <button id="play-pause" class="btn btn-play" aria-label="تشغيل/إيقاف"><i class="fa-solid fa-play"></i></button>
-              <span class="control-label">تشغيل / إيقاف</span>
-            </div>
-            <div class="control-item">
-              <button id="repeat-btn" type="button" class="btn btn-repeat" title="تكرار السورة" aria-pressed="false"><i class="fa-solid fa-repeat"></i></button>
-              <span class="control-label">تكرار</span>
+
+    <main class="gl-page">
+      <!-- بطاقة القارئ -->
+      <section class="gl-card gl-hero">
+        <div class="gl-hero-photo">
+          <img src="${img}" alt="الشيخ ${n}" />
+        </div>
+        <div class="gl-hero-text">
+          <span class="gl-eyebrow"><i class="fa-solid fa-microphone-lines"></i> قارئ</span>
+          <h1>الشيخ ${n}</h1>
+          <p>${ex ? 'اختر نوع التلاوة والسورة التي تريد الاستماع إليها' : 'اختر السورة التي تريد الاستماع إليها'}</p>
+        </div>
+      </section>
+${tabs}
+      <div class="gl-layout">
+        <!-- المشغل -->
+        <section class="gl-card gl-player" id="gl-player">
+          <div class="gl-disc-stage">
+            <div class="gl-disc">
+              <img src="${img}" alt="الشيخ ${n}" />
             </div>
           </div>
-          <div class="progress-row">
+
+          <h3 class="gl-now-surah" id="current-surah">اختر سورة للاستماع</h3>
+          <div class="gl-now-sub" id="current-sub">التلاوة الأساسية</div>
+
+          <div class="gl-progress">
             <span id="current-time">00:00</span>
-            <input type="range" id="progress" min="0" max="100" value="0" />
+            <input type="range" id="progress" min="0" max="100" step="0.1" value="0" aria-label="التقدم" />
             <span id="duration">00:00</span>
           </div>
-          <audio id="quran-audio">متصفحك لا يدعم تشغيل الصوت.</audio>
-        </div>
-        <div class="surah-list">
-          <h2>اختر سورة للاستماع</h2>
-          <ul id="surah-ul"></ul>
-        </div>
+
+          <div class="gl-controls">
+            <a id="download-btn" class="gl-btn" href="#" download target="_blank" rel="noopener" title="تحميل">
+              <i class="fa-solid fa-download"></i>
+            </a>
+            <button type="button" id="next-btn" class="gl-btn" title="السورة التالية" aria-label="السورة التالية">
+              <i class="fa-solid fa-forward-step fa-flip-horizontal"></i>
+            </button>
+            <button type="button" id="play-pause" class="gl-btn gl-btn-play" aria-label="تشغيل/إيقاف">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button type="button" id="prev-btn" class="gl-btn" title="السورة السابقة" aria-label="السورة السابقة">
+              <i class="fa-solid fa-backward-step fa-flip-horizontal"></i>
+            </button>
+            <button type="button" id="repeat-btn" class="gl-btn" title="تكرار السورة" aria-pressed="false">
+              <i class="fa-solid fa-repeat"></i>
+            </button>
+          </div>
+
+          <audio id="quran-audio" preload="none">متصفحك لا يدعم تشغيل الصوت.</audio>
+        </section>
+
+        <!-- قائمة السور -->
+        <section class="gl-card gl-surahs">
+          <div class="gl-surahs-head">
+            <h2>السور</h2>
+            <span class="gl-chip" id="surah-count">114 سورة</span>
+          </div>
+
+          <label class="gl-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="surah-search" placeholder="ابحث عن سورة بالاسم أو الرقم..." autocomplete="off" />
+          </label>
+
+          <ul class="gl-list" id="surah-list"></ul>
+        </section>
       </div>
+    </main>
+
+    <div class="gl-toast" id="gl-toast" role="status" aria-live="polite">
+      <i class="fa-solid fa-lock"></i><span id="gl-toast-text"></span>
     </div>
+
     <bottom-nav></bottom-nav>
     <script>window.RECITER = ${data};<\/script>
     <script src="../../js/components.js"><\/script>
-    <script src="../../js/reciter-player.js"><\/script>
+    <script src="../../js/scholar-player.js"><\/script>
     <script src="../../js/site-ui.js"><\/script>
   </body>
 </html>
@@ -392,13 +453,15 @@ function editR(r) {
   $('#rTitle').textContent = 'تعديل: ' + r.name; $('#addR').textContent = 'حفظ التعديل';
   $('#rName').value = r.name; $('#rSlug').value = r.id; $('#rSlug').disabled = true;
   $('#rImgUrl').value = r.image || ''; $('#rImgFile').value = ''; $('#rAudio').value = r.audioServer || '';
+  $('#rExtraLabel').value = (r.extra && r.extra.label) || ''; $('#rExtraAudio').value = (r.extra && r.extra.audioServer) || ''; $('#extraBox').open = !!r.extra; $('#extraBox').hidden = !!r.legacy;
   const n = $('#rNote'); n.hidden = !r.legacy;
   n.textContent = 'قارئ قديم: صفحته الحالية لها ملف JS خاص بها، فالتعديل هنا يغيّر ظهوره في الصفحة الرئيسية ورابط الصوت المحفوظ له فقط.';
   $('#rName').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#rName').focus();
 }
 function resetR() {
   editing = null; $('#rTitle').textContent = 'إضافة قارئ'; $('#addR').textContent = 'إضافة القارئ'; $('#rSlug').disabled = false; $('#rNote').hidden = true;
-  ['#rName', '#rSlug', '#rImgFile', '#rImgUrl', '#rAudio'].forEach(s => $(s).value = '');
+  ['#rName', '#rSlug', '#rImgFile', '#rImgUrl', '#rAudio', '#rExtraLabel', '#rExtraAudio'].forEach(s => $(s).value = '');
+  $('#extraBox').open = false; $('#extraBox').hidden = false;
 }
 $('#cancelR').onclick = resetR;
 $('#testR').onclick = () => {
@@ -428,6 +491,8 @@ $('#addR').onclick = async e => {
       if (!audio) throw new Error('أدخل رابط مجلد الصوت');
     }
     const item = Object.assign({ visible: true, added: new Date().toISOString() }, old || {}, { id: slug, name, audioServer: audio });
+    const exAudio = $('#rExtraAudio').value.trim();
+    if (!item.legacy) { if (exAudio) item.extra = { label: $('#rExtraLabel').value.trim() || 'تلاوة أخرى', audioServer: exAudio }; else delete item.extra; }
     if (!old) {
       item.page = 'scholars/' + slug + '/' + slug + '.html';
       if (await fileExists(item.page)) throw new Error('يوجد ملف بنفس المسار ' + item.page + '، غيّر المعرّف');
