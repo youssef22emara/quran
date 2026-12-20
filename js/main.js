@@ -246,6 +246,7 @@ function renderScholars() {
 /* ============================================
    VIDEOS RENDER
 ============================================ */
+const HOME_VIDEOS_LIST = 'prophets-stories'; // القائمة التي تظهر في الرئيسية (معرّفها من data/lists.json)
 const HOME_VIDEOS_LIMIT = 12; // عدد القصص في الرئيسية، والباقي في صفحة prophets.html
 
 function renderVideos() {
@@ -266,17 +267,20 @@ function renderVideos() {
       </div>
       <div class="video-info">
         <div class="video-title">${esc(v.title)}</div>
-        <div class="video-channel">${esc(v.channel || 'قصص الأنبياء')}</div>
+        <div class="video-channel">${esc((v.channel && v.channel.name) || 'قصص الأنبياء')}</div>
       </div>`;
       card.addEventListener('click', () => openVideo(v.id));
       container.appendChild(card);
     });
   };
 
-  // القصص تأتي من لوحة التحكم (data/stories.json)، والقائمة المكتوبة أعلاه احتياطية فقط
-  fetch('data/stories.json', { cache: 'no-cache' })
-    .then(r => (r.ok ? r.json() : Promise.reject(new Error('stories ' + r.status))))
-    .then(list => draw(list.filter(s => s && s.id && s.title)))
+  // القصص تأتي من لوحة التحكم (data/videos.json، القائمة HOME_VIDEOS_LIST)، والقائمة المكتوبة أعلاه احتياطية فقط
+  fetch('data/videos.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error('videos ' + r.status))))
+    .then(list => {
+      const mine = list.filter(v => v && v.id && v.title && v.kind !== 'audio' && (v.lists || []).includes(HOME_VIDEOS_LIST));
+      draw(mine.length ? mine : VIDEOS);
+    })
     .catch(() => draw(VIDEOS));
 }
 
