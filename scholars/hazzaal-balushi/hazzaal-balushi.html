@@ -16,8 +16,6 @@
     <meta property="og:image" content="https://muslim.giize.com/imges/hazzaal-balushi.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://muslim.giize.com/imges/hazzaal-balushi.jpg" />
-    <meta name="twitter:title" content="الشيخ هزاع البلوشي - القرآن الكريم كاملاً بصوته | استماع أونلاين | نور الحياة" />
-    <meta name="twitter:description" content="استمع إلى القرآن الكريم كاملاً بصوت الشيخ هزاع البلوشي أونلاين، جميع سور المصحف الشريف على موقع نور الحياة." />
     <link rel="stylesheet" href="../../css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,49 +26,84 @@
   </head>
   <body>
     <site-header></site-header>
-    <div class="scholar-page">
-      <div class="scholar-header">
-        <img src="../../imges/hazzaal-balushi.jpg" alt="هزاع البلوشي" class="scholar-image" />
-        <div class="scholar-info"><h1>الشيخ هزاع البلوشي</h1></div>
-      </div>
-      <div class="audio-section">
-        <div class="audio-player">
-          <div class="disc">
-            <div class="disc-ring"></div>
-            <img src="../../imges/hazzaal-balushi.jpg" alt="هزاع البلوشي" class="player-image disc-image" />
-          </div>
-          <h3 id="current-surah">اختر سورة للاستماع</h3>
-          <div class="controls main-controls">
-            <div class="control-item">
-              <a id="download-btn" class="btn btn-download" href="#" download title="تحميل"><i class="fa-solid fa-download"></i></a>
-              <span class="control-label">تحميل</span>
-            </div>
-            <div class="control-item">
-              <button id="play-pause" class="btn btn-play" aria-label="تشغيل/إيقاف"><i class="fa-solid fa-play"></i></button>
-              <span class="control-label">تشغيل / إيقاف</span>
-            </div>
-            <div class="control-item">
-              <button id="repeat-btn" type="button" class="btn btn-repeat" title="تكرار السورة" aria-pressed="false"><i class="fa-solid fa-repeat"></i></button>
-              <span class="control-label">تكرار</span>
+
+    <main class="gl-page">
+      <!-- بطاقة القارئ -->
+      <section class="gl-card gl-hero">
+        <div class="gl-hero-photo">
+          <img src="../../imges/hazzaal-balushi.jpg" alt="الشيخ هزاع البلوشي" />
+        </div>
+        <div class="gl-hero-text">
+          <span class="gl-eyebrow"><i class="fa-solid fa-microphone-lines"></i> قارئ</span>
+          <h1>الشيخ هزاع البلوشي</h1>
+          <p>اختر السورة التي تريد الاستماع إليها</p>
+        </div>
+      </section>
+
+      <div class="gl-layout">
+        <!-- المشغل -->
+        <section class="gl-card gl-player" id="gl-player">
+          <div class="gl-disc-stage">
+            <div class="gl-disc">
+              <img src="../../imges/hazzaal-balushi.jpg" alt="الشيخ هزاع البلوشي" />
             </div>
           </div>
-          <div class="progress-row">
+
+          <h3 class="gl-now-surah" id="current-surah">اختر سورة للاستماع</h3>
+          <div class="gl-now-sub" id="current-sub">التلاوة الأساسية</div>
+
+          <div class="gl-progress">
             <span id="current-time">00:00</span>
-            <input type="range" id="progress" min="0" max="100" value="0" />
+            <input type="range" id="progress" min="0" max="100" step="0.1" value="0" aria-label="التقدم" />
             <span id="duration">00:00</span>
           </div>
-          <audio id="quran-audio">متصفحك لا يدعم تشغيل الصوت.</audio>
-        </div>
-        <div class="surah-list">
-          <h2>اختر سورة للاستماع</h2>
-          <ul id="surah-ul"></ul>
-        </div>
+
+          <div class="gl-controls">
+            <a id="download-btn" class="gl-btn" href="#" download target="_blank" rel="noopener" title="تحميل">
+              <i class="fa-solid fa-download"></i>
+            </a>
+            <button type="button" id="next-btn" class="gl-btn" title="السورة التالية" aria-label="السورة التالية">
+              <i class="fa-solid fa-forward-step fa-flip-horizontal"></i>
+            </button>
+            <button type="button" id="play-pause" class="gl-btn gl-btn-play" aria-label="تشغيل/إيقاف">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button type="button" id="prev-btn" class="gl-btn" title="السورة السابقة" aria-label="السورة السابقة">
+              <i class="fa-solid fa-backward-step fa-flip-horizontal"></i>
+            </button>
+            <button type="button" id="repeat-btn" class="gl-btn" title="تكرار السورة" aria-pressed="false">
+              <i class="fa-solid fa-repeat"></i>
+            </button>
+          </div>
+
+          <audio id="quran-audio" preload="none">متصفحك لا يدعم تشغيل الصوت.</audio>
+        </section>
+
+        <!-- قائمة السور -->
+        <section class="gl-card gl-surahs">
+          <div class="gl-surahs-head">
+            <h2>السور</h2>
+            <span class="gl-chip" id="surah-count">114 سورة</span>
+          </div>
+
+          <label class="gl-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="surah-search" placeholder="ابحث عن سورة بالاسم أو الرقم..." autocomplete="off" />
+          </label>
+
+          <ul class="gl-list" id="surah-list"></ul>
+        </section>
       </div>
+    </main>
+
+    <div class="gl-toast" id="gl-toast" role="status" aria-live="polite">
+      <i class="fa-solid fa-lock"></i><span id="gl-toast-text"></span>
     </div>
+
     <bottom-nav></bottom-nav>
     <script>window.RECITER = {"id":"hazzaal-balushi","name":"هزاع البلوشي","audioServer":"https://media.way2quran.com/hazaa-al-balushi/hafs-an-asim/"};</script>
     <script src="../../js/components.js"></script>
-    <script src="../../js/reciter-player.js"></script>
+    <script src="../../js/scholar-player.js"></script>
     <script src="../../js/site-ui.js"></script>
   </body>
 </html>
