@@ -260,5 +260,15 @@
     "page": "scholars/hazzaal-balushi/hazzaal-balushi.html",
     "image": "imges/hazzaal-balushi.jpg",
     "order": 26
+  },
+  {
+    "visible": true,
+    "added": "2026-12-20T10:34:53.055Z",
+    "id": "fwaz-al-kaabi",
+    "name": "فواز الكعبي",
+    "audioServer": "https://media.way2quran.com/fwaz-al-kaabi/hafs-an-asim/",
+    "page": "scholars/fwaz-al-kaabi/fwaz-al-kaabi.html",
+    "image": "imges/fwaz-al-kaabi.jpeg",
+    "order": 27
   }
 ]
