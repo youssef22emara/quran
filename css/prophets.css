@@ -1,0 +1,44 @@
+/* صفحة قصص الأنبياء: تعتمد على متغيرات وأصناف styles.css (video-card وvideo-modal وغيرها) */
+.main.prophets-main { max-width: 1000px; }
+
+.prophets-main h1.section-title { font-size: 22px; }
+.p-count { font-size: 13px; color: var(--text3); font-weight: 500; }
+.p-intro { color: var(--text3); font-size: 14px; line-height: 1.9; margin: -4px 0 16px; }
+
+.p-search { position: relative; margin-bottom: 18px; }
+.p-search i {
+  position: absolute; inset-inline-start: 16px; top: 50%;
+  transform: translateY(-50%); color: var(--text4); pointer-events: none;
+}
+.p-search input {
+  width: 100%; font: inherit; font-size: 14px; color: var(--text);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 13px 16px; padding-inline-start: 44px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.p-search input::placeholder { color: var(--text4); }
+.p-search input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-glow); }
+
+.prophets-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+.prophets-grid .video-card { width: auto; }
+.prophets-grid .video-thumb { height: auto; aspect-ratio: 16 / 9; }
+.prophets-grid .video-card:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.prophets-grid .video-title { min-height: 2.8em; }
+
+.p-state { text-align: center; color: var(--text3); padding: 40px 12px; font-size: 14px; line-height: 1.9; }
+.p-state:empty { display: none; }
+.p-state button {
+  margin-top: 12px; padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 13px;
+  color: var(--emerald); background: var(--emerald-glow); border: 1px solid var(--border2);
+}
+.p-state button:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.video-modal-close:focus-visible { outline: 3px solid var(--emerald-light); outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .prophets-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prophets-grid .video-info { padding: 8px 9px; }
+  .prophets-grid .video-title { font-size: 12px; }
+}

@@ -115,7 +115,7 @@ button:disabled{opacity:.55;cursor:wait}
 
   <div id="paneS" hidden>
     <div class="card">
-      <h2>إضافة قصة من يوتيوب</h2>
+      <h2 id="sTitleH">إضافة قصة من يوتيوب</h2>
       <label for="sUrl">رابط الفيديو</label>
       <input id="sUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
       <div class="preview" id="sPrev" hidden><img id="sThumb" alt=""><small id="sInfo"></small></div>
@@ -123,9 +123,11 @@ button:disabled{opacity:.55;cursor:wait}
       <input id="sTitle" placeholder="يُملأ تلقائياً من يوتيوب، ويمكنك تعديله">
       <label for="sDesc">وصف قصير (اختياري)</label>
       <textarea id="sDesc" rows="2"></textarea>
-      <p><button class="primary" id="addS">إضافة القصة</button></p>
+      <p><button class="primary" id="addS">إضافة القصة</button> <button type="button" id="cancelS">إلغاء</button></p>
     </div>
-    <div class="card"><h2>القصص الحالية في اللوحة</h2><div id="listS"></div></div>
+    <div class="card"><h2>القصص</h2><small>القصة الأحدث في الأعلى، وأول 12 قصة تظهر في الصفحة الرئيسية، والكل في صفحة القصص.</small>
+      <p><button id="fixTitles" hidden>جلب العناوين الحقيقية من يوتيوب للقصص المسمّاة «فيديو 1، فيديو 2...»</button></p>
+      <div id="listS"></div></div>
   </div>
 </section>
 </main>
@@ -370,14 +372,16 @@ async function delR(r) {
 }
 function renderS() {
   const box = $('#listS'); box.textContent = '';
-  if (!store.stories.list.length) { box.innerHTML = '<div class="empty">لا توجد قصص مضافة بعد. الصق رابط فيديو من يوتيوب لتبدأ.</div>'; return; }
-  store.stories.list.forEach(s => box.append(row(s.thumb, s.title, 'youtube.com/watch?v=' + s.id, [['حذف', () => delS(s), 'danger']])));
+  const L = store.stories.list;
+  $('#fixTitles').hidden = !L.some(x => /^فيديو \d+$/.test(x.title));
+  if (!L.length) { box.innerHTML = '<div class="empty">لا توجد قصص مضافة بعد. الصق رابط فيديو من يوتيوب لتبدأ.</div>'; return; }
+  L.forEach(x => box.append(row(x.thumb, x.title, 'youtube.com/watch?v=' + x.id, [['تعديل', () => editS(x)], ['حذف', () => delS(x), 'danger']])));
 }
-async function delS(s) {
-  if (!confirm('حذف «' + s.title + '» نهائياً؟')) return;
+async function delS(x) {
+  if (!confirm('حذف «' + x.title + '» نهائياً؟')) return;
   const before = store.stories.list;
-  store.stories.list = before.filter(x => x.id !== s.id);
-  try { await save('stories', 'حذف: ' + s.title); renderS(); toast('تم الحذف، وسيتحدّث الموقع بعد النشر'); }
+  store.stories.list = before.filter(y => y.id !== x.id);
+  try { await save('stories', 'حذف: ' + x.title); renderS(); toast('تم الحذف، وسيتحدّث الموقع بعد النشر'); }
   catch (err) { store.stories.list = before; toast(err.message, true); }
 }
 
@@ -443,12 +447,25 @@ $('#addR').onclick = async e => {
   busy(e.target, false);
 };
 
-/* ---------- إضافة قصة ---------- */
+/* ---------- إضافة / تعديل قصة ---------- */
 function ytId(u) {
   const m = u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
   return m ? m[1] : null;
 }
-let lastId = null;
+let lastId = null, editingS = null;
+function editS(x) {
+  editingS = x.id;
+  $('#sTitleH').textContent = 'تعديل: ' + x.title; $('#addS').textContent = 'حفظ التعديل';
+  $('#sUrl').value = x.url || ''; $('#sUrl').disabled = true;
+  $('#sTitle').value = x.title; $('#sDesc').value = x.description || '';
+  $('#sThumb').src = x.thumb; $('#sPrev').hidden = false; $('#sInfo').textContent = '';
+  $('#sTitle').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#sTitle').focus();
+}
+function resetS() {
+  editingS = null; $('#sTitleH').textContent = 'إضافة قصة من يوتيوب'; $('#addS').textContent = 'إضافة القصة';
+  $('#sUrl').disabled = false; ['#sUrl', '#sTitle', '#sDesc'].forEach(q => $(q).value = ''); $('#sPrev').hidden = true; lastId = null;
+}
+$('#cancelS').onclick = resetS;
 $('#sUrl').addEventListener('input', async () => {
   const id = ytId($('#sUrl').value.trim());
   if (!id || id === lastId) { if (!id) $('#sPrev').hidden = true; return; }
@@ -463,18 +480,52 @@ $('#sUrl').addEventListener('input', async () => {
   } catch (e) { $('#sInfo').textContent = 'تعذّر جلب العنوان تلقائياً، اكتبه يدوياً'; }
 });
 $('#addS').onclick = async e => {
-  const id = ytId($('#sUrl').value.trim());
   const title = $('#sTitle').value.trim();
-  if (!id) return toast('رابط يوتيوب غير صحيح', true);
+  const description = $('#sDesc').value.trim();
   if (!title) return toast('اكتب عنوان القصة', true);
-  if (store.stories.list.some(s => s.id === id)) return toast('هذه القصة مضافة من قبل', true);
+  const before = store.stories.list.slice();
+  if (editingS) {
+    busy(e.target, true);
+    try {
+      store.stories.list = before.map(x => x.id === editingS ? Object.assign({}, x, { title, description }) : x);
+      await save('stories', 'تعديل قصة: ' + title);
+      renderS(); resetS(); toast('تم الحفظ، وسيظهر التعديل بعد النشر');
+    } catch (err) { store.stories.list = before; toast(err.message, true); }
+    return busy(e.target, false);
+  }
+  const id = ytId($('#sUrl').value.trim());
+  if (!id) return toast('رابط يوتيوب غير صحيح', true);
+  if (before.some(x => x.id === id)) return toast('هذه القصة مضافة من قبل', true);
   busy(e.target, true);
   try {
-    store.stories.list.push({ id, title, description: $('#sDesc').value.trim(), url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', added: new Date().toISOString() });
+    const item = { id, title, description, url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', added: new Date().toISOString() };
+    store.stories.list = [item].concat(before); // الأحدث أولاً
     await save('stories', 'إضافة قصة: ' + title);
-    renderS(); ['#sUrl', '#sTitle', '#sDesc'].forEach(s => $(s).value = ''); $('#sPrev').hidden = true; lastId = null;
+    renderS(); resetS();
     toast('تمت إضافة القصة، وستظهر بعد النشر');
-  } catch (err) { store.stories.list.pop(); toast(err.message, true); }
+  } catch (err) { store.stories.list = before; toast(err.message, true); }
+  busy(e.target, false);
+};
+$('#fixTitles').onclick = async e => {
+  const targets = store.stories.list.filter(x => /^فيديو \d+$/.test(x.title));
+  if (!targets.length) return;
+  busy(e.target, true);
+  const before = JSON.parse(JSON.stringify(store.stories.list));
+  let ok = 0;
+  for (let i = 0; i < targets.length; i += 5) {
+    await Promise.all(targets.slice(i, i + 5).map(async x => {
+      try {
+        const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + x.id));
+        if (!r.ok) return;
+        const j = await r.json();
+        if (j.title) { x.title = j.title; ok++; }
+      } catch (err) {}
+    }));
+    toast('جاري الجلب... ' + Math.min(i + 5, targets.length) + ' من ' + targets.length);
+  }
+  if (!ok) { busy(e.target, false); return toast('تعذّر جلب العناوين. قد تكون الفيديوهات غير متاحة أو يوتيوب محجوب.', true); }
+  try { await save('stories', 'تحديث عناوين القصص من يوتيوب'); renderS(); toast('تم تحديث ' + ok + ' عنوان من ' + targets.length); }
+  catch (err) { store.stories.list = before; renderS(); toast(err.message, true); }
   busy(e.target, false);
 };
 </script>

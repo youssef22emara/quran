@@ -57,6 +57,11 @@ class BottomNav extends HTMLElement {
                     <span>الأذكار</span>
                 </a>
 
+                <a href="/prophets.html" class="nav-item" data-page="prophets">
+                    <span class="nav-icon"><i class="fa-solid fa-circle-play"></i></span>
+                    <span>القصص</span>
+                </a>
+
                 <a href="/prayer-times.html" class="nav-item" data-page="prayer">
                     <span class="nav-icon"><i class="fa-solid fa-alarm-clock"></i></span>
                     <span>الصلاة</span>
@@ -90,6 +95,9 @@ class BottomNav extends HTMLElement {
         else if (path.includes("ramadan.html")) {
             currentPage = "ramadan";
         } 
+        else if (path.includes("prophets.html")) {
+            currentPage = "prophets";
+        }
         else if (path.includes("eid.html")) {
             currentPage = "eid";
         }

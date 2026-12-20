@@ -246,25 +246,38 @@ function renderScholars() {
 /* ============================================
    VIDEOS RENDER
 ============================================ */
+const HOME_VIDEOS_LIMIT = 12; // عدد القصص في الرئيسية، والباقي في صفحة prophets.html
+
 function renderVideos() {
   const container = document.getElementById('videosScroll');
   if (!container) return;
 
-  VIDEOS.forEach(v => {
-    const card = document.createElement('div');
-    card.className = 'video-card';
-    card.innerHTML = `
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const draw = list => {
+    container.textContent = '';
+    list.slice(0, HOME_VIDEOS_LIMIT).forEach(v => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
       <div class="video-thumb">
-        <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}" loading="lazy">
+        <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="${esc(v.title)}" loading="lazy">
         <div class="play-btn"><div class="play-circle">▶</div></div>
       </div>
       <div class="video-info">
-        <div class="video-title">${v.title}</div>
-        <div class="video-channel">${v.channel}</div>
+        <div class="video-title">${esc(v.title)}</div>
+        <div class="video-channel">${esc(v.channel || 'قصص الأنبياء')}</div>
       </div>`;
-    card.addEventListener('click', () => openVideo(v.id));
-    container.appendChild(card);
-  });
+      card.addEventListener('click', () => openVideo(v.id));
+      container.appendChild(card);
+    });
+  };
+
+  // القصص تأتي من لوحة التحكم (data/stories.json)، والقائمة المكتوبة أعلاه احتياطية فقط
+  fetch('data/stories.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error('stories ' + r.status))))
+    .then(list => draw(list.filter(s => s && s.id && s.title)))
+    .catch(() => draw(VIDEOS));
 }
 
 /* ============================================
