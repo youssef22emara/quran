@@ -7,6 +7,7 @@
 <title>لوحة التحكم | نور الحياة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 :root{--bg:#f3f7f5;--surface:#fff;--ink:#12261f;--muted:#5d7269;--line:#d5e2dc;--brand:#0b8a63;--brand-ink:#fff;--danger:#b3261e;--soft:#e3f3ec}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1713;--surface:#13231d;--ink:#e6f2ed;--muted:#8fa89d;--line:#25392f;--brand:#2fc593;--brand-ink:#06150f;--danger:#ff8a80;--soft:#18322a}}
@@ -60,6 +61,14 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
 .drow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-top:8px}
 @media (max-width:600px){.drow{grid-template-columns:1fr}}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.sw{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:500;cursor:pointer}.sw input{width:auto;margin:0;transform:scale(1.25)}
+.pbar{display:flex;justify-content:space-around;gap:4px;margin:10px 0 4px;padding:10px 8px;background:var(--bg);border:1px solid var(--line);border-radius:20px;min-height:56px}
+.pb-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--brand);font-size:.62rem;text-align:center}
+.pb-item i{font-size:1.4rem;line-height:1.3}
+.icon-in{display:flex;align-items:center;gap:10px}
+.icon-prev,.nav-prev{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:1.25rem}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}
+.icon-grid button{padding:10px 0;font-size:1.1rem;line-height:1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -102,6 +111,7 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
   <div class="tabs" role="tablist">
     <button role="tab" id="tabR" aria-selected="true">القرّاء</button>
     <button role="tab" id="tabS" aria-selected="false">الفيديوهات</button>
+    <button role="tab" id="tabN" aria-selected="false">الشريط السفلي</button>
   </div>
 
   <div id="paneR">
@@ -216,6 +226,35 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
       <div class="card"><h2>القوائم</h2><small>الترتيب هنا هو ترتيب القوائم في شريط صفحة الفيديو.</small><div id="listL"></div></div>
     </div>
   </div>
+<div id="paneN" hidden>
+    <div class="card">
+      <h2>الشريط السفلي</h2>
+      <small>معاينة مباشرة لشكل الشريط في الموبايل:</small>
+      <div class="pbar" id="navPreview" aria-label="معاينة الشريط السفلي"></div>
+      <label class="sw"><input type="checkbox" id="navLabels"> إظهار أسماء الأيقونات تحتها</label>
+      <small>عند إيقافه تظهر الأيقونات فقط، وتبقى الأسماء للقارئ الآلي وتظهر عند الضغط المطوّل أو بالمؤشر.</small>
+    </div>
+
+    <div class="card">
+      <h2 id="nTitleH">إضافة عنصر</h2>
+      <div class="row">
+        <div><label for="nLabel">الاسم</label><input id="nLabel" placeholder="مثال: الصلاة"></div>
+        <div><label for="nHref">الرابط</label><input id="nHref" dir="ltr" list="navPages" placeholder="/prayer-times.html أو https://..." autocomplete="off"><datalist id="navPages"></datalist></div>
+      </div>
+      <small>الصفحات الداخلية تبدأ بـ / مثل <span dir="ltr">/ramadan.html</span>، والخارجية بـ <span dir="ltr">https://</span> وتُفتح في تبويب جديد.</small>
+      <label for="nIcon">الأيقونة</label>
+      <div class="icon-in"><span class="icon-prev" id="nIconPrev"></span><input id="nIcon" dir="ltr" placeholder="fa-solid fa-house" autocomplete="off"></div>
+      <small>اختر من الأيقونات أدناه، أو اكتب اسم أي أيقونة مجانية من <a href="https://fontawesome.com/search?o=r&m=free" target="_blank" rel="noopener">fontawesome.com</a> مثل <span dir="ltr">fa-solid fa-heart</span>.</small>
+      <div class="icon-grid" id="iconGrid"></div>
+      <p><button class="primary" id="addN">إضافة</button> <button type="button" id="cancelN">إلغاء</button></p>
+    </div>
+
+    <div class="card">
+      <h2>عناصر الشريط</h2>
+      <small>الترتيب هنا من اليمين إلى اليسار في الموبايل. الأفضل من 5 إلى 7 عناصر.</small>
+      <div id="listN"></div>
+    </div>
+  </div>
 </section>
 </main>
 <div id="toast" role="status"></div>
@@ -223,8 +262,8 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
 <script>
 const $ = s => document.querySelector(s);
 let cfg = null;
-const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null } };
-const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json' };
+const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null }, nav: { list: [], sha: null } };
+const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json', nav: 'data/nav.json' };
 
 /* ---------- أدوات ---------- */
 function toast(msg, err) {
@@ -434,9 +473,9 @@ async function enter(c) {
   cfg = c;
   const info = await gh('');
   if (!info.permissions || !info.permissions.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على المستودع');
-  await Promise.all([load('reciters'), load('videos'), load('lists')]);
+  await Promise.all([load('reciters'), load('videos'), load('lists'), load('nav')]);
   $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
-  renderR(); renderL(); renderV(); resetV();
+  renderR(); renderL(); renderV(); resetV(); renderN();
 }
 $('#loginBtn').onclick = async e => {
   const c = { token: $('#token').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
@@ -456,11 +495,11 @@ $('#logout').onclick = () => { localStorage.removeItem('noor_admin'); sessionSto
 })();
 
 /* ---------- التبويبات ---------- */
-function tab(r) {
-  $('#paneR').hidden = !r; $('#paneS').hidden = r;
-  $('#tabR').setAttribute('aria-selected', r); $('#tabS').setAttribute('aria-selected', !r);
+function tab(k) {
+  const key = k === true ? 'R' : k === false ? 'S' : k;
+  ['R', 'S', 'N'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
 }
-$('#tabR').onclick = () => tab(true); $('#tabS').onclick = () => tab(false);
+$('#tabR').onclick = () => tab('R'); $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N');
 
 /* ---------- عرض القوائم ---------- */
 function row(img, title, sub, actions) {
@@ -847,6 +886,111 @@ $('#addL').onclick = async e => {
   busy(e.target, true);
   try { store.lists.list = list; await save('lists', (editingL ? 'تعديل القائمة: ' : 'إضافة قائمة: ') + title); renderL(); renderV(); resetL(); toast('تم الحفظ، وستظهر بعد النشر'); }
   catch (err) { store.lists.list = before; toast(err.message, true); }
+  busy(e.target, false);
+};
+/* ---------- الشريط السفلي ---------- */
+const NAV_DEFAULT = [
+  { id: 'home', label: 'الرئيسية', icon: 'fa-solid fa-house', href: '/index.html', visible: true },
+  { id: 'quran', label: 'المصحف', icon: 'fa-solid fa-book-quran', href: '/المصحف/quran.html', visible: true },
+  { id: 'tasbeeh', label: 'سبحة', icon: 'fa-solid fa-hands-praying', href: '/tasbeeh/tasbeeh.html', visible: true },
+  { id: 'azkar', label: 'الأذكار', icon: 'fa-solid fa-person-praying', href: '/zekr/azkar.html', visible: true },
+  { id: 'videos', label: 'القصص', icon: 'fa-solid fa-circle-play', href: '/prophets.html', visible: true },
+  { id: 'prayer', label: 'الصلاة', icon: 'fa-solid fa-alarm-clock', href: '/prayer-times.html', visible: true },
+  { id: 'ramadan', label: 'رمضان', icon: 'fa-solid fa-moon', href: '/ramadan.html', visible: true }
+];
+const NAV_PAGES = [['/index.html', 'الرئيسية'], ['/المصحف/quran.html', 'المصحف'], ['/tasbeeh/tasbeeh.html', 'السبحة'], ['/zekr/azkar.html', 'الأذكار'],
+  ['/prophets.html', 'الفيديو والقصص'], ['/prayer-times.html', 'مواقيت الصلاة'], ['/ramadan.html', 'رمضان'], ['/eid.html', 'العيد'], ['/aboutme.html', 'من نحن']];
+const NAV_ICONS = ['house', 'book-quran', 'hands-praying', 'person-praying', 'circle-play', 'alarm-clock', 'moon', 'star-and-crescent', 'kaaba', 'mosque',
+  'book-open', 'book', 'headphones', 'video', 'heart', 'hand-holding-heart', 'bell', 'compass', 'calendar-days', 'gift', 'clock', 'location-dot',
+  'bookmark', 'magnifying-glass', 'user', 'gear', 'circle-info', 'envelope', 'lightbulb', 'sun', 'layer-group', 'list'];
+const ICON_RE = /^[a-z0-9 -]{3,80}$/i;
+const navData = () => {
+  const v = store.nav.list;
+  return v && !Array.isArray(v) && Array.isArray(v.items) ? v : { showLabels: false, items: NAV_DEFAULT.map(x => Object.assign({}, x)) };
+};
+function iconCls(v) {
+  v = String(v || '').trim().replace(/\s+/g, ' ');
+  if (!v) return '';
+  if (/^[a-z0-9-]+$/i.test(v) && !/^fa-/i.test(v)) v = 'fa-' + v;
+  if (!/\bfa-(solid|regular|brands)\b|\b(fas|far|fab)\b/i.test(v)) v = 'fa-solid ' + v;
+  return v;
+}
+function iconEl(cls) { const i = document.createElement('i'); if (ICON_RE.test(cls || '')) i.className = cls; i.setAttribute('aria-hidden', 'true'); return i; }
+
+async function saveNav(mutator, msg) {
+  const before = JSON.parse(JSON.stringify(navData()));
+  const next = JSON.parse(JSON.stringify(before));
+  mutator(next);
+  let ok = true;
+  store.nav.list = next;
+  try { await save('nav', msg); toast('تم الحفظ، وسيظهر التغيير بعد النشر'); }
+  catch (err) { store.nav.list = before; toast(err.message, true); ok = false; }
+  renderN();
+  return ok;
+}
+const visibleCount = d => d.items.filter(i => i.visible !== false).length;
+
+function renderN() {
+  const d = navData();
+  $('#navLabels').checked = !!d.showLabels;
+  const pv = $('#navPreview'); pv.textContent = '';
+  d.items.filter(i => i.visible !== false).forEach(i => {
+    const b = document.createElement('span'); b.className = 'pb-item';
+    const l = document.createElement('span'); l.textContent = i.label; l.hidden = !d.showLabels;
+    b.append(iconEl(i.icon), l); pv.append(b);
+  });
+  const box = $('#listN'); box.textContent = '';
+  d.items.forEach((it, k) => {
+    const acts = [];
+    if (k > 0) acts.push(['↑', () => saveNav(x => { [x.items[k], x.items[k - 1]] = [x.items[k - 1], x.items[k]]; }, 'ترتيب الشريط السفلي')]);
+    if (k < d.items.length - 1) acts.push(['↓', () => saveNav(x => { [x.items[k], x.items[k + 1]] = [x.items[k + 1], x.items[k]]; }, 'ترتيب الشريط السفلي')]);
+    acts.push(['تعديل', () => editN(it)]);
+    acts.push([it.visible === false ? 'إظهار' : 'إخفاء', () => {
+      if (it.visible !== false && visibleCount(d) <= 1) return toast('يجب أن يبقى عنصر واحد ظاهر على الأقل', true);
+      saveNav(x => { x.items[k].visible = x.items[k].visible === false; }, 'تغيير ظهور عنصر الشريط: ' + it.label);
+    }]);
+    acts.push(['حذف', () => {
+      if (it.visible !== false && visibleCount(d) <= 1) return toast('يجب أن يبقى عنصر واحد ظاهر على الأقل', true);
+      if (confirm('حذف «' + it.label + '» من الشريط؟')) saveNav(x => { x.items.splice(k, 1); }, 'حذف عنصر من الشريط: ' + it.label);
+    }, 'danger']);
+    const r = row('', it.label + (it.visible === false ? ' (مخفي)' : ''), it.href, acts);
+    const ib = document.createElement('span'); ib.className = 'nav-prev'; ib.append(iconEl(it.icon)); r.prepend(ib);
+    box.append(r);
+  });
+}
+$('#navLabels').onchange = e => saveNav(x => { x.showLabels = e.target.checked; }, e.target.checked ? 'إظهار أسماء الشريط السفلي' : 'إخفاء أسماء الشريط السفلي');
+
+/* نموذج العنصر */
+let editingN = null;
+function previewIcon() { const c = iconCls($('#nIcon').value); $('#nIconPrev').textContent = ''; if (ICON_RE.test(c)) $('#nIconPrev').append(iconEl(c)); }
+$('#nIcon').addEventListener('input', previewIcon);
+NAV_PAGES.forEach(([h, t]) => { const o = document.createElement('option'); o.value = h; o.label = t; $('#navPages').append(o); });
+NAV_ICONS.forEach(n => {
+  const b = document.createElement('button'); b.type = 'button'; b.title = n; b.setAttribute('aria-label', n);
+  b.append(iconEl('fa-solid fa-' + n)); b.onclick = () => { $('#nIcon').value = 'fa-solid fa-' + n; previewIcon(); };
+  $('#iconGrid').append(b);
+});
+function editN(it) {
+  editingN = it.id; $('#nTitleH').textContent = 'تعديل: ' + it.label; $('#addN').textContent = 'حفظ التعديل';
+  $('#nLabel').value = it.label; $('#nHref').value = it.href; $('#nIcon').value = it.icon; previewIcon();
+  $('#nLabel').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#nLabel').focus();
+}
+function resetN() {
+  editingN = null; $('#nTitleH').textContent = 'إضافة عنصر'; $('#addN').textContent = 'إضافة';
+  ['#nLabel', '#nHref', '#nIcon'].forEach(s => $(s).value = ''); previewIcon();
+}
+$('#cancelN').onclick = resetN;
+$('#addN').onclick = async e => {
+  const label = $('#nLabel').value.trim(), href = $('#nHref').value.trim(), icon = iconCls($('#nIcon').value);
+  if (!label) return toast('اكتب اسم العنصر', true);
+  if (!/^\/(?!\/)|^https?:\/\/\S+/i.test(href)) return toast('الرابط يبدأ بـ / للصفحات الداخلية أو https:// للخارجية', true);
+  if (!ICON_RE.test(icon)) return toast('اختر أيقونة أو اكتب اسمها بشكل صحيح', true);
+  busy(e.target, true);
+  const ok = await saveNav(x => {
+    if (editingN) Object.assign(x.items.find(i => i.id === editingN) || {}, { label, href, icon });
+    else x.items.push({ id: 'n' + Date.now().toString(36), label, icon, href, visible: true });
+  }, (editingN ? 'تعديل عنصر الشريط: ' : 'إضافة عنصر للشريط: ') + label);
+  if (ok) resetN();
   busy(e.target, false);
 };
 </script>
