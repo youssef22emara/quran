@@ -270,5 +270,15 @@
     "page": "scholars/fwaz-al-kaabi/fwaz-al-kaabi.html",
     "image": "imges/fwaz-al-kaabi.jpeg",
     "order": 27
+  },
+  {
+    "visible": true,
+    "added": "2026-12-20T14:15:26.954Z",
+    "id": "ahmedkaseb",
+    "name": "أحمد كاسب",
+    "audioServer": "https://archive.org/download/Ahmad-Kaseb/",
+    "page": "scholars/ahmedkaseb/ahmedkaseb.html",
+    "image": "imges/ahmedkaseb.jpg",
+    "order": 28
   }
 ]
