@@ -161,7 +161,16 @@
     {
       "id": "gmxz7mpsb",
       "title": "الخطط المستقبلية",
-      "items": []
+      "items": [
+        {
+          "id": "mmxz7p7ly",
+          "visible": true,
+          "label": "المبدئي",
+          "href": "https://Google.com",
+          "icon": "fa-solid fa-calendar-days",
+          "sub": "First"
+        }
+      ]
     }
   ]
 }
