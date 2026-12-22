@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-root=".">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قرّاء القرآن الكريم | نور الحياة</title>
+    <meta name="description" content="اختر قارئك المفضّل واستمع إلى القرآن الكريم كاملاً بصوته على نور الحياة: المنشاوي والحصري وعبدالباسط والمعيقلي والعفاسي والسديس والشريم وغيرهم." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://muslim.giize.com/reciters.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="نور الحياة" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="قرّاء القرآن الكريم | نور الحياة" />
+    <meta property="og:description" content="استمع إلى القرآن الكريم كاملاً بأصوات عشرات القرّاء." />
+    <meta property="og:url" content="https://muslim.giize.com/reciters.html" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/reciters.css" />
+    <link rel="icon" href="imges/logo.ico" />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="rc-wrap" id="rcApp">
+      <header class="rc-head">
+        <div>
+          <h1>قرّاء القرآن الكريم</h1>
+          <p>اختر قارئاً للاستماع إلى المصحف كاملاً بصوته.</p>
+        </div>
+        <span class="rc-count" id="rcCount" aria-live="polite"></span>
+      </header>
+
+      <div class="rc-tools">
+        <form class="rc-search" id="rcForm" role="search" autocomplete="off">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="rcSearch" type="search" placeholder="ابحث عن قارئ" aria-label="ابحث عن قارئ" enterkeyhint="search" />
+        </form>
+        <button type="button" class="rc-rand" id="rcRand"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> قارئ عشوائي</button>
+      </div>
+
+      <div class="rc-grid" id="rcGrid"></div>
+      <div class="rc-state" id="rcState" role="status"></div>
+    </main>
+
+    <bottom-nav></bottom-nav>
+    <script src="js/components.js"></script>
+    <script src="js/site-ui.js"></script>
+    <script src="js/reciters.js"></script>
+  </body>
+</html>
