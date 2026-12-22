@@ -335,7 +335,8 @@
   }
 
   /* ---------- التوجيه ---------- */
-  function setTitle(t) { document.title = (t ? t + ' | ' : 'فيديوهات إسلامية | ') + 'نور الحياة'; }
+  function setTitle(t) { var nm = (window.NoorSite && window.NoorSite.name) || 'نور الحياة';
+    document.title = (t ? t + ' | ' : 'فيديوهات إسلامية | ') + nm; }
   function show(node) {
     app.textContent = ''; app.appendChild(node);
   }
