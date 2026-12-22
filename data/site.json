@@ -1,0 +1,162 @@
+{
+  "brand": {
+    "name": "نور الحياة",
+    "sub": "Noor Al-Hayat",
+    "logo": "imges/logo.ico"
+  },
+  "groups": [
+    {
+      "id": "sections",
+      "title": "الأقسام",
+      "items": [
+        {
+          "id": "home",
+          "label": "الرئيسية",
+          "icon": "fa-solid fa-house",
+          "href": "/index.html",
+          "visible": true
+        },
+        {
+          "id": "quran",
+          "label": "المصحف الإلكتروني",
+          "icon": "fa-solid fa-book-quran",
+          "href": "/المصحف/quran.html",
+          "visible": true
+        },
+        {
+          "id": "reciters",
+          "label": "القرّاء",
+          "icon": "fa-solid fa-microphone-lines",
+          "href": "/reciters.html",
+          "visible": true
+        },
+        {
+          "id": "videos",
+          "label": "الفيديو والقصص",
+          "icon": "fa-solid fa-circle-play",
+          "href": "/prophets.html",
+          "visible": true
+        },
+        {
+          "id": "azkar",
+          "label": "الأذكار",
+          "icon": "fa-solid fa-person-praying",
+          "href": "/zekr/azkar.html",
+          "visible": true
+        },
+        {
+          "id": "azkar-morning",
+          "label": "أذكار الصباح",
+          "icon": "fa-solid fa-sun",
+          "href": "/zekr/اذكار_الصباح/azkar-1.html",
+          "visible": true
+        },
+        {
+          "id": "azkar-evening",
+          "label": "أذكار المساء",
+          "icon": "fa-solid fa-cloud-moon",
+          "href": "/zekr/اذكار_المساء/azkar-2.html",
+          "visible": true
+        },
+        {
+          "id": "azkar-sleep",
+          "label": "أذكار النوم",
+          "icon": "fa-solid fa-bed",
+          "href": "/zekr/اذكار_النوم/azkar-3.html",
+          "visible": true
+        },
+        {
+          "id": "tasbeeh",
+          "label": "السبحة",
+          "icon": "fa-solid fa-hands-praying",
+          "href": "/tasbeeh/tasbeeh.html",
+          "visible": true
+        },
+        {
+          "id": "prayer",
+          "label": "مواقيت الصلاة",
+          "icon": "fa-solid fa-alarm-clock",
+          "href": "/prayer-times.html",
+          "visible": true
+        },
+        {
+          "id": "ramadan",
+          "label": "رمضان",
+          "icon": "fa-solid fa-moon",
+          "href": "/ramadan.html",
+          "visible": true
+        },
+        {
+          "id": "eid",
+          "label": "العيد",
+          "icon": "fa-solid fa-gift",
+          "href": "/eid.html",
+          "visible": true
+        },
+        {
+          "id": "about",
+          "label": "من نحن",
+          "icon": "fa-solid fa-circle-info",
+          "href": "/aboutme.html",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "title": "التطبيق",
+      "items": [
+        {
+          "id": "site",
+          "label": "موقع نور الحياة",
+          "icon": "fa-solid fa-mobile-screen",
+          "href": "https://muslim.giize.com",
+          "visible": true,
+          "sub": "muslim.giize.com"
+        },
+        {
+          "id": "facebook",
+          "label": "الفيسبوك",
+          "icon": "fa-brands fa-facebook",
+          "href": "https://www.facebook.com/share/1AFnfeVyGV/",
+          "visible": true
+        },
+        {
+          "id": "whatsapp-channel",
+          "label": "الواتساب (القناة)",
+          "icon": "fa-brands fa-whatsapp",
+          "href": "https://whatsapp.com/channel/0029VbEY5Gl30LKHn7HNwy0h",
+          "visible": true
+        },
+        {
+          "id": "telegram",
+          "label": "التلجرام",
+          "icon": "fa-brands fa-telegram",
+          "href": "https://t.me/nour_alhayat_ar",
+          "visible": true
+        },
+        {
+          "id": "tiktok",
+          "label": "التيك توك",
+          "icon": "fa-brands fa-tiktok",
+          "href": "https://www.tiktok.com/@nour.alhayat.ar",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "تواصل معنا",
+      "items": [
+        {
+          "id": "whatsapp-contact",
+          "label": "تواصل عبر واتساب",
+          "icon": "fa-brands fa-whatsapp",
+          "href": "https://wa.me/201505990443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9.",
+          "visible": true,
+          "sub": "رسالة مباشرة"
+        }
+      ]
+    }
+  ]
+}
