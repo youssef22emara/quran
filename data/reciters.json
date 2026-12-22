@@ -291,5 +291,15 @@
     "page": "scholars/abdullahal-qarafi/abdullahal-qarafi.html",
     "image": "imges/abdullahal-qarafi.jpg",
     "order": 29
+  },
+  {
+    "visible": true,
+    "added": "2026-12-22T21:33:42.068Z",
+    "id": "ajm",
+    "name": "احمد العجم",
+    "audioServer": "https://server10.mp3quran.net/ajm/",
+    "page": "scholars/ajm/ajm.html",
+    "image": "imges/ajm.jpg",
+    "order": 30
   }
 ]
