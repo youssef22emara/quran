@@ -111,12 +111,13 @@
     "legacy": true
   },
   {
+    "visible": true,
+    "added": "2026-12-22T21:31:50.395Z",
     "id": "ajam",
     "name": "أحمد العجم",
     "image": "imges/ajam.jpg",
     "page": "scholars/ajam/ajam.html",
     "audioServer": "https://server10.mp3quran.net/ajm/",
-    "visible": true,
     "order": 12,
     "legacy": true
   },
