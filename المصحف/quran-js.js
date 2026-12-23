@@ -516,3 +516,14 @@ document.addEventListener("click", function (e) {
         menuToggle?.classList.remove("active");
     }
 });
+
+// ===============================
+// فتح سورة من رابط (نتائج البحث): quran.html?surah=18
+// ===============================
+(function () {
+    const n = parseInt(new URLSearchParams(location.search).get("surah"), 10);
+    if (n >= 1 && n <= 114) {
+        document.getElementById("quranSearchInput").value = surahs[n - 1];
+        searchSurah();
+    }
+})();
