@@ -4,18 +4,20 @@
     "kind": "audio",
     "src": "https://dn710702.ca.archive.org/0/items/AtaynaLiDarAlNabi/Ya_nafso_touby.mp3",
     "thumb": "https://muslim.giize.com/imges/%D9%85%D9%86%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D8%B3%D8%A7%D9%84%D9%85%D9%8A.jpg",
-    "title": "هل لك",
-    "description": "",
+    "title": "يا نفس توبي",
+    "description": "لا اله الا الله",
     "lists": [
       "test"
     ],
     "added": "2026-12-23T09:09:22.258Z",
     "channel": {
-      "name": "Test"
+      "name": "DoaaTv",
+      "url": "https://doaatv.com/listen/5694/%D9%86%D8%B4%D9%8A%D8%AF-%D9%8A%D8%A7-%D9%86%D9%81%D8%B3-%D8%AA%D9%88%D8%A8%D9%8A-%D9%85%D9%86%D8%B5%D9%88%D8%B1-%D8%A7%D9%84%D8%B3%D8%A7%D9%84%D9%85%D9%8A-%D8%A3%D9%86%D8%A7%D8%B4%D9%8A%D8%AF#5694"
     },
     "presenters": [
       {
-        "name": "منصور"
+        "name": "منصور السالمي",
+        "url": "https://youtube.com/@sheikhmansouralsalmi?si=ia1nSxc_vn9C2_oZ"
       }
     ]
   },
