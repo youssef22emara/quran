@@ -345,10 +345,6 @@ class SiteHeader extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
 <header class="header">
-  <button class="icon-btn" id="menuBtn" type="button" aria-label="القائمة" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
-    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-  </button>
-
   <div class="header-logo">
     <div class="logo-icon">
       <img id="brandLogo" src="/imges/logo.ico" alt="">
@@ -362,6 +358,9 @@ class SiteHeader extends HTMLElement {
 
   <div class="header-actions">
     <button class="icon-btn" id="searchBtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="القائمة" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
   </div>
 </header>
 
@@ -518,6 +517,24 @@ class SiteHeader extends HTMLElement {
             if (last && last.focus) last.focus();
         };
         menuBtn.addEventListener("click", open);
+
+        // البحث: محرّك البحث (js/search.js) يُحمَّل عند أول استخدام فقط، ويُجهَّز مسبقاً عند الاقتراب من الزر
+        const searchBtn = this.q("#searchBtn");
+        const loadSearch = () => new Promise((resolve, reject) => {
+            if (window.NoorSearch) return resolve();
+            let sc = document.getElementById("noor-search-js");
+            if (!sc) {
+                sc = document.createElement("script");
+                sc.id = "noor-search-js";
+                sc.src = "/js/search.js";
+                document.head.appendChild(sc);
+            }
+            sc.addEventListener("load", () => resolve());
+            sc.addEventListener("error", reject);
+        });
+        searchBtn.addEventListener("click", () => loadSearch().then(() => window.NoorSearch.open()).catch(() => {}));
+        ["pointerenter", "touchstart", "focus"].forEach((ev) =>
+            searchBtn.addEventListener(ev, () => { if (!window.NoorSearch) loadSearch().catch(() => {}); }, { once: true, passive: true }));
         closeBtn.addEventListener("click", close);
         ov.addEventListener("click", close);
         document.addEventListener("keydown", (e) => {
