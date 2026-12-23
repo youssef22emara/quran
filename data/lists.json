@@ -10,5 +10,11 @@
     "title": "قصص الأنبياء",
     "description": "قصص الأنبياء عليهم السلام بالفيديو.",
     "visible": true
+  },
+  {
+    "id": "test",
+    "title": "صوتي test",
+    "description": "اختبار",
+    "visible": true
   }
 ]
