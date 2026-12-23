@@ -416,45 +416,8 @@ if (header) {
 }
 
 /* ============================================
-   SEARCH
+   SEARCH — انتقل إلى js/search.js (يُحمَّل من components.js)
 ============================================ */
-const SEARCH_LINKS = [
-  { text: 'المصحف الإلكتروني', url: 'المصحف/quran.html', icon: '📖' },
-  { text: 'أذكار الصباح', url: 'zekr/اذكار_الصباح/azkar-1.html', icon: '🌅' },
-  { text: 'أذكار المساء', url: 'zekr/اذكار_المساء/azkar-2.html', icon: '🌆' },
-  { text: 'أذكار النوم', url: 'zekr/اذكار_النوم/azkar-3.html', icon: '🌙' },
-  { text: 'مواقيت الصلاة', url: 'prayer-times.html', icon: '🕐' },
-  { text: 'رمضان', url: 'ramadan.html', icon: '🌙' },
-  { text: 'العيد', url: 'eid.html', icon: '🎊' },
-];
-
-const searchBtn = document.getElementById('searchBtn');
-const searchOverlay = document.getElementById('searchOverlay');
-const searchInput = document.getElementById('searchInput');
-const searchResults = document.getElementById('searchResults');
-
-if (searchBtn && searchOverlay && searchInput && searchResults) {
-  searchBtn.addEventListener('click', () => {
-    searchOverlay.classList.add('open');
-    searchInput.focus();
-    searchResults.innerHTML = SEARCH_LINKS.map(l =>
-      `<a href="${l.url}" class="search-result-item">${l.icon} ${l.text}</a>`
-    ).join('');
-  });
-
-  searchOverlay.addEventListener('click', e => {
-    if (e.target === searchOverlay)
-      searchOverlay.classList.remove('open');
-  });
-
-  searchInput.addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase();
-    const filtered = q ? SEARCH_LINKS.filter(l => l.text.toLowerCase().includes(q)) : SEARCH_LINKS;
-    searchResults.innerHTML = filtered.map(l =>
-      `<a href="${l.url}" class="search-result-item">${l.icon} ${l.text}</a>`
-    ).join('');
-  });
-}
 
 /* ============================================
    QIBLA (simple compass direction)
