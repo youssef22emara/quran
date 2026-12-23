@@ -29,44 +29,7 @@
   }
 
   function initSearch() {
-    const searchLinks = [
-      { text: 'المصحف الإلكتروني', url: withRoot('المصحف/quran.html'), icon: '📖' },
-      { text: 'أذكار الصباح', url: withRoot('zekr/اذكار_الصباح/azkar-1.html'), icon: '🌅' },
-      { text: 'أذكار المساء', url: withRoot('zekr/اذكار_المساء/azkar-2.html'), icon: '🌆' },
-      { text: 'أذكار النوم', url: withRoot('zekr/اذكار_النوم/azkar-3.html'), icon: '🌙' },
-      { text: 'مواقيت الصلاة', url: withRoot('prayer-times.html'), icon: '🕐' },
-      { text: 'رمضان', url: withRoot('ramadan.html'), icon: '🌙' },
-      { text: 'قصص الأنبياء', url: withRoot('prophets.html'), icon: '🎬' },
-      { text: 'القرّاء', url: withRoot('reciters.html'), icon: '🎙️' },
-      { text: 'العيد', url: withRoot('eid.html'), icon: '🎊' },
-    ];
-
-    const searchBtn = document.getElementById('searchBtn');
-    const searchOverlay = document.getElementById('searchOverlay');
-    const searchInput = document.getElementById('searchInput');
-    const searchResults = document.getElementById('searchResults');
-    if (!searchBtn || !searchOverlay || !searchInput || !searchResults) return;
-
-    function render(items) {
-      searchResults.innerHTML = items.map(item =>
-        `<a href="${item.url}" class="search-result-item">${item.icon} ${item.text}</a>`
-      ).join('');
-    }
-
-    searchBtn.addEventListener('click', () => {
-      searchOverlay.classList.add('open');
-      searchInput.focus();
-      render(searchLinks);
-    });
-
-    searchOverlay.addEventListener('click', event => {
-      if (event.target === searchOverlay) searchOverlay.classList.remove('open');
-    });
-
-    searchInput.addEventListener('input', event => {
-      const query = event.target.value.trim().toLowerCase();
-      render(query ? searchLinks.filter(item => item.text.toLowerCase().includes(query)) : searchLinks);
-    });
+    // البحث انتقل إلى js/search.js (يُحمَّل عند أول ضغط على زر البحث من components.js)
   }
 
   function initWhatsAppContact() {

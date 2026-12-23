@@ -44,6 +44,12 @@ const azkarData = [
 let currentZekrIndex = 0; // الفهرس الحالي للذكر
 let currentCount = 0; // العدد الحالي للذكر الحالي
 
+// فتح ذكر محدد من نتائج البحث: ?z=<رقم الذكر ابتداءً من 1>
+(function () {
+    const z = parseInt(new URLSearchParams(location.search).get('z'), 10);
+    if (z >= 1 && z <= azkarData.length) currentZekrIndex = z - 1;
+})();
+
 // ============================================
 // تهيئة الصفحة عند التحميل
 // ============================================
