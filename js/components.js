@@ -114,21 +114,21 @@ const DEFAULT_SITE = {
                     "id": "azkar-morning",
                     "label": "أذكار الصباح",
                     "icon": "fa-solid fa-sun",
-                    "href": "/zekr/اذكار_الصباح/azkar-1.html",
+                    "href": "/zekr/azkar.html?c=morning",
                     "visible": true
                 },
                 {
                     "id": "azkar-evening",
                     "label": "أذكار المساء",
                     "icon": "fa-solid fa-cloud-moon",
-                    "href": "/zekr/اذكار_المساء/azkar-2.html",
+                    "href": "/zekr/azkar.html?c=evening",
                     "visible": true
                 },
                 {
                     "id": "azkar-sleep",
                     "label": "أذكار النوم",
                     "icon": "fa-solid fa-bed",
-                    "href": "/zekr/اذكار_النوم/azkar-3.html",
+                    "href": "/zekr/azkar.html?c=sleep",
                     "visible": true
                 },
                 {
@@ -265,19 +265,33 @@ function brandLogoUrl(p) {
 
 // درجة مطابقة الرابط للصفحة الحالية: 0 لا يطابق، وكلما زادت كانت المطابقة أدق
 function navScore(href, path) {
+    let hq = "";
     try {
         if (/^https?:\/\//i.test(href)) {
             const u = new URL(href);
             if (u.origin !== location.origin) return 0;
+            hq = u.search.slice(1);
             href = u.pathname;
+        } else {
+            const qi = href.indexOf("?");
+            if (qi > -1) hq = href.slice(qi + 1).split("#")[0];
         }
     } catch (e) { return 0; }
+    // الرابط الذي فيه وسائط (مثل ?c=morning) لا يُعدّ نشطاً إلا إذا طابقتها الصفحة الحالية
+    let bonus = 0;
+    if (hq) {
+        const want = new URLSearchParams(hq), have = new URLSearchParams(location.search);
+        let ok = true;
+        want.forEach((v, k) => { if (have.get(k) !== v) ok = false; });
+        if (!ok) return 0;
+        bonus = 3000;
+    }
     const norm = (p) => (navDecode(p.split(/[?#]/)[0]).replace(/\/index\.html$/, "/") || "/");
     href = norm(href); path = norm(path);
-    if (href === "/") return path === "/" ? 1000 : 0;
-    if (path === href) return 2000 + href.length;
+    if (href === "/") return path === "/" ? 1000 + bonus : 0;
+    if (path === href) return 2000 + href.length + bonus;
     const dir = href.slice(0, href.lastIndexOf("/") + 1);
-    return dir.length > 1 && path.startsWith(dir) ? dir.length : 0;
+    return dir.length > 1 && path.startsWith(dir) ? dir.length + bonus : 0;
 }
 function navIsActive(href, path) { return navScore(href, path) > 0; }
 
