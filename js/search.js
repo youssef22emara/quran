@@ -12,12 +12,6 @@
 
   var SURAHS = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 
-  var AZKAR = [
-    { title: 'أذكار الصباح', icon: 'fa-solid fa-sun', file: '/zekr/اذكار_الصباح/azkar-1.js', page: '/zekr/اذكار_الصباح/azkar-1.html' },
-    { title: 'أذكار المساء', icon: 'fa-solid fa-cloud-moon', file: '/zekr/اذكار_المساء/azkar-2.js', page: '/zekr/اذكار_المساء/azkar-2.html' },
-    { title: 'أذكار النوم', icon: 'fa-solid fa-bed', file: '/zekr/اذكار_النوم/azkar-3.js', page: '/zekr/اذكار_النوم/azkar-3.html' }
-  ];
-
   var SCOPES = {
     all: { name: 'الموقع كله' },
     quran: { name: 'المصحف' },
@@ -172,19 +166,20 @@
   }
   function loadAzkar() {
     return once('azkar', function () {
-      return Promise.all(AZKAR.map(function (a) {
-        return fetch(encodeURI(a.file)).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }).then(function (txt) {
-          var items = [], re = /\{\s*text:\s*"((?:[^"\\]|\\.)*)"\s*,\s*count:\s*(\d+)/g, m, n = 0;
-          while ((m = re.exec(txt))) {
-            n++;
-            var t; try { t = JSON.parse('"' + m[1] + '"'); } catch (e) { t = m[1]; }
-            items.push({ group: 'azkar', title: t, sub: a.title + ' • الذكر ' + n + (m[2] > 1 ? ' • ' + m[2] + ' مرات' : ''), url: a.page + '?z=' + n, icon: a.icon, long: true });
-          }
-          return items;
+      return getJson('/data/azkar.json').then(function (cats) {
+        var out = [];
+        (cats || []).forEach(function (c) {
+          if (!c || !c.id || c.visible === false) return;
+          var base = '/zekr/azkar.html?c=' + encodeURIComponent(c.id);
+          var ic = c.icon || 'fa-solid fa-hands-praying';
+          out.push({ group: 'pages', title: c.title, sub: 'الأذكار', url: base, icon: ic });
+          (c.items || []).forEach(function (it, i) {
+            if (!it || !it.text) return;
+            var n = i + 1, cnt = parseInt(it.count, 10) || 1;
+            out.push({ group: 'azkar', title: it.text, body: it.note || '', sub: c.title + ' • الذكر ' + n + (cnt > 1 ? ' • ' + cnt + ' مرات' : ''), url: base + '&z=' + n, icon: ic, long: true });
+          });
         });
-      })).then(function (all) {
-        var out = AZKAR.map(function (a) { return { group: 'pages', title: a.title, sub: 'الأذكار', url: a.page, icon: a.icon }; });
-        return out.concat.apply(out, all);
+        return out;
       });
     });
   }
@@ -216,7 +211,13 @@
   };
   function loadScope(scope) {
     return Promise.all(SOURCES[scope].map(function (f) { return f(); })).then(function (parts) {
-      return [].concat.apply([], parts);
+      var seen = {};
+      return [].concat.apply([], parts).filter(function (it) {
+        if (it.group !== 'pages') return true;
+        var k = it.url;
+        if (seen[k]) return false;
+        seen[k] = 1; return true;
+      });
     });
   }
 
