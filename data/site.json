@@ -48,21 +48,21 @@
           "id": "azkar-morning",
           "label": "أذكار الصباح",
           "icon": "fa-solid fa-sun",
-          "href": "/zekr/اذكار_الصباح/azkar-1.html",
+          "href": "/zekr/azkar.html?c=morning",
           "visible": true
         },
         {
           "id": "azkar-evening",
           "label": "أذكار المساء",
           "icon": "fa-solid fa-cloud-moon",
-          "href": "/zekr/اذكار_المساء/azkar-2.html",
+          "href": "/zekr/azkar.html?c=evening",
           "visible": true
         },
         {
           "id": "azkar-sleep",
           "label": "أذكار النوم",
           "icon": "fa-solid fa-bed",
-          "href": "/zekr/اذكار_النوم/azkar-3.html",
+          "href": "/zekr/azkar.html?c=sleep",
           "visible": true
         },
         {
