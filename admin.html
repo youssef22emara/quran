@@ -117,6 +117,7 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
     <button role="tab" id="tabS" aria-selected="false">الفيديوهات</button>
     <button role="tab" id="tabN" aria-selected="false">الشريط السفلي</button>
     <button role="tab" id="tabM" aria-selected="false">القائمة والهوية</button>
+    <button role="tab" id="tabZ" aria-selected="false">الأذكار</button>
   </div>
 
   <div id="paneR">
@@ -313,6 +314,62 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
       <div id="listM"></div>
     </div>
   </div>
+<div id="paneZ" hidden>
+    <div class="card">
+      <h2>أقسام الأذكار</h2>
+      <small style="margin-top:0">كل قسم يظهر في صفحة الأذكار كبطاقة (مثل أذكار الصباح). اختر قسماً لتدير أذكاره، أو أنشئ قسماً جديداً.</small>
+      <div class="toolbar" style="margin-top:12px">
+        <select id="zSel" aria-label="القسم"></select>
+        <button type="button" id="zUp" aria-label="تحريك القسم للأعلى">↑</button>
+        <button type="button" id="zDown" aria-label="تحريك القسم للأسفل">↓</button>
+        <button type="button" id="zEdit">تعديل القسم</button>
+        <button type="button" id="zHide">إخفاء</button>
+        <button type="button" class="danger" id="zDel">حذف القسم</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="zcTitleH">إضافة قسم جديد</h2>
+      <div class="row">
+        <div><label for="zcTitle">اسم القسم</label><input id="zcTitle" placeholder="مثال: أذكار بعد الصلاة"></div>
+        <div><label for="zcSlug">معرّف إنجليزي (اختياري)</label><input id="zcSlug" dir="ltr" placeholder="after-prayer"></div>
+      </div>
+      <label for="zcDesc">وصف قصير (اختياري)</label>
+      <input id="zcDesc" placeholder="يظهر تحت اسم القسم في البطاقة">
+      <div class="row">
+        <div><label for="zcAccent">لون البطاقة</label><select id="zcAccent"></select></div>
+        <div><label for="zcIcon">الأيقونة</label><div class="icon-in"><span class="icon-prev" id="zcIconPrev"></span><input id="zcIcon" dir="ltr" placeholder="fa-solid fa-sun" autocomplete="off"></div></div>
+      </div>
+      <div class="icon-grid" id="zcGrid"></div>
+      <p><button class="primary" id="addZC">إضافة القسم</button> <button type="button" id="cancelZC">إلغاء</button></p>
+    </div>
+
+    <div class="card">
+      <h2 id="ziTitleH">إضافة ذكر</h2>
+      <label for="ziText">نص الذكر</label>
+      <textarea id="ziText" rows="4" placeholder="اكتب الذكر كما يُقرأ، ويمكن استخدام التشكيل"></textarea>
+      <div class="row">
+        <div><label for="ziCount">عدد التكرار</label><input id="ziCount" type="text" value="1" inputmode="numeric" autocomplete="off" maxlength="4"></div>
+        <div><label for="ziNote">الفضل أو المصدر (اختياري)</label><input id="ziNote" placeholder="مثال: رواه البخاري"></div>
+      </div>
+      <p><button class="primary" id="addZI">إضافة الذكر</button> <button type="button" id="cancelZI">إلغاء</button></p>
+      <details class="help" style="margin-top:6px">
+        <summary>إضافة عدة أذكار دفعة واحدة</summary>
+        <div style="padding:0 14px 14px">
+          <label for="zBulk">الصق الأذكار هنا</label>
+          <textarea id="zBulk" rows="9" placeholder="نص الذكر الأول&#10;العدد: 3&#10;الفضل: رواه مسلم&#10;---&#10;نص الذكر الثاني"></textarea>
+          <small>افصل بين كل ذكر وآخر بسطر فيه <span dir="ltr">---</span>. وفي آخر الذكر يمكنك إضافة سطر <b>العدد: 3</b> وسطر <b>الفضل: ...</b> (كلاهما اختياري، والعدد الافتراضي 1).</small>
+          <p><button id="addBulk">إضافة الأذكار إلى القسم</button></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2 id="zListH">أذكار القسم</h2>
+      <small style="margin-top:0">الترتيب هنا هو ترتيب الأذكار عند القارئ.</small>
+      <div id="listZ"></div>
+    </div>
+  </div>
 </section>
 </main>
 <div id="toast" role="status"></div>
@@ -320,8 +377,8 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
 <script>
 const $ = s => document.querySelector(s);
 let cfg = null;
-const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null }, nav: { list: [], sha: null }, site: { list: [], sha: null } };
-const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json', nav: 'data/nav.json', site: 'data/site.json' };
+const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null }, nav: { list: [], sha: null }, site: { list: [], sha: null }, azkar: { list: [], sha: null } };
+const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json', nav: 'data/nav.json', site: 'data/site.json', azkar: 'data/azkar.json' };
 
 /* ---------- أدوات ---------- */
 function toast(msg, err) {
@@ -531,9 +588,9 @@ async function enter(c) {
   cfg = c;
   const info = await gh('');
   if (!info.permissions || !info.permissions.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على المستودع');
-  await Promise.all([load('reciters'), load('videos'), load('lists'), load('nav'), load('site')]);
+  await Promise.all([load('reciters'), load('videos'), load('lists'), load('nav'), load('site'), load('azkar')]);
   $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
-  renderR(); renderL(); renderV(); resetV(); renderN(); renderM();
+  renderR(); renderL(); renderV(); resetV(); renderN(); renderM(); renderZ();
 }
 $('#loginBtn').onclick = async e => {
   const c = { token: $('#token').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
@@ -555,9 +612,9 @@ $('#logout').onclick = () => { localStorage.removeItem('noor_admin'); sessionSto
 /* ---------- التبويبات ---------- */
 function tab(k) {
   const key = k === true ? 'R' : k === false ? 'S' : k;
-  ['R', 'S', 'N', 'M'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
+  ['R', 'S', 'N', 'M', 'Z'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
 }
-$('#tabR').onclick = () => tab('R'); $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N'); $('#tabM').onclick = () => tab('M');
+$('#tabR').onclick = () => tab('R'); $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N'); $('#tabM').onclick = () => tab('M'); $('#tabZ').onclick = () => tab('Z');
 
 /* ---------- عرض القوائم ---------- */
 function row(img, title, sub, actions) {
@@ -1102,21 +1159,21 @@ const SITE_DEFAULT = {
           "id": "azkar-morning",
           "label": "أذكار الصباح",
           "icon": "fa-solid fa-sun",
-          "href": "/zekr/اذكار_الصباح/azkar-1.html",
+          "href": "/zekr/azkar.html?c=morning",
           "visible": true
         },
         {
           "id": "azkar-evening",
           "label": "أذكار المساء",
           "icon": "fa-solid fa-cloud-moon",
-          "href": "/zekr/اذكار_المساء/azkar-2.html",
+          "href": "/zekr/azkar.html?c=evening",
           "visible": true
         },
         {
           "id": "azkar-sleep",
           "label": "أذكار النوم",
           "icon": "fa-solid fa-bed",
-          "href": "/zekr/اذكار_النوم/azkar-3.html",
+          "href": "/zekr/azkar.html?c=sleep",
           "visible": true
         },
         {
@@ -1215,7 +1272,7 @@ const SITE_DEFAULT = {
   ]
 };
 const MENU_PAGES = [['/index.html', 'الرئيسية'], ['/المصحف/quran.html', 'المصحف'], ['/reciters.html', 'القرّاء'], ['/prophets.html', 'الفيديو والقصص'],
-  ['/zekr/azkar.html', 'الأذكار'], ['/zekr/اذكار_الصباح/azkar-1.html', 'أذكار الصباح'], ['/zekr/اذكار_المساء/azkar-2.html', 'أذكار المساء'], ['/zekr/اذكار_النوم/azkar-3.html', 'أذكار النوم'],
+  ['/zekr/azkar.html', 'الأذكار'], ['/zekr/azkar.html?c=morning', 'أذكار الصباح'], ['/zekr/azkar.html?c=evening', 'أذكار المساء'], ['/zekr/azkar.html?c=sleep', 'أذكار النوم'],
   ['/tasbeeh/tasbeeh.html', 'السبحة'], ['/prayer-times.html', 'مواقيت الصلاة'], ['/ramadan.html', 'رمضان'], ['/eid.html', 'العيد'], ['/aboutme.html', 'من نحن']];
 const MENU_ICONS = NAV_ICONS.map(n => 'fa-solid fa-' + n)
   .concat(['facebook', 'whatsapp', 'telegram', 'tiktok', 'instagram', 'youtube', 'x-twitter', 'snapchat', 'linkedin', 'github'].map(n => 'fa-brands fa-' + n));
@@ -1357,6 +1414,153 @@ $('#addM').onclick = async e => {
     else items.push(Object.assign({ id: 'm' + Date.now().toString(36), visible: true }, vals));
   }, (editingM ? 'تعديل رابط القائمة: ' : 'إضافة رابط للقائمة: ') + label);
   if (ok) resetM();
+  busy(e.target, false);
+};
+/* ---------- الأذكار ---------- */
+const AZ_ICONS = ['sun', 'cloud-sun', 'cloud-moon', 'moon', 'bed', 'mosque', 'hands-praying', 'person-praying', 'book-quran', 'book-open', 'heart', 'hand-holding-heart',
+  'shield-heart', 'star-and-crescent', 'kaaba', 'droplet', 'seedling', 'house', 'utensils', 'car', 'plane', 'bell', 'lightbulb', 'clock'].map(n => 'fa-solid fa-' + n);
+const AZ_ACCENTS = [['emerald', 'أخضر'], ['gold', 'ذهبي'], ['indigo', 'نيلي'], ['sky', 'سماوي'], ['rose', 'وردي'], ['teal', 'فيروزي'], ['violet', 'بنفسجي']];
+const azData = () => Array.isArray(store.azkar.list) ? store.azkar.list : [];
+let curZ = null, editingZC = null, editingZI = null;
+const curCat = () => azData().find(c => c.id === curZ) || azData()[0] || null;
+const snip = (t, n) => { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; };
+const toLatin = s => String(s).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+
+async function saveAz(mutator, msg) {
+  const before = JSON.parse(JSON.stringify(azData()));
+  const next = JSON.parse(JSON.stringify(before));
+  mutator(next);
+  let ok = true;
+  store.azkar.list = next;
+  try { await save('azkar', msg); toast('تم الحفظ، وسيظهر التغيير بعد النشر'); }
+  catch (err) { store.azkar.list = before; toast(err.message, true); ok = false; }
+  renderZ();
+  return ok;
+}
+
+function renderZ() {
+  const cats = azData();
+  if (!cats.some(c => c.id === curZ)) curZ = cats[0] ? cats[0].id : null;
+  const sel = $('#zSel'); sel.textContent = '';
+  cats.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.title + (c.visible === false ? ' (مخفي)' : '') + ' — ' + (c.items || []).length; sel.append(o); });
+  if (curZ) sel.value = curZ;
+  const c = curCat();
+  ['#zUp', '#zDown', '#zEdit', '#zHide', '#zDel', '#addZI', '#addBulk'].forEach(s => $(s).disabled = !c);
+  $('#zHide').textContent = c && c.visible === false ? 'إظهار' : 'إخفاء';
+  $('#zListH').textContent = c ? 'أذكار «' + c.title + '» (' + (c.items || []).length + ')' : 'أذكار القسم';
+  const box = $('#listZ'); box.textContent = '';
+  if (!c) { box.innerHTML = '<div class="empty">أنشئ قسماً أولاً.</div>'; return; }
+  if (!(c.items || []).length) box.innerHTML = '<div class="empty">لا توجد أذكار في هذا القسم بعد.</div>';
+  (c.items || []).forEach((it, k) => {
+    const upd = (fn, msg) => saveAz(x => { fn(x.find(y => y.id === c.id).items); }, msg);
+    const acts = [];
+    if (k > 0) acts.push(['↑', () => upd(a => { [a[k], a[k - 1]] = [a[k - 1], a[k]]; }, 'ترتيب الأذكار')]);
+    if (k < c.items.length - 1) acts.push(['↓', () => upd(a => { [a[k], a[k + 1]] = [a[k + 1], a[k]]; }, 'ترتيب الأذكار')]);
+    acts.push(['تعديل', () => editZI(k)]);
+    acts.push(['حذف', () => { if (confirm('حذف هذا الذكر؟')) upd(a => { a.splice(k, 1); }, 'حذف ذكر من ' + c.title); }, 'danger']);
+    box.append(row('', (k + 1) + '. ' + snip(it.text, 75), 'التكرار: ' + (it.count || 1) + (it.note ? ' • ' + snip(it.note, 40) : ''), acts));
+  });
+}
+$('#zSel').onchange = e => { curZ = e.target.value; resetZI(); renderZ(); };
+
+/* القسم */
+AZ_ACCENTS.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; $('#zcAccent').append(o); });
+function previewZIcon() { const c = iconCls($('#zcIcon').value); $('#zcIconPrev').textContent = ''; if (ICON_RE.test(c)) $('#zcIconPrev').append(iconEl(c)); }
+$('#zcIcon').addEventListener('input', previewZIcon);
+AZ_ICONS.forEach(c => {
+  const b = document.createElement('button'); b.type = 'button'; b.title = c; b.setAttribute('aria-label', c);
+  b.append(iconEl(c)); b.onclick = () => { $('#zcIcon').value = c; previewZIcon(); };
+  $('#zcGrid').append(b);
+});
+function resetZC() {
+  editingZC = null; $('#zcTitleH').textContent = 'إضافة قسم جديد'; $('#addZC').textContent = 'إضافة القسم'; $('#zcSlug').disabled = false;
+  ['#zcTitle', '#zcSlug', '#zcDesc', '#zcIcon'].forEach(s => $(s).value = ''); $('#zcAccent').value = 'emerald'; previewZIcon();
+}
+$('#cancelZC').onclick = resetZC;
+$('#zEdit').onclick = () => {
+  const c = curCat(); if (!c) return;
+  editingZC = c.id; $('#zcTitleH').textContent = 'تعديل: ' + c.title; $('#addZC').textContent = 'حفظ التعديل';
+  $('#zcTitle').value = c.title; $('#zcSlug').value = c.id; $('#zcSlug').disabled = true; $('#zcDesc').value = c.description || '';
+  $('#zcAccent').value = c.accent || 'emerald'; $('#zcIcon').value = c.icon || ''; previewZIcon();
+  $('#zcTitle').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#zcTitle').focus();
+};
+$('#addZC').onclick = async e => {
+  const title = $('#zcTitle').value.trim(), description = $('#zcDesc').value.trim(), accent = $('#zcAccent').value;
+  const icon = iconCls($('#zcIcon').value) || 'fa-solid fa-hands-praying';
+  if (!title) return toast('اكتب اسم القسم', true);
+  if (!ICON_RE.test(icon)) return toast('الأيقونة غير صحيحة', true);
+  let id = editingZC || $('#zcSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || slugify(title) || 'c' + Date.now().toString(36);
+  if (!editingZC && azData().some(c => c.id === id)) return toast('هذا المعرّف مستخدم من قبل', true);
+  busy(e.target, true);
+  const ok = await saveAz(d => {
+    if (editingZC) Object.assign(d.find(c => c.id === editingZC), { title, description, accent, icon });
+    else d.push({ id, title, icon, accent, description, visible: true, items: [] });
+  }, (editingZC ? 'تعديل قسم الأذكار: ' : 'إضافة قسم أذكار: ') + title);
+  if (ok) { if (!editingZC) curZ = id; resetZC(); renderZ(); }
+  busy(e.target, false);
+};
+$('#zHide').onclick = () => { const c = curCat(); if (c) saveAz(d => { const x = d.find(y => y.id === c.id); x.visible = x.visible === false; }, 'تغيير ظهور قسم الأذكار: ' + c.title); };
+$('#zDel').onclick = () => {
+  const c = curCat(); if (!c) return;
+  if (confirm('حذف قسم «' + c.title + '» بكل أذكاره (' + (c.items || []).length + ')؟ لا يمكن التراجع.')) saveAz(d => d.splice(d.findIndex(y => y.id === c.id), 1), 'حذف قسم الأذكار: ' + c.title);
+};
+const moveZ = dir => {
+  const d = azData(), k = d.findIndex(c => c.id === curZ), j = k + dir;
+  if (k < 0 || j < 0 || j >= d.length) return;
+  saveAz(x => { [x[k], x[j]] = [x[j], x[k]]; }, 'ترتيب أقسام الأذكار');
+};
+$('#zUp').onclick = () => moveZ(-1); $('#zDown').onclick = () => moveZ(1);
+
+/* الذكر */
+function resetZI() {
+  editingZI = null; $('#ziTitleH').textContent = 'إضافة ذكر'; $('#addZI').textContent = 'إضافة الذكر';
+  $('#ziText').value = ''; $('#ziCount').value = '1'; $('#ziNote').value = '';
+}
+$('#cancelZI').onclick = resetZI;
+function editZI(k) {
+  const c = curCat(); if (!c) return; const it = c.items[k];
+  editingZI = k; $('#ziTitleH').textContent = 'تعديل الذكر رقم ' + (k + 1); $('#addZI').textContent = 'حفظ التعديل';
+  $('#ziText').value = it.text; $('#ziCount').value = it.count || 1; $('#ziNote').value = it.note || '';
+  $('#ziText').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#ziText').focus();
+}
+$('#addZI').onclick = async e => {
+  const c = curCat(); if (!c) return toast('أنشئ قسماً أولاً', true);
+  const text = $('#ziText').value.trim(), note = $('#ziNote').value.trim();
+  const count = Math.min(1000, Math.max(1, parseInt(toLatin($('#ziCount').value), 10) || 1));
+  if (!text) return toast('اكتب نص الذكر', true);
+  busy(e.target, true);
+  const item = { text, count }; if (note) item.note = note;
+  const ok = await saveAz(d => {
+    const items = d.find(x => x.id === c.id).items;
+    if (editingZI != null) items[editingZI] = item; else items.push(item);
+  }, (editingZI != null ? 'تعديل ذكر في ' : 'إضافة ذكر إلى ') + c.title);
+  if (ok) resetZI();
+  busy(e.target, false);
+};
+function parseBulk(txt) {
+  const blocks = [[]];
+  txt.split(/\r?\n/).forEach(l => { if (/^\s*-{3,}\s*$/.test(l)) blocks.push([]); else blocks[blocks.length - 1].push(l); });
+  return blocks.map(b => b.join('\n').trim()).filter(Boolean).map(b => {
+    const lines = b.split(/\r?\n/); let count = 1, note = '';
+    while (lines.length > 1) {
+      const l = lines[lines.length - 1].trim(); let m;
+      if ((m = l.match(/^(?:العدد|التكرار|×|x)\s*[:：]?\s*([0-9٠-٩]+)\s*(?:مرات|مرة)?$/i))) { count = parseInt(toLatin(m[1]), 10) || 1; lines.pop(); }
+      else if ((m = l.match(/^(?:الفضل|المصدر|ملاحظة)\s*[:：]\s*(.+)$/))) { note = m[1].trim() + (note ? '\n' + note : ''); lines.pop(); }
+      else break;
+    }
+    const it = { text: lines.join('\n').trim(), count: Math.min(1000, Math.max(1, count)) };
+    if (note) it.note = note;
+    return it;
+  }).filter(i => i.text);
+}
+$('#addBulk').onclick = async e => {
+  const c = curCat(); if (!c) return toast('أنشئ قسماً أولاً', true);
+  const items = parseBulk($('#zBulk').value);
+  if (!items.length) return toast('لم أجد أذكاراً في النص', true);
+  if (!confirm('إضافة ' + items.length + ' ذكر إلى «' + c.title + '»؟')) return;
+  busy(e.target, true);
+  const ok = await saveAz(d => { d.find(x => x.id === c.id).items.push(...items); }, 'إضافة ' + items.length + ' أذكار إلى ' + c.title);
+  if (ok) $('#zBulk').value = '';
   busy(e.target, false);
 };
 </script>
