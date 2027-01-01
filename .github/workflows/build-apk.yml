@@ -1,0 +1,39 @@
+name: Build APK
+
+on:
+  push:
+    branches: ['main', 'app/**']
+    paths: ['android/**', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node scripts/build-web.mjs
+      - run: npx cap add android
+      - run: node scripts/patch-native.mjs
+      - run: npx capacitor-assets generate --android --androidProject native --iconBackgroundColor '#0b1418' --splashBackgroundColor '#0b1418'
+      - run: npx cap sync android
+      - run: ./gradlew assembleDebug
+        working-directory: android/native
+      - run: cp native/app/build/outputs/apk/debug/app-debug.apk nour-alhayat.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nour-alhayat-apk
+          path: android/nour-alhayat.apk
