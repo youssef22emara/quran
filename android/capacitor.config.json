@@ -1,0 +1,6 @@
+{
+  "appId": "com.nouralhayat.eg",
+  "appName": "نور الحياة",
+  "webDir": "www",
+  "android": { "path": "native" }
+}
