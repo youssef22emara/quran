@@ -72,29 +72,70 @@ let prayerTimes = {};
 let countdownInterval;
 
 async function loadPrayerTimes() {
+  if (!document.getElementById('nextPrayerName') && !document.getElementById('prayersRow')) return;
+  const CACHE_KEY = 'noor_prayer_cache_v1';
+  const LOC_KEY = 'noor_prayer_loc_v1';
+  const today = new Date();
+  const dateStr = `${today.getDate()}-${today.getMonth()+1}-${today.getFullYear()}`;
+
+  const applyTimings = (t) => {
+    prayerTimes = {
+      Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr,
+      Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha
+    };
+    updatePrayerUI();
+    startCountdown();
+  };
+
+  // Show cached prayer times for today immediately
   try {
-    let lat = 30.0444, lon = 31.2357; // Cairo default
-    if (navigator.geolocation) {
-      await new Promise(res => navigator.geolocation.getCurrentPosition(
-        pos => { lat = pos.coords.latitude; lon = pos.coords.longitude; res(); },
-        () => res(), { timeout: 4000 }
-      ));
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.date === dateStr && cached.timings) {
+      applyTimings(cached.timings);
     }
-    const today = new Date();
-    const dateStr = `${today.getDate()}-${today.getMonth()+1}-${today.getFullYear()}`;
-    const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lon}&method=5`;
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data.data && data.data.timings) {
-      const t = data.data.timings;
-      prayerTimes = {
-        Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr,
-        Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha
-      };
-      updatePrayerUI();
-      startCountdown();
+  } catch (_) {}
+
+  let lat = 30.0444, lon = 31.2357; // Cairo default
+  try {
+    const savedLoc = JSON.parse(localStorage.getItem(LOC_KEY) || 'null');
+    if (savedLoc && typeof savedLoc.lat === 'number' && typeof savedLoc.lon === 'number') {
+      lat = savedLoc.lat;
+      lon = savedLoc.lon;
     }
-  } catch(e) { console.error("Prayer API:", e); }
+  } catch (_) {}
+
+  const fetchFor = async (la, lo) => {
+    try {
+      const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${la}&longitude=${lo}&method=5`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.data && data.data.timings) {
+        applyTimings(data.data.timings);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ date: dateStr, lat: la, lon: lo, timings: data.data.timings }));
+        } catch (_) {}
+      }
+    } catch (e) { console.error("Prayer API:", e); }
+  };
+
+  // Fetch immediately with saved/default coordinates without blocking on geolocation prompt
+  fetchFor(lat, lon);
+
+  // Refresh in background if geolocation resolves to a meaningfully different coordinate
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const nLat = pos.coords.latitude;
+        const nLon = pos.coords.longitude;
+        try { localStorage.setItem(LOC_KEY, JSON.stringify({ lat: nLat, lon: nLon })); } catch (_) {}
+        if (Math.abs(nLat - lat) > 0.05 || Math.abs(nLon - lon) > 0.05) {
+          fetchFor(nLat, nLon);
+        }
+      },
+      () => {},
+      { timeout: 5000, maximumAge: 3600000 }
+    );
+  }
 }
 
 function timeToMinutes(t) {
@@ -180,6 +221,7 @@ const DUA_INTERVAL = 30 * 60 * 1000; // 30 min
 
 function buildDuaDots() {
   const dots = document.getElementById('duaDots');
+  if (!dots) return;
   dots.innerHTML = '';
   DUA_DATA.slice(0,8).forEach((_, i) => {
     const d = document.createElement('div');
@@ -193,6 +235,7 @@ function showDua(index) {
   const dua = DUA_DATA[index % DUA_DATA.length];
   const textEl = document.getElementById('duaText');
   const srcEl = document.getElementById('duaSource');
+  if (!textEl || !srcEl) return;
 
   textEl.classList.add('fade-out');
   setTimeout(() => {
@@ -209,13 +252,16 @@ function showDua(index) {
 }
 
 function initDua() {
+  const textEl = document.getElementById('duaText');
+  const srcEl = document.getElementById('duaSource');
+  if (!textEl || !srcEl) return;
   buildDuaDots();
   // Index based on time slot
   const slot = Math.floor(Date.now() / DUA_INTERVAL);
   duaIndex = slot % DUA_DATA.length;
   const dua = DUA_DATA[duaIndex];
-  document.getElementById('duaText').textContent = dua.text;
-  document.getElementById('duaSource').textContent = dua.source;
+  textEl.textContent = dua.text;
+  srcEl.textContent = dua.source;
   document.querySelectorAll('.dua-dot').forEach((d,i) => {
     d.classList.toggle('active', i === duaIndex % Math.min(DUA_DATA.length,8));
   });
@@ -237,7 +283,7 @@ function renderScholars() {
     card.href = s.url;
     card.className = 'scholar-card';
     card.innerHTML = `
-      <img class="scholar-img" src="${s.img}" alt="${s.name}" loading="lazy">
+      <img class="scholar-img" src="${s.img}" alt="الشيخ ${s.name}" loading="lazy" decoding="async" width="100" height="100">
       <div class="scholar-name">${s.name}</div>`;
     grid.appendChild(card);
   });
@@ -262,7 +308,7 @@ function renderVideos() {
       card.className = 'video-card';
       card.innerHTML = `
       <div class="video-thumb">
-        <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="${esc(v.title)}" loading="lazy">
+        <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="${esc(v.title)}" loading="lazy" decoding="async" width="320" height="180">
         <div class="play-btn"><div class="play-circle">▶</div></div>
       </div>
       <div class="video-info">
@@ -439,7 +485,7 @@ function showQibla() {
 }
 
 function scrollToDua() {
-  document.getElementById('duaSection').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('duaSection')?.scrollIntoView({ behavior: 'smooth' });
 }
 
 function scrollScholars(distance) {

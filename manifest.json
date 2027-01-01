@@ -1,0 +1,26 @@
+{
+  "name": "نور الحياة | القرآن الكريم والأذكار ومواقيت الصلاة",
+  "short_name": "نور الحياة",
+  "description": "منصة إسلامية شاملة لقراءة المصحف الإلكتروني، الاستماع للقرآن الكريم بأصوات كبار القراء، مواقيت الصلاة، الأذكار، السبحة الإلكترونية، وقصص الأنبياء.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/imges/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/imges/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scholars/mohamed-abbada/tmp_replacement_backup.txt
 
-Sitemap: https://muslim.giize.com/sitemap.xml
+Sitemap: https://app-nouralhayat.vercel.app/sitemap.xml

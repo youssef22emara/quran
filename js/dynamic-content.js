@@ -35,7 +35,7 @@
     var frag = document.createDocumentFragment();
     list.forEach(function (r) {
       var a = document.createElement('a'); a.className = 'scholar-profile'; a.href = path(r.page);
-      var img = document.createElement('img'); img.className = 'scholar-image'; img.alt = r.name; img.src = path(r.image);
+      var img = document.createElement('img'); img.className = 'scholar-image'; img.alt = 'الشيخ ' + r.name; img.src = path(r.image); img.loading = 'lazy'; img.decoding = 'async'; img.width = 100; img.height = 100;
       var s = document.createElement('span'); s.className = 'scholar-name'; s.textContent = r.name;
       a.append(img, s); frag.append(a);
     });

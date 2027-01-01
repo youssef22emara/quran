@@ -176,9 +176,9 @@ const DEFAULT_SITE = {
                     "id": "site",
                     "label": "موقع نور الحياة",
                     "icon": "fa-solid fa-mobile-screen",
-                    "href": "https://muslim.giize.com",
+                    "href": "https://app-nouralhayat.vercel.app",
                     "visible": true,
-                    "sub": "muslim.giize.com"
+                    "sub": "app-nouralhayat.vercel.app"
                 },
                 {
                     "id": "facebook",

@@ -2333,3 +2333,16 @@ body .bottom-nav { border-radius: 22px; }
   background: var(--emerald-glow);
   border-color: var(--border2);
 }
+
+/* نص مخفي بصرياً ومتاح لقارئات الشاشة ومحركات البحث */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
