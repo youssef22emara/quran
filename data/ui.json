@@ -3,13 +3,13 @@
     {
       "id": "admyei5sef",
       "active": true,
-      "updated": "2027-01-02T14:21:45.181Z",
+      "updated": "2027-01-02T14:23:27.328Z",
       "type": "image",
       "title": "حمل التطبيق الان للاندرويد",
       "text": "APK",
       "link": "https://drive.google.com/file/d/13B51JOSprJqmvIumo-2Iks6ogHCzWSLw/view?usp=sharing",
       "linkLabel": "حمل من جوجل درايف",
-      "frequency": "once",
+      "frequency": "session",
       "until": "2029-01-01",
       "media": "/imges/ads/ad-myeifq14.webp"
     },
