@@ -1,5 +1,6 @@
 // يبني مجلد www من ملفات الموقع مع كل ما يلزم للعمل دون إنترنت
 import fs from 'node:fs';
+import { build } from 'esbuild';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +40,12 @@ for (const [family, weights] of [['alexandria', [300, 400, 500, 600, 700, 800]],
 fs.writeFileSync(path.join(vendor, 'fonts.css'), fontCss);
 fs.copyFileSync(path.join(app, 'shim/offline.js'), path.join(vendor, 'offline.js'));
 
+// كود التنزيل دون إنترنت
+await build({ entryPoints: [path.join(app, 'src/app.js')], bundle: true, format: 'iife', outfile: path.join(vendor, 'app.js') });
+fs.copyFileSync(path.join(app, 'src/app.css'), path.join(vendor, 'app.css'));
+fs.copyFileSync(path.join(app, 'src/downloads.js'), path.join(vendor, 'downloads.js'));
+fs.copyFileSync(path.join(app, 'src/downloads.html'), path.join(out, 'downloads.html'));
+
 // 3) تحويل الروابط الخارجية إلى ملفات محلية
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
@@ -51,7 +58,7 @@ for (const file of walk(out).filter((f) => !f.startsWith(vendor) && /\.(html|css
     text = text
       .replace(/<link[^>]+rel="preconnect"[^>]*>\s*/g, '')
       .replace(/\s(integrity|crossorigin|referrerpolicy)="[^"]*"/g, '')
-      .replace(/<head>/i, '<head>\n<script src="/vendor/offline.js"></script>');
+      .replace(/<head>/i, '<head>\n<script src="/vendor/offline.js"></script>\n<script src="/vendor/app.js"></script>\n<link rel="stylesheet" href="/vendor/app.css">');
   }
   fs.writeFileSync(file, text);
 }
