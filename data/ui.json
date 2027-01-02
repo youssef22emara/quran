@@ -1,5 +1,19 @@
 {
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "admyeerl7p",
+      "active": true,
+      "updated": "2027-01-02T12:38:57.820Z",
+      "type": "image",
+      "title": "قارئ جديد: ياسر الدوسري",
+      "text": "استمع الآن إلى القرآن الكريم بصوت الشيخ ياسر الدوسري",
+      "link": "/scholars/yaser/yaser.html",
+      "linkLabel": "استمع الآن",
+      "frequency": "once",
+      "until": "2027-01-03",
+      "media": "/imges/yaser.jpg"
+    }
+  ],
   "bubble": {
     "enabled": true,
     "allPages": false,
