@@ -3,6 +3,9 @@
 // تحميل الصفحة عند خروج التطبيق للخلفية فيقطع الصوت.
 import { CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+import { FileTransfer } from '@capacitor/file-transfer';
+import { FileOpener } from '@capacitor-community/file-opener';
 
 const INFO_URL = 'https://github.com/youssef22emara/quran/releases/download/web-latest/update.json';
 const APK_URL = 'https://github.com/youssef22emara/quran/releases/download/web-latest/apk.json';
@@ -16,7 +19,22 @@ async function getJson(url) {
   return typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
 }
 
-// تحديث يحتاج APK: رسالة بزر يفتح التنزيل في المتصفح
+// تنزيل الـ APK وتثبيته من داخل التطبيق، دون متصفح ولا روابط ظاهرة
+async function installApk(url, label) {
+  const { uri } = await Filesystem.getUri({ path: 'update.apk', directory: Directory.Cache });
+  const listener = await FileTransfer.addListener('progress', (p) => {
+    if (p.url === url && p.contentLength) label.textContent = `جارٍ التنزيل ${Math.floor((p.bytes / p.contentLength) * 100)}%`;
+  });
+  try {
+    await FileTransfer.downloadFile({ url, path: uri, progress: true });
+    await FileOpener.open({ filePath: uri, contentType: 'application/vnd.android.package-archive' });
+    label.textContent = 'أكمل التثبيت من النافذة التي ظهرت';
+  } finally {
+    listener.remove();
+  }
+}
+
+// تحديث يحتاج APK
 async function checkApk(mine) {
   const apk = await getJson(APK_URL);
   if (!apk || !(apk.native > mine.native) || document.getElementById('nh-update')) return;
@@ -24,11 +42,17 @@ async function checkApk(mine) {
   const bar = document.createElement('div');
   bar.id = 'nh-update';
   bar.innerHTML = '<span>يوجد تحديث جديد للتطبيق</span><button data-a="go">تحديث</button><button data-a="later">لاحقًا</button>';
+  let busy = false;
   bar.addEventListener('click', (event) => {
     const action = event.target.dataset.a;
-    if (action === 'go') location.href = apk.url;
-    if (action === 'later') localStorage.setItem(LATER, String(Date.now()));
-    if (action) bar.remove();
+    if (action === 'go' && !busy) {
+      busy = true;
+      const label = bar.querySelector('span');
+      installApk(apk.url, label)
+        .catch(() => { label.textContent = 'تعذّر التنزيل، حاول مرة أخرى'; })
+        .finally(() => { busy = false; });
+    }
+    if (action === 'later') { localStorage.setItem(LATER, String(Date.now())); bar.remove(); }
   });
   document.body.append(bar);
 }

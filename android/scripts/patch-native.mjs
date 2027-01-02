@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const file = new URL('../native/app/src/main/AndroidManifest.xml', import.meta.url);
 let xml = fs.readFileSync(file, 'utf8');
-for (const name of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION']) {
+for (const name of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'USE_EXACT_ALARM', 'REQUEST_INSTALL_PACKAGES']) {
   if (!xml.includes(name)) {
     xml = xml.replace('</manifest>', `    <uses-permission android:name="android.permission.${name}" />\n</manifest>`);
   }
@@ -25,3 +25,12 @@ const themed = fs.readFileSync(styles, 'utf8')
   .replace('android:windowBackground">@null', 'android:windowBackground">#0A0F0E');
 if (!themed.includes('#0A0F0E')) throw new Error('تعذّر ضبط لون خلفية النافذة');
 fs.writeFileSync(styles, themed);
+
+// أيقونة الإشعار (هلال أبيض)
+const drawable = new URL('../native/app/src/main/res/drawable/', import.meta.url);
+fs.mkdirSync(drawable, { recursive: true });
+fs.writeFileSync(new URL('ic_stat_nh.xml', drawable), `<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,3a9,9 0,1 0,9 9,7 7,0 0,1 -9,-9z" />
+</vector>
+`);

@@ -6,6 +6,18 @@
     "path": "native"
   },
   "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_nh",
+      "iconColor": "#0F9F76"
+    },
+    "BackgroundRunner": {
+      "label": "com.nouralhayat.eg.news",
+      "src": "runners/background.js",
+      "event": "checkNews",
+      "repeat": true,
+      "interval": 60,
+      "autoStart": true
+    },
     "SystemBars": {
       "insetsHandling": "css",
       "style": "DARK",

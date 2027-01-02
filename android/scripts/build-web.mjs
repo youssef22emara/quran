@@ -10,7 +10,7 @@ const root = path.resolve(app, '..');
 const out = path.join(app, 'www');
 const vendor = path.join(out, 'vendor');
 const modules = path.join(app, 'node_modules');
-const NATIVE = 6;
+const NATIVE = 7;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(vendor, 'quran'), { recursive: true });
@@ -47,6 +47,10 @@ await build({ entryPoints: [path.join(app, 'src/app.js')], bundle: true, format:
 fs.copyFileSync(path.join(app, 'src/app.css'), path.join(vendor, 'app.css'));
 fs.copyFileSync(path.join(app, 'src/downloads.js'), path.join(vendor, 'downloads.js'));
 fs.copyFileSync(path.join(app, 'src/downloads.html'), path.join(out, 'downloads.html'));
+// مهمة الخلفية تعمل خارج المتصفح، ولذلك تُنسخ كملف مستقل
+fs.mkdirSync(path.join(out, 'runners'), { recursive: true });
+fs.writeFileSync(path.join(out, 'runners/background.js'),
+  fs.readFileSync(path.join(app, 'src/runner.js'), 'utf8').replace('__NATIVE__', String(NATIVE)));
 
 // 3) تحويل الروابط الخارجية إلى ملفات محلية
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
