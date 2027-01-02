@@ -1,0 +1,18 @@
+{
+  "announcements": [],
+  "bubble": {
+    "enabled": true,
+    "allPages": false,
+    "seconds": 12,
+    "items": []
+  },
+  "badge": {
+    "enabled": true,
+    "days": 7,
+    "items": {}
+  },
+  "home": {
+    "sections": [],
+    "tiles": []
+  }
+}
