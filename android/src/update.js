@@ -1,4 +1,6 @@
-// تحديث محتوى التطبيق تلقائيًا من GitHub Releases، ويُطبَّق عند فتح التطبيق من جديد
+// تحديث محتوى التطبيق تلقائيًا من GitHub Releases.
+// يُطبَّق بـ set() فقط: عند فتح التطبيق، أو بزر «تطبيق الآن». لا نستخدم next() لأنه يعيد
+// تحميل الصفحة عند خروج التطبيق للخلفية فيقطع الصوت.
 import { CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 
@@ -31,34 +33,60 @@ async function checkApk(mine) {
   document.body.append(bar);
 }
 
-export async function checkUpdate(toast, force = false) {
-  if (!navigator.onLine) return;
+const currentVersion = async () => (await fetch('/vendor/version.json')).json();
+
+// أحدث حزمة منزّلة وأحدث من المعروضة الآن
+async function readyBundle() {
+  const mine = await currentVersion();
+  const { bundles } = await CapacitorUpdater.list();
+  return bundles
+    .filter((b) => (b.status === 'success' || b.status === 'pending') && Number(b.version) > mine.version)
+    .sort((x, y) => Number(y.version) - Number(x.version))[0];
+}
+
+function showReady(bundle) {
+  if (!document.body || document.getElementById('nh-update') || sessionStorage.getItem('nh-ready-later')) return;
+  const bar = document.createElement('div');
+  bar.id = 'nh-update';
+  bar.innerHTML = '<span>وصل تحديث جديد</span><button data-a="go">تطبيق الآن</button><button data-a="later">لاحقًا</button>';
+  bar.addEventListener('click', (event) => {
+    const action = event.target.dataset.a;
+    if (action === 'go') CapacitorUpdater.set({ id: bundle.id }).catch((e) => console.warn('apply failed', e));
+    if (action === 'later') sessionStorage.setItem('nh-ready-later', '1');
+    if (action) bar.remove();
+  });
+  document.body.append(bar);
+}
+
+// force = المستخدم طلب الفحص بنفسه أو عاد الاتصال
+export async function checkUpdate(toast, force = false, manual = false) {
+  const say = (message) => { if (manual) toast(message); };
+  if (!navigator.onLine) return say('لا يوجد اتصال بالإنترنت');
   const now = Date.now();
   if (!force && now - Number(localStorage.getItem(CHECKED) || 0) < 30000) return;
-  if (now - Number(localStorage.getItem(BUSY) || 0) < 180000) return;
+  if (now - Number(localStorage.getItem(BUSY) || 0) < 180000) return say('جارٍ تنزيل التحديث، انتظر قليلًا');
   localStorage.setItem(CHECKED, String(now));
   try {
-    const mine = await (await fetch('/vendor/version.json')).json();
+    const mine = await currentVersion();
     await checkApk(mine);
     const info = await getJson(INFO_URL);
-    if (!info) return;
+    if (!info) return say('تعذّر الوصول إلى التحديثات');
     // نسخة تحتاج APK أحدث لا تُنزَّل
-    if (!(info.version > mine.version) || info.native > mine.native) return;
+    if (info.native > mine.native) return say('التحديث يحتاج تثبيت نسخة جديدة من التطبيق');
+    if (!(info.version > mine.version)) return say('أنت على أحدث نسخة');
     const version = String(info.version);
     const { bundles } = await CapacitorUpdater.list();
     let bundle = bundles.find((b) => b.version === version);
-    if (bundle?.status === 'error') return; // فشلت سابقًا فلا نعيدها
+    if (bundle?.status === 'error') return say('تعذّر تشغيل آخر تحديث');
     if (!bundle || bundle.status !== 'success' && bundle.status !== 'pending') {
       localStorage.setItem(BUSY, String(now));
+      say('جارٍ تنزيل التحديث…');
       bundle = await CapacitorUpdater.download({ url: info.url, version, checksum: info.checksum });
     }
-    if (localStorage.getItem('nh-update-ready') === version) return;
-    await CapacitorUpdater.setMultiDelay({ delayConditions: [{ kind: 'kill' }] });
-    await CapacitorUpdater.next({ id: bundle.id });
-    localStorage.setItem('nh-update-ready', version);
-    toast('وصل تحديث جديد، أغلق التطبيق وافتحه ليظهر');
+    showReady(bundle);
   } catch (error) {
     console.warn('update check failed', error);
+    say('تعذّر التحديث، حاول مرة أخرى');
   } finally {
     localStorage.removeItem(BUSY);
   }
@@ -67,6 +95,17 @@ export async function checkUpdate(toast, force = false) {
 export function startUpdates(toast) {
   // يجب استدعاؤها في كل صفحة، وإلا رجع التطبيق للنسخة السابقة
   CapacitorUpdater.notifyAppReady().catch(() => {});
+  const coldStart = !sessionStorage.getItem('nh-session');
+  sessionStorage.setItem('nh-session', '1');
+  if (coldStart) {
+    // لا يوجد صوت يعمل عند الفتح، فنطبّق ما نزل سابقًا مباشرة
+    localStorage.removeItem(BUSY);
+    readyBundle().then((b) => b && CapacitorUpdater.set({ id: b.id })).catch((e) => console.warn('apply failed', e));
+  }
   window.addEventListener('online', () => checkUpdate(toast, true));
-  document.addEventListener('DOMContentLoaded', () => checkUpdate(toast));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(toast); });
+  document.addEventListener('DOMContentLoaded', () => {
+    readyBundle().then((b) => { if (b && !coldStart) showReady(b); }).catch(() => {});
+    checkUpdate(toast, coldStart);
+  });
 }
