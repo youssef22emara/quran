@@ -10,7 +10,7 @@ const root = path.resolve(app, '..');
 const out = path.join(app, 'www');
 const vendor = path.join(out, 'vendor');
 const modules = path.join(app, 'node_modules');
-const NATIVE = 5;
+const NATIVE = 6;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(vendor, 'quran'), { recursive: true });
@@ -60,6 +60,7 @@ for (const file of walk(out).filter((f) => !f.startsWith(vendor) && /\.(html|css
     text = text
       .replace(/<link[^>]+rel="preconnect"[^>]*>\s*/g, '')
       .replace(/\s(integrity|crossorigin|referrerpolicy)="[^"]*"/g, '')
+      .replace(/(<meta name="viewport" content="[^"]*)"/i, '$1, viewport-fit=cover"')
       .replace(/<head>/i, '<head>\n<script src="/vendor/offline.js"></script>\n<script src="/vendor/app.js"></script>\n<link rel="stylesheet" href="/vendor/app.css">');
   }
   fs.writeFileSync(file, text);

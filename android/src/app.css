@@ -21,3 +21,19 @@ li.nh-downloaded::after{content:"✓ منزّلة";margin-inline-start:auto;padd
 #nh-update span{flex:1}
 #nh-update button{border:0;border-radius:10px;padding:8px 14px;font:inherit;background:#0f9f76;color:#fff}
 #nh-update button[data-a="later"]{background:transparent;opacity:.75}
+/* ملء الشاشة: مسافات أشرطة النظام */
+:root{--nh-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--nh-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+#nh-statusbg,#nh-navbg{position:fixed;left:0;right:0;z-index:1999;background:var(--bg,#0a0f0e);pointer-events:none}
+#nh-statusbg{top:0;height:var(--nh-top)}
+#nh-navbg{bottom:0;height:var(--nh-bottom)}
+html body{padding-top:calc(var(--header-h,0px) + var(--nh-top));padding-bottom:calc(var(--nav-h,0px) + var(--nh-bottom))}
+html body .header{top:var(--nh-top)}
+html body .bottom-nav{bottom:var(--nh-bottom);padding-bottom:0}
+html body .yt-chips{top:calc(var(--header-h) + var(--nh-top))}
+html body .audio-player{bottom:calc(var(--nav-h,0px) + 12px + var(--nh-bottom))}
+html body .yt-toast,html body .gl-toast{bottom:calc(var(--nav-h,0px) + 24px + var(--nh-bottom))}
+html body .search-overlay{padding-top:calc(100px + var(--nh-top))}
+html body .dr-head{padding-top:calc(16px + var(--nh-top))}
+html body .dr-scroll{padding-bottom:calc(26px + var(--nh-bottom))}
+html body #nh-chip,html body #nh-update,html body .nh-page audio{margin-bottom:var(--nh-bottom)}
+@media (min-width:1024px){html body{padding-bottom:var(--nh-bottom)}}

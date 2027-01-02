@@ -6,6 +6,11 @@
     "path": "native"
   },
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    },
     "CapacitorUpdater": {
       "autoUpdate": "off",
       "statsUrl": "",

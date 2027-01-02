@@ -17,3 +17,11 @@ const versioned = fs.readFileSync(gradle, 'utf8')
   .replace(/versionName "[^"]*"/, `versionName "0.${native}"`);
 if (!versioned.includes(`versionName "0.${native}"`)) throw new Error('تعذّر ضبط رقم الإصدار');
 fs.writeFileSync(gradle, versioned);
+
+// لون خلفية النافذة (يظهر خلف أشرطة النظام في إصدارات WebView القديمة)
+const styles = new URL('../native/app/src/main/res/values/styles.xml', import.meta.url);
+const themed = fs.readFileSync(styles, 'utf8')
+  .replace(/(<style name="AppTheme\.NoActionBar"[^>]*>)/, '$1\n        <item name="android:windowBackground">#0A0F0E</item>')
+  .replace('android:windowBackground">@null', 'android:windowBackground">#0A0F0E');
+if (!themed.includes('#0A0F0E')) throw new Error('تعذّر ضبط لون خلفية النافذة');
+fs.writeFileSync(styles, themed);
