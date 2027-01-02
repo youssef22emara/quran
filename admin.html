@@ -25,14 +25,14 @@ button{font:inherit;font-weight:500;padding:10px 18px;border-radius:10px;border:
 button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 button.danger{color:var(--danger)}
 button:disabled{opacity:.55;cursor:wait}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:600px){.row{grid-template-columns:1fr}}
-.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
 .item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
-.item .t{flex:1;min-width:0}.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t{flex:1 1 170px;min-width:0}.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .t span{color:var(--muted);font-size:.85rem}
 .preview{display:flex;gap:12px;align-items:center;margin-top:10px}
 .preview img{width:120px;border-radius:10px}
@@ -114,6 +114,7 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
 <section id="app" hidden>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabR" aria-selected="true">القرّاء</button>
+    <button role="tab" id="tabU" aria-selected="false">الواجهة والإعلانات</button>
     <button role="tab" id="tabS" aria-selected="false">الفيديوهات</button>
     <button role="tab" id="tabN" aria-selected="false">الشريط السفلي</button>
     <button role="tab" id="tabM" aria-selected="false">القائمة والهوية</button>
@@ -232,6 +233,94 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
       <div class="card"><h2>القوائم</h2><small>الترتيب هنا هو ترتيب القوائم في شريط صفحة الفيديو.</small><div id="listL"></div></div>
     </div>
   </div>
+  <div id="paneU" hidden>
+    <div class="card">
+      <h2 id="aTitleH">إعلان جديد</h2>
+      <small>يظهر للزائر أول ما يفتح الموقع.</small>
+      <label for="aType">نوع الإعلان</label>
+      <select id="aType"><option value="text">نص</option><option value="image">صورة</option><option value="video">رابط فيديو</option></select>
+      <label for="aFrom">تعبئة سريعة من قارئ (اختياري)</label>
+      <select id="aFrom"></select>
+      <label for="aTitle">العنوان</label><input id="aTitle" placeholder="مثال: قارئ جديد">
+      <label for="aText">النص (اختياري)</label><textarea id="aText" rows="3"></textarea>
+      <div id="aImgBox" hidden>
+        <label for="aFile">ارفع صورة</label><input id="aFile" type="file" accept="image/*">
+        <small>تُصغَّر تلقائياً لتبقى خفيفة. أو ضع رابط صورة:</small>
+      </div>
+      <div id="aMediaBox" hidden><label for="aMedia">رابط الصورة أو الفيديو</label><input id="aMedia" dir="ltr" placeholder="https://..."><small>للفيديو: رابط يوتيوب أو ملف mp4.</small></div>
+      <div class="row">
+        <div><label for="aLink">رابط الزر (اختياري)</label><input id="aLink" dir="ltr" placeholder="/reciters.html أو https://..."></div>
+        <div><label for="aLinkLabel">نص الزر</label><input id="aLinkLabel" placeholder="استمع الآن"></div>
+      </div>
+      <div class="row">
+        <div><label for="aFreq">يتكرر ظهوره</label><select id="aFreq"><option value="session">مرة كل زيارة</option><option value="once">مرة واحدة لكل زائر</option><option value="always">كل مرة تُفتح فيها صفحة</option></select></div>
+        <div><label for="aUntil">ينتهي بعد يوم (اختياري)</label><input id="aUntil" type="date"></div>
+      </div>
+      <p><button class="primary" id="addA">نشر الإعلان</button> <button type="button" id="cancelA">إلغاء</button></p>
+    </div>
+    <div class="card"><h2>الإعلانات</h2><div id="listA"></div></div>
+
+    <div class="card">
+      <h2>فقاعة الذكر تحت الشعار</h2>
+      <label class="sw"><input type="checkbox" id="bOn"> تشغيل الفقاعة</label>
+      <label class="sw"><input type="checkbox" id="bAll"> إظهارها في كل الصفحات (لا الرئيسية فقط)</label>
+      <label for="bSec">تتغير كل (ثانية)</label><input id="bSec" type="number" min="5" max="600">
+      <label for="bText">ذكر أو دعاء أو رسالة</label><textarea id="bText" rows="2"></textarea>
+      <p><button class="primary" id="addB">إضافة</button> <button type="button" id="cancelB">إلغاء</button></p>
+      <div id="listB"></div>
+    </div>
+
+    <div class="card">
+      <h2>دعاء الرئيسية</h2>
+      <label for="dMin">يتغير كل (دقيقة)</label><input id="dMin" type="number" min="1" max="1440">
+      <label for="dText">نص الدعاء</label><textarea id="dText" rows="3"></textarea>
+      <label for="dSrc">المصدر</label><input id="dSrc" placeholder="رواه مسلم">
+      <p><button class="primary" id="addD">إضافة الدعاء</button> <button type="button" id="cancelD">إلغاء</button></p>
+      <div id="listD"></div>
+    </div>
+
+    <div class="card">
+      <h2>قسم الفيديوهات في الرئيسية</h2>
+      <label for="hvList">يعرض فيديوهات من</label><select id="hvList"></select>
+      <div class="row">
+        <div><label for="hvCount">عدد الفيديوهات</label><input id="hvCount" type="number" min="1" max="30"></div>
+        <div><label for="hvLayout">شكل العرض</label><select id="hvLayout"><option value="cinema">فيديو كبير ثم شبكة</option><option value="grid">شبكة</option><option value="list">صور عريضة</option><option value="row">شريط يُسحب</option></select></div>
+      </div>
+      <label for="hvFeat">فيديو مثبّت في الأول (اختياري)</label><select id="hvFeat"></select>
+      <small>لتغيير اسم القسم أو مكانه أو إخفائه استخدم «أقسام الصفحة الرئيسية» أدناه.</small>
+    </div>
+
+    <div class="card">
+      <h2>أقسام الصفحة الرئيسية</h2>
+      <small>رتّبها، غيّر أسماءها، أو أخفها.</small>
+      <div id="listH"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="tTitleH">أزرار الخدمات السريعة</h2>
+      <div class="row">
+        <div><label for="tLabel">الاسم</label><input id="tLabel"></div>
+        <div><label for="tHref">الرابط</label><input id="tHref" dir="ltr" placeholder="/ramadan.html أو https://..."></div>
+      </div>
+      <label for="tIcon">الأيقونة (Font Awesome)</label><input id="tIcon" dir="ltr" placeholder="fa-solid fa-star">
+      <p><button class="primary" id="addT">إضافة زر</button> <button type="button" id="cancelT">إلغاء</button></p>
+      <div id="listT"></div>
+    </div>
+
+    <div class="card">
+      <h2>كلمة «جديد»</h2>
+      <label class="sw"><input type="checkbox" id="gOn"> تشغيلها</label>
+      <label for="gDays">المدة الافتراضية بالأيام</label><input id="gDays" type="number" min="0" max="365">
+      <small>أي شيء تضيفه من اللوحة يأخذ «جديد» تلقائياً لهذه المدة.</small>
+      <label for="gItem">تحكم في عنصر بعينه</label><select id="gItem"></select>
+      <div class="row">
+        <div><label for="gItemDays">عدد الأيام (0 = إزالة «جديد»)</label><input id="gItemDays" type="number" min="0" max="365" value="7"></div>
+        <div style="align-self:end"><button class="primary" id="setG">تطبيق من اليوم</button></div>
+      </div>
+      <h3 class="sub-h">عليها «جديد» الآن</h3><div id="listG"></div>
+    </div>
+  </div>
+
 <div id="paneN" hidden>
     <div class="card">
       <h2>الشريط السفلي</h2>
@@ -374,11 +463,13 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
 </main>
 <div id="toast" role="status"></div>
 
+<script src="js/admin-ui.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 let cfg = null;
-const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null }, nav: { list: [], sha: null }, site: { list: [], sha: null }, azkar: { list: [], sha: null } };
-const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json', nav: 'data/nav.json', site: 'data/site.json', azkar: 'data/azkar.json' };
+const store = { reciters: { list: [], sha: null }, videos: { list: [], sha: null }, lists: { list: [], sha: null }, nav: { list: [], sha: null }, site: { list: [], sha: null }, azkar: { list: [], sha: null }, ui: { list: [], sha: null } };
+const known = {}; // معرّفات العناصر المحمّلة، لختم الجديد منها بتاريخ الإضافة
+const FILES = { reciters: 'data/reciters.json', videos: 'data/videos.json', lists: 'data/lists.json', nav: 'data/nav.json', site: 'data/site.json', azkar: 'data/azkar.json', ui: 'data/ui.json' };
 
 /* ---------- أدوات ---------- */
 function toast(msg, err) {
@@ -409,12 +500,19 @@ const ref = () => '?ref=' + encodeURIComponent(cfg.branch);
 async function load(key) {
   const r = await gh('/contents/' + FILES[key] + ref(), { allow404: true });
   store[key] = r ? { list: JSON.parse(fromB64(r.content)), sha: r.sha } : { list: [], sha: null };
+  if (!r && key === 'ui') {
+    const local = await fetch(FILES.ui, { cache: 'no-cache' }).then(x => (x.ok ? x.json() : null)).catch(() => null);
+    if (local) store.ui.list = local;
+  }
+  known[key] = r ? snapshot(key, store[key].list) : null;
 }
 async function save(key, msg) {
+  stampNew(key, store[key].list, known[key]);
   const body = { message: msg, content: toB64(JSON.stringify(store[key].list, null, 2)), branch: cfg.branch };
   if (store[key].sha) body.sha = store[key].sha;
   const r = await gh('/contents/' + FILES[key], { method: 'PUT', body: JSON.stringify(body) });
   store[key].sha = r.content.sha;
+  known[key] = snapshot(key, store[key].list);
 }
 async function putFile(path, b64, msg) {
   const enc = path.split('/').map(encodeURIComponent).join('/');
@@ -609,9 +707,9 @@ async function enter(c) {
   cfg = c;
   const info = await gh('');
   if (!info.permissions || !info.permissions.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على المستودع');
-  await Promise.all([load('reciters'), load('videos'), load('lists'), load('nav'), load('site'), load('azkar')]);
+  await Promise.all([load('reciters'), load('videos'), load('lists'), load('nav'), load('site'), load('azkar'), load('ui')]);
   $('#login').hidden = true; $('#app').hidden = false; $('#logout').hidden = false;
-  renderR(); renderL(); renderV(); resetV(); renderN(); renderM(); renderZ();
+  renderR(); renderL(); renderV(); resetV(); renderN(); renderM(); renderZ(); initUI();
 }
 $('#loginBtn').onclick = async e => {
   const c = { token: $('#token').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
@@ -633,9 +731,9 @@ $('#logout').onclick = () => { localStorage.removeItem('noor_admin'); sessionSto
 /* ---------- التبويبات ---------- */
 function tab(k) {
   const key = k === true ? 'R' : k === false ? 'S' : k;
-  ['R', 'S', 'N', 'M', 'Z'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
+  ['R', 'U', 'S', 'N', 'M', 'Z'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
 }
-$('#tabR').onclick = () => tab('R'); $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N'); $('#tabM').onclick = () => tab('M'); $('#tabZ').onclick = () => tab('Z');
+$('#tabR').onclick = () => tab('R'); $('#tabU').onclick = () => { initUI(); tab('U'); }; $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N'); $('#tabM').onclick = () => tab('M'); $('#tabZ').onclick = () => tab('Z');
 
 /* ---------- عرض القوائم ---------- */
 function row(img, title, sub, actions) {

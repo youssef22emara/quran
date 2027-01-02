@@ -11,13 +11,14 @@
     const themeBtn = document.getElementById('themeBtn');
     if (themeBtn) themeBtn.textContent = saved === 'dark' ? '☀️' : '🌙';
 
-    themeBtn?.addEventListener('click', () => {
-      const curr = document.documentElement.getAttribute('data-theme');
-      const next = curr === 'dark' ? 'light' : 'dark';
+    // زر الهيدر المشترك يربطه components.js؛ هنا فقط للصفحات التي تكتب الزر بنفسها
+    if (themeBtn && !themeBtn.closest('site-header')) themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
+
   }
 
   function initHeader() {

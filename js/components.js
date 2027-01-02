@@ -532,6 +532,18 @@ class SiteHeader extends HTMLElement {
         };
         menuBtn.addEventListener("click", open);
 
+        // المظهر الفاتح/الداكن: يُربط هنا مرة واحدة لأن الزر يُنشأ داخل هذا المكوّن
+        const themeBtn = this.q("#themeBtn");
+        const showTheme = () => { themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; };
+        try { document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light"); } catch (e) {}
+        showTheme();
+        themeBtn.addEventListener("click", () => {
+            const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            showTheme();
+        });
+
         // البحث: محرّك البحث (js/search.js) يُحمَّل عند أول استخدام فقط، ويُجهَّز مسبقاً عند الاقتراب من الزر
         const searchBtn = this.q("#searchBtn");
         const loadSearch = () => new Promise((resolve, reject) => {
@@ -663,3 +675,16 @@ class BottomNav extends HTMLElement {
 
 customElements.define("site-header", SiteHeader);
 customElements.define("bottom-nav", BottomNav);
+
+/* إضافات لوحة التحكم (الإعلان، فقاعة الذكر، «جديد») في كل الصفحات */
+(function loadExtras() {
+    if (!document.querySelector('link[href$="css/ui.css"]')) {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "/css/ui.css";
+        document.head.appendChild(css);
+    }
+    const js = document.createElement("script");
+    js.src = "/js/noor-extras.js";
+    document.body.appendChild(js);
+})();

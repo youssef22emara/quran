@@ -1,21 +1,6 @@
 /* ============================================
    DATA
 ============================================ */
-const DUA_DATA = [
-  { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ", source: "رواه ابن ماجه وصححه الألباني" },
-  { text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", source: "سورة البقرة" },
-  { text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", source: "رواه أبو داود وصححه الألباني" },
-  { text: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي", source: "سورة طه" },
-  { text: "اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي", source: "رواه مسلم" },
-  { text: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", source: "سورة الفرقان" },
-  { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحُزْنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ", source: "رواه البخاري" },
-  { text: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", source: "رواه الترمذي وصححه الألباني" },
-  { text: "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي", source: "رواه مسلم" },
-  { text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ، نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ", source: "سورة آل عمران" },
-  { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الْخَاتِمَةِ", source: "رواه الطبراني" },
-  { text: "رَبِّ زِدْنِي عِلْمًا", source: "سورة طه" },
-];
-
 const SCHOLARS = [
   { name: "محمد صديق المنشاوي", img: "imges/menshawy.jpg", url: "scholars/menshawy/menshawy.html" },
   { name: "ياسر الدوسري", img: "imges/ياسر_الدوسري.jpg", url: "scholars/yaser/yaser.html" },
@@ -214,65 +199,6 @@ function startCountdown() {
 }
 
 /* ============================================
-   DUA ROTATION
-============================================ */
-let duaIndex = 0;
-const DUA_INTERVAL = 30 * 60 * 1000; // 30 min
-
-function buildDuaDots() {
-  const dots = document.getElementById('duaDots');
-  if (!dots) return;
-  dots.innerHTML = '';
-  DUA_DATA.slice(0,8).forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'dua-dot' + (i===0?' active':'');
-    d.id = `dot-${i}`;
-    dots.appendChild(d);
-  });
-}
-
-function showDua(index) {
-  const dua = DUA_DATA[index % DUA_DATA.length];
-  const textEl = document.getElementById('duaText');
-  const srcEl = document.getElementById('duaSource');
-  if (!textEl || !srcEl) return;
-
-  textEl.classList.add('fade-out');
-  setTimeout(() => {
-    textEl.textContent = dua.text;
-    srcEl.textContent = dua.source;
-    textEl.classList.remove('fade-out');
-    textEl.classList.add('fade-in');
-    setTimeout(() => textEl.classList.remove('fade-in'), 500);
-  }, 400);
-
-  document.querySelectorAll('.dua-dot').forEach((d,i) => {
-    d.classList.toggle('active', i === index % Math.min(DUA_DATA.length,8));
-  });
-}
-
-function initDua() {
-  const textEl = document.getElementById('duaText');
-  const srcEl = document.getElementById('duaSource');
-  if (!textEl || !srcEl) return;
-  buildDuaDots();
-  // Index based on time slot
-  const slot = Math.floor(Date.now() / DUA_INTERVAL);
-  duaIndex = slot % DUA_DATA.length;
-  const dua = DUA_DATA[duaIndex];
-  textEl.textContent = dua.text;
-  srcEl.textContent = dua.source;
-  document.querySelectorAll('.dua-dot').forEach((d,i) => {
-    d.classList.toggle('active', i === duaIndex % Math.min(DUA_DATA.length,8));
-  });
-
-  setInterval(() => {
-    duaIndex = (duaIndex + 1) % DUA_DATA.length;
-    showDua(duaIndex);
-  }, DUA_INTERVAL);
-}
-
-/* ============================================
    SCHOLARS RENDER
 ============================================ */
 function renderScholars() {
@@ -293,7 +219,7 @@ function renderScholars() {
    VIDEOS RENDER
 ============================================ */
 const HOME_VIDEOS_LIST = 'prophets-stories'; // القائمة التي تظهر في الرئيسية (معرّفها من data/lists.json)
-const HOME_VIDEOS_LIMIT = 12; // عدد القصص في الرئيسية، والباقي في صفحة prophets.html
+const HOME_VIDEOS_LIMIT = 5; // عدد القصص في الرئيسية، والباقي في صفحة prophets.html
 
 function renderVideos() {
   const container = document.getElementById('videosScroll');
@@ -303,31 +229,42 @@ function renderVideos() {
 
   const draw = list => {
     container.textContent = '';
-    list.slice(0, HOME_VIDEOS_LIMIT).forEach(v => {
+    list.forEach(v => {
       const card = document.createElement('div');
       card.className = 'video-card';
+      card.setAttribute('data-new-key', 'video:' + v.id);
       card.innerHTML = `
       <div class="video-thumb">
-        <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="${esc(v.title)}" loading="lazy" decoding="async" width="320" height="180">
+        <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="${esc(v.title)}" loading="lazy" decoding="async" width="320" height="180">
         <div class="play-btn"><div class="play-circle">▶</div></div>
       </div>
       <div class="video-info">
         <div class="video-title">${esc(v.title)}</div>
         <div class="video-channel">${esc((v.channel && v.channel.name) || 'قصص الأنبياء')}</div>
       </div>`;
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
       card.addEventListener('click', () => openVideo(v.id));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') openVideo(v.id); });
       container.appendChild(card);
     });
   };
 
-  // القصص تأتي من لوحة التحكم (data/videos.json، القائمة HOME_VIDEOS_LIST)، والقائمة المكتوبة أعلاه احتياطية فقط
-  fetch('data/videos.json', { cache: 'no-cache' })
-    .then(r => (r.ok ? r.json() : Promise.reject(new Error('videos ' + r.status))))
-    .then(list => {
-      const mine = list.filter(v => v && v.id && v.title && v.kind !== 'audio' && (v.lists || []).includes(HOME_VIDEOS_LIST));
-      draw(mine.length ? mine : VIDEOS);
-    })
-    .catch(() => draw(VIDEOS));
+  // الإعدادات (القائمة والعدد والشكل والفيديو المثبّت) من لوحة التحكم: data/ui.json ← videos
+  const json = url => fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([json('data/videos.json'), json('data/ui.json')]).then(([list, ui]) => {
+    const cfg = (ui && ui.videos) || {};
+    const source = cfg.list === undefined ? HOME_VIDEOS_LIST : cfg.list; // '' = أحدث الفيديوهات كلها
+    const count = Math.min(30, Math.max(1, Number(cfg.count) || HOME_VIDEOS_LIMIT));
+    container.dataset.layout = ['cinema', 'grid', 'list', 'row'].includes(cfg.layout) ? cfg.layout : 'cinema';
+    const all = (list || []).filter(v => v && v.id && v.title && v.kind !== 'audio');
+    let mine = source ? all.filter(v => (v.lists || []).includes(source)) : all;
+    const pinned = all.find(v => v.id === cfg.featured);
+    if (pinned) mine = [pinned].concat(mine.filter(v => v.id !== pinned.id));
+    draw((mine.length ? mine : VIDEOS).slice(0, count));
+    const more = document.querySelector('[data-section="videos"] .see-all');
+    if (more) more.href = source ? 'prophets.html?list=' + encodeURIComponent(source) : 'prophets.html';
+  });
 }
 
 /* ============================================
@@ -364,17 +301,6 @@ function initTheme() {
   document.documentElement.setAttribute('data-theme', saved);
   const themeBtn = document.getElementById('themeBtn');
   if (themeBtn) themeBtn.textContent = saved === 'dark' ? '☀️' : '🌙';
-}
-
-const themeBtn = document.getElementById('themeBtn');
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    const curr = document.documentElement.getAttribute('data-theme');
-    const next = curr === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
-  });
 }
 
 function initAudioPlayerControls() {
@@ -515,45 +441,10 @@ function initScholarsCarousel() {
   if (!bar) return;
   const leftBtn = document.querySelector('.scholar-nav-left');
   const rightBtn = document.querySelector('.scholar-nav-right');
-  let autoScrollTimer = null;
-  let scrollDirection = 1;
+  // اتجاه RTL: التمرير لليسار قيمته سالبة
   const step = Math.max(bar.clientWidth * 0.6, 220);
-
-  function startAutoScroll() {
-    if (autoScrollTimer) return;
-    autoScrollTimer = setInterval(() => {
-      const maxScroll = bar.scrollWidth - bar.clientWidth;
-      if (bar.scrollLeft >= maxScroll - 10) scrollDirection = -1;
-      if (bar.scrollLeft <= 10) scrollDirection = 1;
-      bar.scrollBy({ left: step * scrollDirection, behavior: 'smooth' });
-    }, 2600);
-  }
-
-  function stopAutoScroll() {
-    if (!autoScrollTimer) return;
-    clearInterval(autoScrollTimer);
-    autoScrollTimer = null;
-  }
-
-  leftBtn?.addEventListener('click', () => {
-    stopAutoScroll();
-    scrollScholars(-step);
-  });
-
-  rightBtn?.addEventListener('click', () => {
-    stopAutoScroll();
-    scrollScholars(step);
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      startAutoScroll();
-    } else {
-      stopAutoScroll();
-    }
-  }, { threshold: 0.5 });
-
-  observer.observe(bar);
+  leftBtn?.addEventListener('click', () => scrollScholars(-step));
+  rightBtn?.addEventListener('click', () => scrollScholars(step));
 }
 
 function initWhatsAppContact() {
@@ -568,7 +459,6 @@ initTheme();
 initAudioPlayerControls();
 renderScholars();
 renderVideos();
-initDua();
 loadPrayerTimes();
 initScholarsCarousel();
 initScrollButtons();
