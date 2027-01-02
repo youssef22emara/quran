@@ -108,11 +108,11 @@
       "items": [
         {
           "id": "site",
-          "label": "موقع نور الحياة",
+          "label": "تطبيق نور الحياة",
           "icon": "fa-solid fa-mobile-screen",
-          "href": "https://app-nouralhayat.vercel.app",
+          "href": "https://drive.google.com/file/d/14UFo4mIWlklGzSRujnMaVtuE4TGuwaB7/view?usp=drivesdk",
           "visible": true,
-          "sub": "app-nouralhayat.vercel.app"
+          "sub": "Android"
         },
         {
           "id": "facebook",
