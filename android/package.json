@@ -12,6 +12,7 @@
     "@capacitor/core": "9.2.1",
     "@capacitor/file-transfer": "3.0.2",
     "@capacitor/filesystem": "9.0.0",
+    "@capgo/capacitor-media-session": "9.0.8",
     "@capgo/capacitor-updater": "9.1.9"
   },
   "devDependencies": {

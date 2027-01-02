@@ -3,20 +3,45 @@ import { CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 
 const INFO_URL = 'https://github.com/youssef22emara/quran/releases/download/web-latest/update.json';
+const APK_URL = 'https://github.com/youssef22emara/quran/releases/download/web-latest/apk.json';
+const LATER = 'nh-apk-later';
 const CHECKED = 'nh-update-checked';
 const BUSY = 'nh-update-busy';
+
+async function getJson(url) {
+  const response = await CapacitorHttp.get({ url: `${url}?t=${Date.now()}` });
+  if (response.status !== 200) return null;
+  return typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
+}
+
+// تحديث يحتاج APK: رسالة بزر يفتح التنزيل في المتصفح
+async function checkApk(mine) {
+  const apk = await getJson(APK_URL);
+  if (!apk || !(apk.native > mine.native) || document.getElementById('nh-update')) return;
+  if (Date.now() - Number(localStorage.getItem(LATER) || 0) < 86400000) return;
+  const bar = document.createElement('div');
+  bar.id = 'nh-update';
+  bar.innerHTML = '<span>يوجد تحديث جديد للتطبيق</span><button data-a="go">تحديث</button><button data-a="later">لاحقًا</button>';
+  bar.addEventListener('click', (event) => {
+    const action = event.target.dataset.a;
+    if (action === 'go') location.href = apk.url;
+    if (action === 'later') localStorage.setItem(LATER, String(Date.now()));
+    if (action) bar.remove();
+  });
+  document.body.append(bar);
+}
 
 export async function checkUpdate(toast, force = false) {
   if (!navigator.onLine) return;
   const now = Date.now();
-  if (!force && now - Number(localStorage.getItem(CHECKED) || 0) < 60000) return;
+  if (!force && now - Number(localStorage.getItem(CHECKED) || 0) < 30000) return;
   if (now - Number(localStorage.getItem(BUSY) || 0) < 180000) return;
   localStorage.setItem(CHECKED, String(now));
   try {
-    const response = await CapacitorHttp.get({ url: `${INFO_URL}?t=${now}` });
-    if (response.status !== 200) return;
-    const info = typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
     const mine = await (await fetch('/vendor/version.json')).json();
+    await checkApk(mine);
+    const info = await getJson(INFO_URL);
+    if (!info) return;
     // نسخة تحتاج APK أحدث لا تُنزَّل
     if (!(info.version > mine.version) || info.native > mine.native) return;
     const version = String(info.version);

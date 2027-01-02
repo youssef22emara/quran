@@ -9,10 +9,11 @@ for (const name of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION']) {
 }
 fs.writeFileSync(file, xml);
 
-// رقم الإصدار
+// رقم الإصدار = رقم NATIVE في build-web.mjs
+const { native } = JSON.parse(fs.readFileSync(new URL('../www/vendor/version.json', import.meta.url), 'utf8'));
 const gradle = new URL('../native/app/build.gradle', import.meta.url);
 const versioned = fs.readFileSync(gradle, 'utf8')
-  .replace(/versionCode \d+/, 'versionCode 3')
-  .replace(/versionName "[^"]*"/, 'versionName "0.3"');
-if (!versioned.includes('versionName "0.3"')) throw new Error('تعذّر ضبط رقم الإصدار');
+  .replace(/versionCode \d+/, `versionCode ${native}`)
+  .replace(/versionName "[^"]*"/, `versionName "0.${native}"`);
+if (!versioned.includes(`versionName "0.${native}"`)) throw new Error('تعذّر ضبط رقم الإصدار');
 fs.writeFileSync(gradle, versioned);
