@@ -44,7 +44,12 @@
   "badge": {
     "enabled": true,
     "days": 7,
-    "items": {}
+    "items": {
+      "reciter:yaser": {
+        "days": 7,
+        "since": "2027-01-02T12:40:21.069Z"
+      }
+    }
   },
   "home": {
     "sections": [
