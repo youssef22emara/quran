@@ -1,0 +1,44 @@
+name: Publish app content update
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-update
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: android
+      - run: node scripts/build-web.mjs
+        working-directory: android
+      - name: Pack
+        run: |
+          VERSION=$(node -p "require('./android/www/vendor/version.json').version")
+          NATIVE=$(node -p "require('./android/www/vendor/version.json').native")
+          (cd android/www && zip -qr "$GITHUB_WORKSPACE/web-$VERSION.zip" .)
+          SUM=$(sha256sum "web-$VERSION.zip" | cut -d' ' -f1)
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/web-latest/web-$VERSION.zip"
+          echo "{\"version\":$VERSION,\"native\":$NATIVE,\"url\":\"$URL\",\"checksum\":\"$SUM\"}" > update.json
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view web-latest >/dev/null 2>&1 || gh release create web-latest --latest=false --title "تحديثات محتوى التطبيق" --notes "ملفات يستخدمها التطبيق للتحديث تلقائيًا. لا تحذفها."
+          gh release upload web-latest "web-$VERSION.zip" --clobber
+          gh release upload web-latest update.json --clobber
+          # نحتفظ بآخر ثلاث حزم فقط
+          gh release view web-latest --json assets -q '.assets[].name' | grep -E '^web-[0-9]+\.zip$' | sort -r | tail -n +4 | while read -r old; do gh release delete-asset web-latest "$old" -y; done
