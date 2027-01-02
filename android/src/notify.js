@@ -64,13 +64,18 @@ async function setup(ask) {
   return reschedule();
 }
 
-// خيارات الإشعارات في القائمة الجانبية
+// خيارات الإشعارات في صفحة الإعدادات
 export function notifyMenu(toast) {
   const box = document.createElement('div');
   box.id = 'nh-notify';
-  box.innerHTML = '<strong>الإشعارات</strong>' + [['prayers', 'مواقيت الصلاة'], ['adhan', 'صوت الأذان'], ['azkar', 'أذكار الصباح والمساء']]
-    .map(([key, label]) => `<label>${label}<input type="checkbox" data-k="${key}"></label>`).join('')
-    + '<div><button type="button" data-test="normal">جرّب الأذان</button><button type="button" data-test="fajr">جرّب أذان الفجر</button></div>';
+  const rows = [
+    ['prayers', 'fa-clock', 'مواقيت الصلاة', 'تنبيه عند دخول كل وقت'],
+    ['adhan', 'fa-volume-high', 'صوت الأذان', 'يتبع صوت المنبّه في الهاتف'],
+    ['azkar', 'fa-sun', 'أذكار الصباح والمساء', 'بعد الفجر وبعد العصر'],
+  ].map(([key, icon, title, note]) => `<label class="st-item"><span class="st-ic"><i class="fa-solid ${icon}" aria-hidden="true"></i></span>`
+    + `<span class="st-lb">${title}<small>${note}</small></span><input type="checkbox" role="switch" class="st-switch" data-k="${key}"></label>`).join('');
+  box.innerHTML = `<h2 class="st-title">الإشعارات</h2><section class="st-card">${rows}`
+    + '<div class="st-tests"><button type="button" data-test="normal">جرّب الأذان</button><button type="button" data-test="fajr">جرّب أذان الفجر</button></div></section>';
   box.addEventListener('click', async (event) => {
     const kind = event.target.dataset.test;
     if (!kind) return;

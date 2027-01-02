@@ -168,28 +168,34 @@ document.addEventListener('click', (event) => {
   if (now) download(now); else toast('اختر سورة أولًا');
 }, true);
 
-// رابط التنزيلات داخل القائمة الجانبية
-let contentDate = '';
+// رابط التنزيلات أسفل القائمة الجانبية، وخيارات التطبيق في صفحة الإعدادات
+const item = (icon, title, note) => `<span class="st-ic"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><span class="st-lb">${title}<small>${note}</small></span>`;
+
 function menuLink() {
-  const scroll = document.querySelector('.drawer .dr-scroll');
-  if (!scroll || document.getElementById('nh-menu')) return;
+  const foot = document.querySelector('.drawer .dr-foot');
+  if (!foot || document.getElementById('nh-menu')) return;
   const link = document.createElement('a');
   link.id = 'nh-menu';
+  link.className = 'dr-item';
   link.href = '/downloads.html';
-  link.innerHTML = '<i class="fa-solid fa-circle-down" aria-hidden="true"></i><span>التنزيلات<small></small></span>';
-  link.querySelector('small').textContent = contentDate;
-  const check = document.createElement('button');
-  check.id = 'nh-check';
-  check.type = 'button';
-  check.textContent = 'تحقق من التحديث';
-  check.addEventListener('click', () => checkUpdate(toast, true, true));
-  scroll.prepend(link, check, notifyMenu(toast));
+  link.innerHTML = '<span class="dr-ic"><i class="fa-solid fa-circle-down" aria-hidden="true"></i></span><span class="dr-lb">التنزيلات</span>';
+  foot.prepend(link);
 }
-fetch('/vendor/version.json').then((r) => r.json()).then(({ version }) => {
-  contentDate = `نسخة المحتوى: ${new Date(version * 1000).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}`;
-  const small = document.querySelector('#nh-menu small');
-  if (small) small.textContent = contentDate;
-}).catch(() => {});
+
+function appSettings() {
+  const box = document.getElementById('nh-app-settings');
+  if (!box) return;
+  box.innerHTML = `<h2 class="st-title">التطبيق</h2><section class="st-card">
+    <a class="st-item" href="/downloads.html">${item('fa-circle-down', 'التنزيلات', 'السور المحفوظة ومساحتها')}</a>
+    <button type="button" class="st-item" id="nh-check">${item('fa-rotate', 'تحقق من التحديث', '')}</button>
+  </section>`;
+  box.prepend(notifyMenu(toast));
+  box.querySelector('#nh-check').addEventListener('click', () => checkUpdate(toast, true, true));
+  fetch('/vendor/version.json').then((r) => r.json()).then(({ version }) => {
+    box.querySelector('#nh-check small').textContent =
+      `نسخة المحتوى: ${new Date(version * 1000).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}`;
+  }).catch(() => {});
+}
 
 startUpdates(toast);
 startScreen();
@@ -201,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
   new MutationObserver(() => { menuLink(); clearTimeout(timer); timer = setTimeout(refresh, 100); })
     .observe(document.body, { childList: true, subtree: true });
   menuLink();
+  appSettings();
   reconcile().then(refresh);
 });
 

@@ -355,6 +355,9 @@ function loadPreviewFonts() {
 /* =========================================================
    الهيدر + القائمة الجانبية
    ========================================================= */
+/* تستخدمها صفحة الإعدادات (js/settings.js) */
+window.NoorPrefs = { fonts: FONTS, applyFont: applyFont, applySize: applySize, loadPreviewFonts: loadPreviewFonts };
+
 class SiteHeader extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
@@ -393,19 +396,14 @@ class SiteHeader extends HTMLElement {
     <button class="icon-btn" id="drClose" type="button" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
   </div>
   <div class="dr-scroll">
-    <section class="dr-card" aria-label="المظهر والخط">
-      <div class="dr-row"><span>المظهر (فاتح / داكن)</span><button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل المظهر">🌙</button></div>
-      <div class="dr-sub"><span>نوع الخط</span></div>
-      <div class="dr-fonts" id="drFonts" role="radiogroup" aria-label="نوع الخط"></div>
-      <div class="dr-sub"><span>حجم الخط</span><b id="fsVal">100%</b></div>
-      <div class="dr-size">
-        <button class="dr-sbtn" id="fsMinus" type="button" aria-label="تصغير الخط">أ-</button>
-        <input type="range" id="fsRange" min="90" max="130" step="5" value="100" aria-label="حجم الخط">
-        <button class="dr-sbtn" id="fsPlus" type="button" aria-label="تكبير الخط">أ+</button>
-      </div>
-      <button class="dr-reset" id="fsReset" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> إعادة ضبط الخط والحجم</button>
-    </section>
     <div class="dr-groups" id="drGroups"></div>
+  </div>
+  <div class="dr-foot">
+    <a class="dr-item" id="drSettings" href="/settings.html">
+      <span class="dr-ic"><i class="fa-solid fa-gear" aria-hidden="true"></i></span>
+      <span class="dr-lb">الإعدادات</span>
+      <span class="dr-go"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></span>
+    </a>
   </div>
 </aside>
 `;
@@ -514,7 +512,6 @@ class SiteHeader extends HTMLElement {
 
         const open = () => {
             last = document.activeElement;
-            loadPreviewFonts();
             ov.classList.add("open");
             drawer.classList.add("open");
             drawer.setAttribute("aria-hidden", "false");
@@ -532,17 +529,8 @@ class SiteHeader extends HTMLElement {
         };
         menuBtn.addEventListener("click", open);
 
-        // المظهر الفاتح/الداكن: يُربط هنا مرة واحدة لأن الزر يُنشأ داخل هذا المكوّن
-        const themeBtn = this.q("#themeBtn");
-        const showTheme = () => { themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; };
         try { document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light"); } catch (e) {}
-        showTheme();
-        themeBtn.addEventListener("click", () => {
-            const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", next);
-            try { localStorage.setItem("theme", next); } catch (e) {}
-            showTheme();
-        });
+        if (location.pathname.endsWith("/settings.html")) this.q("#drSettings").classList.add("active");
 
         // البحث: محرّك البحث (js/search.js) يُحمَّل عند أول استخدام فقط، ويُجهَّز مسبقاً عند الاقتراب من الزر
         const searchBtn = this.q("#searchBtn");
@@ -574,36 +562,6 @@ class SiteHeader extends HTMLElement {
             else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
         });
 
-        // أنواع الخط
-        const fontsBox = this.q("#drFonts");
-        const syncFonts = () => {
-            const cur = document.documentElement.getAttribute("data-font") || "default";
-            fontsBox.querySelectorAll(".dr-font").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.id === cur)));
-        };
-        FONTS.forEach((f) => {
-            const b = mk("button", "dr-font");
-            b.type = "button";
-            b.dataset.id = f.id;
-            b.setAttribute("role", "radio");
-            if (f.family) b.style.fontFamily = '"' + f.family + '", "Alexandria", sans-serif';
-            const t = mk("span", "dr-fn");
-            t.appendChild(mk("b", "", f.name));
-            t.appendChild(mk("small", "", f.note));
-            b.append(t, mk("span", "dr-fs", FONT_SAMPLE));
-            b.addEventListener("click", () => { applyFont(f.id); syncFonts(); });
-            fontsBox.appendChild(b);
-        });
-        syncFonts();
-
-        // الحجم
-        const range = this.q("#fsRange"), val = this.q("#fsVal");
-        const showSize = (p) => { range.value = String(p); val.textContent = p + "%"; };
-        showSize(Number(document.documentElement.getAttribute("data-fs")) || 100);
-        const setSize = (p) => showSize(applySize(p));
-        range.addEventListener("input", () => setSize(range.value));
-        this.q("#fsMinus").addEventListener("click", () => setSize(Number(range.value) - 5));
-        this.q("#fsPlus").addEventListener("click", () => setSize(Number(range.value) + 5));
-        this.q("#fsReset").addEventListener("click", () => { applyFont("default"); syncFonts(); setSize(100); });
     }
 }
 

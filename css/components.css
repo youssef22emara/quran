@@ -831,38 +831,9 @@ html[data-fs] .drawer, html[data-fs] .dr-ov { zoom: calc(1 / var(--noor-zoom)); 
 
 .dr-scroll {
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
-  padding: 14px 14px calc(26px + env(safe-area-inset-bottom, 0px));
+  padding: 0 14px 14px;
 }
-.dr-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 8px; }
-.dr-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; }
-.dr-sub { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text3); font-weight: 600; margin: 16px 2px 8px; }
-.dr-sub b { color: var(--emerald); font-weight: 700; }
-
-.dr-fonts { display: grid; gap: 6px; }
-.dr-font {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-  padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--card);
-  color: var(--text); text-align: start; cursor: pointer; transition: border-color .2s, background .2s;
-}
-.dr-font:hover { border-color: var(--border2); }
-.dr-font[aria-checked="true"] { border-color: var(--emerald); background: var(--emerald-glow); }
-.dr-fn b { display: block; font-size: 15px; font-weight: 700; line-height: 1.5; }
-.dr-fn small { display: block; font-size: 11px; color: var(--text3); font-family: "Alexandria", sans-serif; }
-.dr-fs { font-size: 14px; color: var(--text2); white-space: nowrap; }
-
-.dr-size { display: flex; align-items: center; gap: 10px; }
-.dr-size input[type="range"] { flex: 1; min-width: 0; accent-color: var(--emerald); height: 30px; }
-.dr-sbtn {
-  flex: none; width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--border);
-  background: var(--card); color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer;
-}
-.dr-sbtn:hover { background: var(--emerald-glow); color: var(--emerald); }
-.dr-reset {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px;
-  padding: 10px; border-radius: 12px; border: 1px dashed var(--border2); background: none; color: var(--text2);
-  font-size: 13px; font-weight: 600; cursor: pointer;
-}
-.dr-reset:hover { color: var(--emerald); border-color: var(--emerald); }
+.dr-foot { flex: none; border-top: 1px solid var(--border); padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
 
 .dr-title { font-size: 12px; font-weight: 700; color: var(--text3); margin: 18px 4px 8px; }
 .dr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
@@ -885,11 +856,10 @@ html[data-fs] .drawer, html[data-fs] .dr-ov { zoom: calc(1 / var(--noor-zoom)); 
 .dr-ic .fa-telegram { color: #27a7e7; }
 .dr-ic .fa-tiktok { color: var(--text); }
 
-.dr-item:focus-visible, .dr-font:focus-visible, .dr-sbtn:focus-visible, .dr-reset:focus-visible,
-.dr-size input:focus-visible, #menuBtn:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.dr-item:focus-visible, #menuBtn:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dr-ov, .drawer, .dr-font, .dr-item { transition: none; }
+  .dr-ov, .drawer, .dr-item { transition: none; }
 }
 
 
