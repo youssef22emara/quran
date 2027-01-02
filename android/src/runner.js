@@ -15,7 +15,7 @@ addEventListener('checkNews', async (resolve, reject) => {
     const ui = await json(`${SITE}/data/ui.json`);
     if (ui) {
       const today = new Date().toISOString().slice(0, 10);
-      const live = (ui.announcements || []).filter((a) => a.active && (!a.until || a.until >= today));
+      const live = (ui.announcements || []).filter((a) => a.active && a.where !== 'web' && (!a.until || a.until >= today));
       const seen = read('seen');
       const known = seen ? JSON.parse(seen) : null;
       // أول تشغيل: نسجّل الموجود دون تنبيه

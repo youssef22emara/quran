@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-root=".">
+  <head>
+<script src="/vendor/offline.js"></script>
+<script src="/vendor/app.js"></script>
+<link rel="stylesheet" href="/vendor/app.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>الإعدادات | نور الحياة</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="/vendor/fonts.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+    <link rel="stylesheet" href="/vendor/fa/css/all.min.css" />
+    <link rel="icon" href="imges/logo.ico" />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="st-wrap">
+      <h1>الإعدادات</h1>
+
+      <h2 class="st-title">المظهر</h2>
+      <section class="st-card">
+        <div class="st-seg" id="stTheme" role="radiogroup" aria-label="المظهر">
+          <button type="button" role="radio" data-theme-value="light"><i class="fa-solid fa-sun" aria-hidden="true"></i> فاتح</button>
+          <button type="button" role="radio" data-theme-value="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i> داكن</button>
+        </div>
+      </section>
+
+      <h2 class="st-title">الخط</h2>
+      <section class="st-card">
+        <div class="st-row"><span>حجم الخط</span><b id="stSizeValue">100%</b></div>
+        <div class="st-size">
+          <button type="button" id="stMinus" aria-label="تصغير الخط">أ-</button>
+          <input type="range" id="stSize" min="90" max="130" step="5" value="100" aria-label="حجم الخط" />
+          <button type="button" id="stPlus" aria-label="تكبير الخط">أ+</button>
+        </div>
+        <div class="st-row st-gap"><span>نوع الخط</span></div>
+        <div class="st-fonts" id="stFonts" role="radiogroup" aria-label="نوع الخط"></div>
+        <button type="button" class="st-link" id="stReset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> إعادة ضبط الخط والحجم</button>
+      </section>
+
+      <!-- يملؤه التطبيق فقط -->
+      <div id="nh-app-settings"></div>
+    </main>
+
+    <bottom-nav></bottom-nav>
+    <script src="js/components.js"></script>
+    <script src="js/site-ui.js"></script>
+    <script src="js/settings.js"></script>
+  </body>
+</html>

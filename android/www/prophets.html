@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-root=".">
+  <head>
+<script src="/vendor/offline.js"></script>
+<script src="/vendor/app.js"></script>
+<link rel="stylesheet" href="/vendor/app.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>فيديوهات إسلامية وقصص الأنبياء | نور الحياة</title>
+    <meta name="description" content="مكتبة فيديو وصوتيات إسلامية مرتبة في قوائم حسب الموضوع على نور الحياة: من هو الله، عن سيدنا محمد ﷺ، عن الصوم، كيف تصلح قلبك، وقصص الأنبياء عليهم السلام." />
+    <meta name="keywords" content="قصص الأنبياء, فيديوهات إسلامية, السيرة النبوية, دروس دينية, صوتيات إسلامية, نور الحياة" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://app-nouralhayat.vercel.app/prophets.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="نور الحياة" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="فيديوهات إسلامية وقصص الأنبياء | نور الحياة" />
+    <meta property="og:description" content="مكتبة فيديو وصوتيات إسلامية مرتبة في قوائم حسب الموضوع على نور الحياة: من هو الله، عن سيدنا محمد ﷺ، عن الصوم، كيف تصلح قلبك، وقصص الأنبياء عليهم السلام." />
+    <meta property="og:url" content="https://app-nouralhayat.vercel.app/prophets.html" />
+    <meta property="og:image" content="https://app-nouralhayat.vercel.app/imges/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="فيديوهات إسلامية وقصص الأنبياء | نور الحياة" />
+    <meta name="twitter:description" content="مكتبة فيديو وصوتيات إسلامية مرتبة في قوائم حسب الموضوع على نور الحياة: من هو الله، عن سيدنا محمد ﷺ، عن الصوم، كيف تصلح قلبك، وقصص الأنبياء عليهم السلام." />
+    <meta name="twitter:image" content="https://app-nouralhayat.vercel.app/imges/og-image.jpg" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="imges/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="imges/icon-192.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "فيديوهات إسلامية وقصص الأنبياء | نور الحياة",
+      "url": "https://app-nouralhayat.vercel.app/prophets.html",
+      "inLanguage": "ar"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://app-nouralhayat.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "الفيديو وقصص الأنبياء",
+          "item": "https://app-nouralhayat.vercel.app/prophets.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="/vendor/fonts.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="css/prophets.css" />
+    <link rel="icon" href="imges/logo.ico" />
+  </head>
+  <body>
+    <site-header></site-header>
+    <h1 class="sr-only">فيديوهات إسلامية وقصص الأنبياء</h1>
+
+    <div class="yt-wrap yt-top">
+      <form class="yt-search" id="ytSearchForm" role="search" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="ytSearch" type="search" placeholder="ابحث في الفيديوهات والصوتيات" aria-label="ابحث في الفيديوهات والصوتيات" enterkeyhint="search" />
+        <button type="button" class="yt-clear" id="ytClear" aria-label="مسح البحث" hidden><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+
+    <nav class="yt-chips" aria-label="قوائم الفيديو">
+      <div class="yt-chips-in" id="ytChips"></div>
+    </nav>
+
+    <main class="yt-wrap yt-main" id="ytApp" tabindex="-1" aria-live="polite"></main>
+
+    <div class="yt-toast" id="ytToast" role="status"></div>
+
+    <bottom-nav></bottom-nav>
+    <script src="js/components.js"></script>
+    <script src="js/site-ui.js"></script>
+    <script src="js/prophets.js"></script>
+  </body>
+</html>

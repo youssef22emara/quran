@@ -1,0 +1,54 @@
+{
+  "showLabels": false,
+  "items": [
+    {
+      "id": "home",
+      "label": "الرئيسية",
+      "icon": "fa-solid fa-house",
+      "href": "/index.html",
+      "visible": true
+    },
+    {
+      "id": "quran",
+      "label": "المصحف",
+      "icon": "fa-solid fa-book-quran",
+      "href": "/المصحف/quran.html",
+      "visible": true
+    },
+    {
+      "id": "tasbeeh",
+      "label": "سبحة",
+      "icon": "fa-solid fa-hands-praying",
+      "href": "/tasbeeh/tasbeeh.html",
+      "visible": true
+    },
+    {
+      "id": "azkar",
+      "label": "الأذكار",
+      "icon": "fa-solid fa-person-praying",
+      "href": "/zekr/azkar.html",
+      "visible": true
+    },
+    {
+      "id": "videos",
+      "label": "القصص",
+      "icon": "fa-solid fa-circle-play",
+      "href": "/prophets.html",
+      "visible": true
+    },
+    {
+      "id": "prayer",
+      "label": "الصلاة",
+      "icon": "fa-solid fa-alarm-clock",
+      "href": "/prayer-times.html",
+      "visible": true
+    },
+    {
+      "id": "ramadan",
+      "label": "رمضان",
+      "icon": "fa-solid fa-moon",
+      "href": "/ramadan.html",
+      "visible": true
+    }
+  ]
+}

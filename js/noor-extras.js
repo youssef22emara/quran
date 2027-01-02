@@ -163,8 +163,11 @@
   function seenList(area) { try { return JSON.parse(store(area, SEEN)) || []; } catch (e) { return []; } }
   function dueAds() {
     var now = Date.now(), once = seenList('localStorage'), ses = seenList('sessionStorage');
+    // «where» من لوحة التحكم: الموقع فقط أو التطبيق فقط أو كلاهما
+    var here = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? 'app' : 'web';
     return (ui.announcements || []).filter(function (a) {
       if (a.active === false) return false;
+      if (a.where && a.where !== 'all' && a.where !== here) return false;
       if (a.until && now > new Date(a.until + 'T23:59:59').getTime()) return false;
       var id = a.id + ':' + (a.updated || '');
       if (a.frequency === 'once') return once.indexOf(id) < 0;

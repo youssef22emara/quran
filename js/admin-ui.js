@@ -64,7 +64,7 @@ function renderU() {
   /* الإعلانات */
   const types = { text: 'نص', image: 'صورة', video: 'فيديو' };
   fill('#listA', u.announcements, (a, k) => row(a.type === 'image' ? (a.media.startsWith('/') ? a.media : imgSrc(a.media)) : '', (a.title || a.text || 'إعلان') + (a.active === false ? ' (متوقف)' : ''),
-    types[a.type] + (a.until ? ' • حتى ' + a.until : ''), [
+    types[a.type] + ({ web: ' • الموقع فقط', app: ' • التطبيق فقط' }[a.where] || '') + (a.until ? ' • حتى ' + a.until : ''), [
       ['تعديل', () => fillAd(a)],
       [a.active === false ? 'تشغيل' : 'إيقاف', () => saveUI(d => { d.announcements[k].active = a.active === false; }, 'تغيير حالة إعلان')],
       ['حذف', () => { if (confirm('حذف الإعلان؟')) saveUI(d => d.announcements.splice(k, 1), 'حذف إعلان'); }, 'danger']
@@ -130,11 +130,11 @@ function adType() {
 function resetA() {
   editA = null; $('#aTitleH').textContent = 'إعلان جديد'; $('#addA').textContent = 'نشر الإعلان';
   ['#aTitle', '#aText', '#aFile', '#aMedia', '#aLink', '#aLinkLabel', '#aUntil', '#aFrom'].forEach(s => $(s).value = '');
-  $('#aType').value = 'text'; $('#aFreq').value = 'session'; adType();
+  $('#aType').value = 'text'; $('#aWhere').value = 'all'; $('#aFreq').value = 'session'; adType();
 }
 function fillAd(a) {
   resetA(); editA = a.id; $('#aTitleH').textContent = 'تعديل الإعلان'; $('#addA').textContent = 'حفظ التعديل';
-  $('#aType').value = a.type; $('#aTitle').value = a.title || ''; $('#aText').value = a.text || ''; $('#aMedia').value = a.media || '';
+  $('#aWhere').value = a.where || 'all'; $('#aType').value = a.type; $('#aTitle').value = a.title || ''; $('#aText').value = a.text || ''; $('#aMedia').value = a.media || '';
   $('#aLink').value = a.link || ''; $('#aLinkLabel').value = a.linkLabel || ''; $('#aFreq').value = a.frequency || 'session'; $('#aUntil').value = a.until || '';
   adType(); $('#aTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -162,7 +162,7 @@ function initUI() {
   };
   $('#cancelA').onclick = resetA;
   $('#addA').onclick = async e => {
-    const a = { type: $('#aType').value, title: $('#aTitle').value.trim(), text: $('#aText').value.trim(), link: $('#aLink').value.trim(),
+    const a = { where: $('#aWhere').value, type: $('#aType').value, title: $('#aTitle').value.trim(), text: $('#aText').value.trim(), link: $('#aLink').value.trim(),
       linkLabel: $('#aLinkLabel').value.trim(), frequency: $('#aFreq').value, until: $('#aUntil').value };
     let media = $('#aMedia').value.trim();
     const file = a.type === 'image' && $('#aFile').files[0];

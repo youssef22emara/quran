@@ -237,7 +237,9 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
   <div id="paneU" hidden>
     <div class="card">
       <h2 id="aTitleH">إعلان جديد</h2>
-      <small>يظهر للزائر أول ما يفتح الموقع.</small>
+      <small>يظهر للزائر أول ما يفتح الموقع أو التطبيق، حسب اختيارك.</small>
+      <label for="aWhere">أين يظهر الإعلان</label>
+      <select id="aWhere"><option value="all">الموقع والتطبيق</option><option value="web">الموقع فقط</option><option value="app">التطبيق فقط</option></select>
       <label for="aType">نوع الإعلان</label>
       <select id="aType"><option value="text">نص</option><option value="image">صورة</option><option value="video">رابط فيديو</option></select>
       <label for="aFrom">تعبئة سريعة من قارئ (اختياري)</label>

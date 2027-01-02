@@ -1,0 +1,20 @@
+[
+  {
+    "id": "who-is-allah",
+    "title": "من هو الله",
+    "description": "فيديوهات للتعرّف على الله سبحانه وتعالى بأسمائه وصفاته وآثار رحمته في حياتنا.",
+    "visible": true
+  },
+  {
+    "id": "prophets-stories",
+    "title": "قصص الأنبياء",
+    "description": "قصص الأنبياء عليهم السلام بالفيديو.",
+    "visible": true
+  },
+  {
+    "id": "test",
+    "title": "اناشيد",
+    "description": "صلي على النبي",
+    "visible": true
+  }
+]
