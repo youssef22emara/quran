@@ -119,6 +119,7 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
     <button role="tab" id="tabN" aria-selected="false">الشريط السفلي</button>
     <button role="tab" id="tabM" aria-selected="false">القائمة والهوية</button>
     <button role="tab" id="tabZ" aria-selected="false">الأذكار</button>
+    <button role="tab" id="tabA" aria-selected="false">الأذان</button>
   </div>
 
   <div id="paneR">
@@ -459,6 +460,19 @@ select{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--line)
       <div id="listZ"></div>
     </div>
   </div>
+  <div id="paneA" hidden>
+    <div class="card">
+      <h2>صوت الأذان في التطبيق</h2>
+      <small style="margin-top:0">ارفع ملف MP3 (حتى 8 ميجابايت). يصل للتطبيق بعد دقائق، عند فتحه والإنترنت متصل.</small>
+      <label for="azNormal">الظهر والعصر والمغرب والعشاء</label>
+      <audio id="azNormalPlay" controls preload="none" style="width:100%"></audio>
+      <input id="azNormal" type="file" accept="audio/mpeg,.mp3">
+      <label for="azFajr">الفجر (الذي فيه «الصلاة خير من النوم»)</label>
+      <audio id="azFajrPlay" controls preload="none" style="width:100%"></audio>
+      <input id="azFajr" type="file" accept="audio/mpeg,.mp3">
+      <p><button class="primary" id="saveAdhan">حفظ الأذان</button></p>
+    </div>
+  </div>
 </section>
 </main>
 <div id="toast" role="status"></div>
@@ -731,9 +745,45 @@ $('#logout').onclick = () => { localStorage.removeItem('noor_admin'); sessionSto
 /* ---------- التبويبات ---------- */
 function tab(k) {
   const key = k === true ? 'R' : k === false ? 'S' : k;
-  ['R', 'U', 'S', 'N', 'M', 'Z'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
+  ['R', 'U', 'S', 'N', 'M', 'Z', 'A'].forEach(x => { $('#pane' + x).hidden = x !== key; $('#tab' + x).setAttribute('aria-selected', x === key); });
 }
 $('#tabR').onclick = () => tab('R'); $('#tabU').onclick = () => { initUI(); tab('U'); }; $('#tabS').onclick = () => tab('S'); $('#tabN').onclick = () => tab('N'); $('#tabM').onclick = () => tab('M'); $('#tabZ').onclick = () => tab('Z');
+
+/* ---------- الأذان ---------- */
+const ADHAN_FILE = 'data/adhan.json';
+async function readAdhan() {
+  const r = await gh('/contents/' + ADHAN_FILE + ref(), { allow404: true });
+  return r ? JSON.parse(fromB64(r.content)) : { normal: 'sounds/adhan.mp3', fajr: '' };
+}
+function showAdhan(data) {
+  [['#azNormalPlay', data.normal], ['#azFajrPlay', data.fajr]].forEach(([id, path]) => {
+    if (path) $(id).src = '/' + encodeURI(path); else $(id).removeAttribute('src');
+  });
+}
+$('#tabA').onclick = async () => {
+  tab('A');
+  try { showAdhan(await readAdhan()); } catch (err) { toast(err.message, true); }
+};
+$('#saveAdhan').onclick = async e => {
+  const chosen = [['normal', $('#azNormal')], ['fajr', $('#azFajr')]].filter(([, input]) => input.files[0]);
+  if (!chosen.length) return toast('اختر ملف صوت أولاً', true);
+  if (chosen.some(([, input]) => input.files[0].size > 8 * 1048576)) return toast('الملف أكبر من 8 ميجابايت', true);
+  busy(e.target, true);
+  try {
+    const data = await readAdhan();
+    for (const [kind, input] of chosen) {
+      // اسم جديد كل مرة ليعرف التطبيق أن الصوت تغيّر
+      const path = 'sounds/adhan-' + kind + '-' + Date.now() + '.mp3';
+      await putFile(path, await fileB64(input.files[0]), 'رفع صوت أذان');
+      data[kind] = path;
+      input.value = '';
+    }
+    await putFile(ADHAN_FILE, toB64(JSON.stringify(data, null, 2)), 'تغيير صوت الأذان');
+    showAdhan(data);
+    toast('تم الحفظ، يصل للتطبيق بعد دقائق');
+  } catch (err) { toast(err.message, true); }
+  busy(e.target, false);
+};
 
 /* ---------- عرض القوائم ---------- */
 function row(img, title, sub, actions) {

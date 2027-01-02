@@ -1,6 +1,7 @@
 // إشعارات الصلاة والأذكار: تُجدول على الهاتف نفسه لأسبوعين وتعمل دون إنترنت
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Coordinates, CalculationMethod, PrayerTimes } from 'adhan';
+import { Adhan, syncAdhan } from './adhan.js';
 
 const SETTINGS = 'nh-notify';
 const LOCATION = 'noor_prayer_loc_v1'; // الموقع الذي تحفظه صفحة المواقيت
@@ -10,7 +11,7 @@ const PRAYERS = [['fajr', 'الفجر'], ['dhuhr', 'الظهر'], ['asr', 'ال�
 const AZKAR = [['morning', 'أذكار الصباح', 'fajr'], ['evening', 'أذكار المساء', 'asr']];
 
 const readJson = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-export const settings = () => ({ prayers: true, azkar: true, news: true, ...readJson(SETTINGS) });
+export const settings = () => ({ prayers: true, adhan: true, azkar: true, news: true, ...readJson(SETTINGS) });
 
 function location_() {
   const saved = readJson(LOCATION);
@@ -41,7 +42,15 @@ export async function reschedule() {
   const { notifications } = await LocalNotifications.getPending();
   const old = notifications.filter((n) => n.id >= 1000 && n.id < 2000).map((n) => ({ id: n.id }));
   if (old.length) await LocalNotifications.cancel({ notifications: old });
-  const list = buildSchedule();
+  const all = buildSchedule();
+  // مع صوت الأذان تتولى الإضافة الأصلية أوقات الصلاة، وإلا فإشعار عادي
+  const options = settings();
+  const useAdhan = options.prayers && options.adhan;
+  const prayers = useAdhan ? all.filter((n) => n.channelId === 'prayers') : [];
+  await Adhan.schedule({ items: prayers.map((n) => ({
+    id: n.id, at: n.schedule.at.getTime(), title: n.title, fajr: n.id % 10 === 0,
+  })) });
+  const list = useAdhan ? all.filter((n) => n.channelId !== 'prayers') : all;
   if (list.length) await LocalNotifications.schedule({ notifications: list });
   return true;
 }
@@ -51,6 +60,7 @@ async function setup(ask) {
   await LocalNotifications.createChannel({ id: 'azkar', name: 'الأذكار', importance: 4, visibility: 1 });
   await LocalNotifications.createChannel({ id: 'news', name: 'جديد التطبيق', importance: 3, visibility: 1 });
   if (ask && (await LocalNotifications.checkPermissions()).display !== 'granted') await LocalNotifications.requestPermissions();
+  syncAdhan().catch((e) => console.warn('adhan sync failed', e));
   return reschedule();
 }
 
@@ -58,8 +68,16 @@ async function setup(ask) {
 export function notifyMenu(toast) {
   const box = document.createElement('div');
   box.id = 'nh-notify';
-  box.innerHTML = '<strong>الإشعارات</strong>' + [['prayers', 'مواقيت الصلاة'], ['azkar', 'أذكار الصباح والمساء']]
-    .map(([key, label]) => `<label>${label}<input type="checkbox" data-k="${key}"></label>`).join('');
+  box.innerHTML = '<strong>الإشعارات</strong>' + [['prayers', 'مواقيت الصلاة'], ['adhan', 'صوت الأذان'], ['azkar', 'أذكار الصباح والمساء']]
+    .map(([key, label]) => `<label>${label}<input type="checkbox" data-k="${key}"></label>`).join('')
+    + '<div><button type="button" data-test="normal">جرّب الأذان</button><button type="button" data-test="fajr">جرّب أذان الفجر</button></div>';
+  box.addEventListener('click', async (event) => {
+    const kind = event.target.dataset.test;
+    if (!kind) return;
+    await syncAdhan().catch(() => {});
+    await Adhan.test({ fajr: kind === 'fajr' });
+    toast('أوقف الأذان من الإشعار، ولن يُسمع إذا كان الهاتف صامتًا');
+  });
   box.querySelectorAll('input').forEach((input) => { input.checked = settings()[input.dataset.k]; });
   box.addEventListener('change', async (event) => {
     localStorage.setItem(SETTINGS, JSON.stringify({ ...settings(), [event.target.dataset.k]: event.target.checked }));

@@ -10,7 +10,7 @@ const root = path.resolve(app, '..');
 const out = path.join(app, 'www');
 const vendor = path.join(out, 'vendor');
 const modules = path.join(app, 'node_modules');
-const NATIVE = 7;
+const NATIVE = 8;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(vendor, 'quran'), { recursive: true });

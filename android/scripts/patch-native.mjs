@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const file = new URL('../native/app/src/main/AndroidManifest.xml', import.meta.url);
 let xml = fs.readFileSync(file, 'utf8');
-for (const name of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'USE_EXACT_ALARM', 'REQUEST_INSTALL_PACKAGES']) {
+for (const name of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'USE_EXACT_ALARM', 'REQUEST_INSTALL_PACKAGES', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK']) {
   if (!xml.includes(name)) {
     xml = xml.replace('</manifest>', `    <uses-permission android:name="android.permission.${name}" />\n</manifest>`);
   }
@@ -43,3 +43,27 @@ const runner = fs.readFileSync(runnerGradle, 'utf8');
 if (!runner.includes(`files('${aarPath}')`)) throw new Error('تغيّرت مكتبة مهمة الخلفية، راجع patch-native');
 fs.writeFileSync(runnerGradle, runner.replace(`implementation files('${aarPath}')`, `compileOnly files('${aarPath}')`));
 fs.appendFileSync(gradle, `\ndependencies {\n    implementation files('../../node_modules/@capacitor/background-runner/android/${aarPath}')\n}\n`);
+
+// الأذان: كود Java الأصلي والصوت المرفق ومكوناته في ملف البيان
+const javaDir = new URL('../native/app/src/main/java/com/nouralhayat/eg/', import.meta.url);
+const source = new URL('../native-src/', import.meta.url);
+fs.mkdirSync(javaDir, { recursive: true });
+for (const name of fs.readdirSync(source)) fs.copyFileSync(new URL(name, source), new URL(name, javaDir));
+
+const raw = new URL('../native/app/src/main/res/raw/', import.meta.url);
+fs.mkdirSync(raw, { recursive: true });
+fs.copyFileSync(new URL('../../sounds/adhan.mp3', import.meta.url), new URL('adhan.mp3', raw));
+
+const components = `
+        <service android:name=".AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <receiver android:name=".AdhanReceiver" android:exported="false" />
+        <receiver android:name=".AdhanBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>`;
+const manifest = fs.readFileSync(file, 'utf8');
+if (!manifest.includes('</application>')) throw new Error('تعذّر تعديل ملف البيان');
+fs.writeFileSync(file, manifest.replace('</application>', components));
