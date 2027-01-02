@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -44,3 +44,13 @@ jobs:
         with:
           name: nour-alhayat-apk
           path: android/nour-alhayat.apk
+      - name: Publish APK for in-app update
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NATIVE=$(node -p "require('./www/vendor/version.json').native")
+          echo "{\"native\":$NATIVE,\"url\":\"https://github.com/$GITHUB_REPOSITORY/releases/download/web-latest/nour-alhayat.apk\"}" > apk.json
+          gh release view web-latest >/dev/null 2>&1 || gh release create web-latest --latest=false --title "تحديثات التطبيق" --notes "ملفات يستخدمها التطبيق للتحديث. لا تحذفها."
+          gh release upload web-latest nour-alhayat.apk --clobber
+          gh release upload web-latest apk.json --clobber
