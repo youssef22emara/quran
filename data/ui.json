@@ -16,7 +16,7 @@
   ],
   "bubble": {
     "enabled": true,
-    "allPages": false,
+    "allPages": true,
     "seconds": 12,
     "items": [
       {
