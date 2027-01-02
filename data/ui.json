@@ -77,6 +77,10 @@
       "tile:quran": {
         "days": 7,
         "since": "2027-01-02T12:40:54.516Z"
+      },
+      "reciter:menshawy-mujawwad": {
+        "days": 1,
+        "since": "2027-01-02T15:54:48.398Z"
       }
     }
   },
