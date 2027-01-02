@@ -34,3 +34,12 @@ fs.writeFileSync(new URL('ic_stat_nh.xml', drawable), `<vector xmlns:android="ht
     <path android:fillColor="#FFFFFFFF" android:pathData="M12,3a9,9 0,1 0,9 9,7 7,0 0,1 -9,-9z" />
 </vector>
 `);
+
+// مكتبة مهمة الخلفية تضمّن ملف aar محليًا، وهذا يرفضه Gradle داخل المكتبات:
+// تبقى للترجمة فقط في المكتبة، ويضمّها التطبيق نفسه
+const runnerGradle = new URL('../node_modules/@capacitor/background-runner/android/build.gradle', import.meta.url);
+const aarPath = 'src/main/libs/android-js-engine-release.aar';
+const runner = fs.readFileSync(runnerGradle, 'utf8');
+if (!runner.includes(`files('${aarPath}')`)) throw new Error('تغيّرت مكتبة مهمة الخلفية، راجع patch-native');
+fs.writeFileSync(runnerGradle, runner.replace(`implementation files('${aarPath}')`, `compileOnly files('${aarPath}')`));
+fs.appendFileSync(gradle, `\ndependencies {\n    implementation files('../../node_modules/@capacitor/background-runner/android/${aarPath}')\n}\n`);
