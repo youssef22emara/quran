@@ -30,7 +30,14 @@ jobs:
       - run: node scripts/patch-native.mjs
       - run: npx capacitor-assets generate --android --androidProject native --iconBackgroundColor '#0b1418' --splashBackgroundColor '#0b1418'
       - run: npx cap sync android
-      - run: ./gradlew assembleDebug
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then echo "::error::ANDROID_KEYSTORE_B64 secret is missing"; exit 1; fi
+          mkdir -p "$HOME/.android"
+          echo "$KEYSTORE" | base64 -d > "$HOME/.android/debug.keystore"
+      - run: ANDROID_USER_HOME="$HOME/.android" ./gradlew assembleDebug
         working-directory: android/native
       - run: cp native/app/build/outputs/apk/debug/app-debug.apk nour-alhayat.apk
       - uses: actions/upload-artifact@v7
