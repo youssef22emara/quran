@@ -2,5 +2,17 @@
   "appId": "com.nouralhayat.eg",
   "appName": "نور الحياة",
   "webDir": "www",
-  "android": { "path": "native" }
+  "android": {
+    "path": "native"
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": "",
+      "appReadyTimeout": 15000,
+      "resetWhenUpdate": true
+    }
+  }
 }

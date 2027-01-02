@@ -12,7 +12,7 @@ fs.writeFileSync(file, xml);
 // رقم الإصدار
 const gradle = new URL('../native/app/build.gradle', import.meta.url);
 const versioned = fs.readFileSync(gradle, 'utf8')
-  .replace(/versionCode \d+/, 'versionCode 2')
-  .replace(/versionName "[^"]*"/, 'versionName "0.2"');
-if (!versioned.includes('versionName "0.2"')) throw new Error('تعذّر ضبط رقم الإصدار');
+  .replace(/versionCode \d+/, 'versionCode 3')
+  .replace(/versionName "[^"]*"/, 'versionName "0.3"');
+if (!versioned.includes('versionName "0.3"')) throw new Error('تعذّر ضبط رقم الإصدار');
 fs.writeFileSync(gradle, versioned);

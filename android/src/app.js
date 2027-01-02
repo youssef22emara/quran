@@ -2,6 +2,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { FileTransfer } from '@capacitor/file-transfer';
+import { startUpdates } from './update.js';
 
 const SURAHS = 'الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
 const DONE = 'nh-downloads';
@@ -164,17 +165,31 @@ document.addEventListener('click', (event) => {
   if (now) download(now); else toast('اختر سورة أولًا');
 }, true);
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (location.pathname.endsWith('/downloads.html')) return;
+// رابط التنزيلات داخل القائمة الجانبية
+let contentDate = '';
+function menuLink() {
+  const scroll = document.querySelector('.drawer .dr-scroll');
+  if (!scroll || document.getElementById('nh-menu')) return;
   const link = document.createElement('a');
-  link.id = 'nh-link';
+  link.id = 'nh-menu';
   link.href = '/downloads.html';
-  link.setAttribute('aria-label', 'التنزيلات');
-  link.innerHTML = '<i class="fa-solid fa-circle-down"></i>';
-  document.body.append(link);
+  link.innerHTML = '<i class="fa-solid fa-circle-down" aria-hidden="true"></i><span>التنزيلات<small></small></span>';
+  link.querySelector('small').textContent = contentDate;
+  scroll.prepend(link);
+}
+fetch('/vendor/version.json').then((r) => r.json()).then(({ version }) => {
+  contentDate = `نسخة المحتوى: ${new Date(version * 1000).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}`;
+  const small = document.querySelector('#nh-menu small');
+  if (small) small.textContent = contentDate;
+}).catch(() => {});
+
+startUpdates(toast);
+
+document.addEventListener('DOMContentLoaded', () => {
   let timer;
-  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(refresh, 100); })
+  new MutationObserver(() => { menuLink(); clearTimeout(timer); timer = setTimeout(refresh, 100); })
     .observe(document.body, { childList: true, subtree: true });
+  menuLink();
   reconcile().then(refresh);
 });
 

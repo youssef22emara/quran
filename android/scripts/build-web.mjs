@@ -1,6 +1,7 @@
 // يبني مجلد www من ملفات الموقع مع كل ما يلزم للعمل دون إنترنت
 import fs from 'node:fs';
 import { build } from 'esbuild';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,7 @@ const root = path.resolve(app, '..');
 const out = path.join(app, 'www');
 const vendor = path.join(out, 'vendor');
 const modules = path.join(app, 'node_modules');
+const NATIVE = 3;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(vendor, 'quran'), { recursive: true });
@@ -84,6 +86,10 @@ if (!process.env.SKIP_QURAN) {
   if (total !== 6236) throw new Error(`عدد الآيات ${total} وليس 6236، أُلغي البناء`);
   console.log('Quran: 114 surahs, 6236 verses');
 }
+
+// رقم النسخة = وقت آخر commit، و native يتغير فقط عند الحاجة إلى APK جديد
+const version = Number(execFileSync('git', ['log', '-1', '--format=%ct'], { cwd: root }).toString().trim());
+fs.writeFileSync(path.join(vendor, 'version.json'), JSON.stringify({ version, native: NATIVE }));
 
 // 5) صورة الأيقونة
 fs.mkdirSync(path.join(app, 'assets'), { recursive: true });
